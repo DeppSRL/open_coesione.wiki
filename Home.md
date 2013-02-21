@@ -1,0 +1,1 @@
+Welcome to the open_coesione wiki!
