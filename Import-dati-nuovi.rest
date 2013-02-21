@@ -20,6 +20,7 @@
     django-admin.py csvimport --csv-file=dati/dataset20120710/test/soggetti.csv  --verbosity=2 --type=rec --encoding="latin1"
 
 (occhio alle localizzazioni errate per province nuove (log))
+
 i processi per le localizzazioni e i soggetti,
 possono essere lanciati in parallelo su due shell differenti
 
