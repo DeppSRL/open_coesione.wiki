@@ -33,3 +33,11 @@
 * rebuild indice solr::
 
   django-admin.py rebuild_index --verbosity=3 --noinput
+
+* allineare post del blog da altra macchina (dumpdata loaddata)::
+
+    python manage.py dumpdata --indent=4 blog.Entry > entries.json
+    python manage.py dumpdata --indent=4 open_coesione  > messages_press.json
+
+    python manage.py loaddata entries.json 
+    python manage.py loaddata messages_press.json 
