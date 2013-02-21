@@ -4,6 +4,12 @@
     delete from progetti_pagamentoprogetto;
     delete from progetti_ruolo;
     delete from progetti_progetto;
+    delete from soggetti_soggetto;
+
+* far ripartire memcache::
+
+    /etc/init.d/memcached restart
+
 
 * aggiustare gli spazi e le maiuscole nell'header progetti.csv
 
