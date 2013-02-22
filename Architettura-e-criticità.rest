@@ -3,12 +3,23 @@ Descrizione dell'architettura e delle criticità del progetto.
 Django
 ------
 
-Le applicazioni sono:
+Le applicazioni principali sono **progetti**, **soggetti**, **territori**, **open_coesione** e **blog**.
 
-* progetti
-* soggetti
-* territori
-* blog
+I settings sono all'interno dell'applicazione **open_coesione**. I settings di default sono ``settings_local.py``, che importano ``settings.py``.
+
+I templates si trovano tutti nella directory ``templates``, esterna alle applicazioni.
+
+Il ruolo di django è di generare l'HTML, i grafici e le configurazioni per le mappe, aggregando i dati del DB.
+
+Attraverso dei task-management, sono gestiti anche processi di importazione, catalogazione e preparazione dei dati.
+
+Memcache/Redis e il cache-generator
+-----------------------------------
+Per molte delle pagine, quelle che aggregano dati da molti record, il tempo di estrazione dati e di calcolo può raggiungere parecchie decine di secondi.
+In questi casi, per ottimizzare, abbiamo usato una cache (memcache, poi redis), che ci permette di non fare il calcolo a ogni richiesta di pagina.
+
+Per garantire agli utenti una navigazione fluida, le cache sono generate subito dopo l'import dei dati, simulando una navigazione completa delle pagine più pesanti, con cURL, lanciando lo script ``cache_generator.sh``.
+
 
 Tilestache, Mapnik, Leaflet
 ---------------------------
@@ -16,8 +27,6 @@ Tilestache, Mapnik, Leaflet
 Uwsgi, Nginx e Varnish
 -----------------------
 
-Memcache e il cache-generator
------------------------------
 
 Solr per le ricerche
 --------------------
