@@ -1,6 +1,10 @@
-Progetto django per i contenuti dinamici
-----------------------------------------
+Descrizione dell'architettura e delle criticità del progetto.
+
+Django
+------
+
 Le applicazioni sono:
+
 * progetti
 * soggetti
 * territori
