@@ -28,14 +28,13 @@ possono essere lanciati in parallelo su due shell differenti
 
     django-admin.py slugify --type=proj --verbosity=2
     django-admin.py slugify --type=rec --verbosity=2
-    django-admin.py slugify --type=nature --file=dati/nature_mapping.csv
-    django-admin.py slugify --type=topic --file=dati/topic_mapping.csv 
+    django-admin.py slugify --type=nature --file=dati/nature_mapping.csv (controllare)
+    django-admin.py slugify --type=topic --file=dati/topic_mapping.csv  (controllare)
 
-(dati/topic_mapping.csv va modificato)
 
 * rebuild indice solr::
 
-  django-admin.py rebuild_index --verbosity=3 --noinput
+  django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
 
 * allineare post del blog da altra macchina (dumpdata loaddata)::
 
