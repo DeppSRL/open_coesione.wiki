@@ -15,10 +15,21 @@
 * aggiustare gli spazi e le maiuscole nell'header progetti.csv
 
 * importare nuovi dati:: 
+    ln -s dati/datasetYYYYMMDD dati/dataset_latest
 
-    django-admin.py csvimport --csv-file=dati/dataset20120710/test/progetti.csv --verbosity=2 --type=proj --encoding="latin1"
-    django-admin.py csvimport --csv-file=dati/dataset20120710/test/localizzazioni.csv  --verbosity=2 --type=loc --encoding="latin1"
-    django-admin.py csvimport --csv-file=dati/dataset20120710/test/soggetti.csv  --verbosity=2 --type=rec --encoding="latin1"
+    # da lanciare in 6 shell diverse
+    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti.csv --verbosity=2 --type=proj \
+      --encoding="latin1" --limit=100000
+    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti.csv --verbosity=2 --type=proj \
+      --encoding="latin1" --offset=100000 --limit=100000
+    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti.csv --verbosity=2 --type=proj \
+      --encoding="latin1" --offset=200000 --limit=100000
+    ... 
+
+
+    django-admin.py csvimport --csv-file=dati/dataset_latest/localizzazioni.csv  --verbosity=2 --type=loc --encoding="latin1"
+    django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti.csv  --verbosity=2 --type=rec --encoding="latin1"
+    django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti.csv  --verbosity=2 --type=pay --encoding="latin1"
 
 (aggiungere dati CIPE)
 (occhio alle localizzazioni errate per province nuove (log))
