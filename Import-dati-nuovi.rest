@@ -15,6 +15,7 @@
 * aggiustare gli spazi e le maiuscole nell'header progetti.csv
 
 * importare nuovi dati:: 
+
     ln -s dati/datasetYYYYMMDD dati/dataset_latest
 
     # da lanciare in 6 shell diverse
