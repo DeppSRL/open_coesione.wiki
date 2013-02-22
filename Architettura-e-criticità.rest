@@ -1,5 +1,10 @@
 Progetto django per i contenuti dinamici
 ----------------------------------------
+Le applicazioni sono:
+* progetti
+* soggetti
+* territori
+* blog
 
 Tilestache, Mapnik, Leaflet
 ---------------------------
