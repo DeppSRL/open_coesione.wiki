@@ -1,0 +1,6 @@
+Progetto django per i contenuti dinamici
+Tilestache, Mapnik, Leaflet
+Uwsgi, Nginx e Varnish
+Memcache e il cache-generator
+Solr per le ricerche
+
