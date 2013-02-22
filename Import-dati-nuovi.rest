@@ -10,6 +10,7 @@
 
     /etc/init.d/memcached restart
 
+* verificare sito con totali a 0
 
 * aggiustare gli spazi e le maiuscole nell'header progetti.csv
 
@@ -19,6 +20,7 @@
     django-admin.py csvimport --csv-file=dati/dataset20120710/test/localizzazioni.csv  --verbosity=2 --type=loc --encoding="latin1"
     django-admin.py csvimport --csv-file=dati/dataset20120710/test/soggetti.csv  --verbosity=2 --type=rec --encoding="latin1"
 
+(aggiungere dati CIPE)
 (occhio alle localizzazioni errate per province nuove (log))
 
 i processi per le localizzazioni e i soggetti,
@@ -32,10 +34,6 @@ possono essere lanciati in parallelo su due shell differenti
     django-admin.py slugify --type=topic --file=dati/topic_mapping.csv  (controllare)
 
 
-* rebuild indice solr::
-
-  django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
-
 * allineare post del blog da altra macchina (dumpdata loaddata)::
 
     python manage.py dumpdata --indent=4 blog.Entry > entries.json
@@ -43,3 +41,22 @@ possono essere lanciati in parallelo su due shell differenti
 
     python manage.py loaddata entries.json 
     python manage.py loaddata messages_press.json 
+
+* rebuild indice solr::
+
+  django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
+
+* ri-generazione delle cache
+  ./cache_generator.sh
+
+Questi ultimi due processi sono estremamente lunghi, ma possono essere lanciati in parallelo, su due shell.
+
+* re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
+* re-start varnish
+
+Per testare, prima dello swap, fissare tilesN.deppsviluppo.org all'IP 30 in /etc/hosts
+E' importante che, su Aruba, tutti e due puntino al 20, perché l'IP di produzione
+rimane semore il 20.
+
+* swap degli IP su OVH (pannello ovh degli IP failover)
+* ri-ordinamento degli IP sui virtual server (pannello ovh del rack virtuale)
