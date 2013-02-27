@@ -32,8 +32,15 @@
     django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti.csv  --verbosity=2 --type=rec --encoding="latin1"
     django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti.csv  --verbosity=2 --type=pay --encoding="latin1"
 
-(aggiungere dati CIPE)
-(occhio alle localizzazioni errate per province nuove (log))
+* scaricare e importare le descrizioni PONREC, da http://www.ponrec.it/opendata/ponrec_opendata.csv::
+
+    python manage.py csvimport --csv-file=dati/dataset_latest/ponrec_data.csv --verbosity=2 --type=desc --encoding="utf8"
+
+* aggiungere dati CIPE::
+
+    python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
+    python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=cipeproj --encoding='utf8'
+
 
 i processi per le localizzazioni e i soggetti,
 possono essere lanciati in parallelo su due shell differenti
