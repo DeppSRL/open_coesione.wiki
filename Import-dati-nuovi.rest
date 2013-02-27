@@ -32,9 +32,11 @@
     django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti.csv  --verbosity=2 --type=rec --encoding="latin1"
     django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti.csv  --verbosity=2 --type=pay --encoding="latin1"
 
-* scaricare e importare le descrizioni PONREC, da http://www.ponrec.it/opendata/ponrec_opendata.csv::
+* scaricare e importare le descrizioni PONREC::
 
-    python manage.py csvimport --csv-file=dati/dataset_latest/ponrec_data.csv --verbosity=2 --type=desc --encoding="utf8"
+    wget http://www.ponrec.it/opendata/ponrec_opendata.csv
+    awk -F"|" '{if ($8!="") printf "%s|%s\n", $4,$8}' ponrec_opendata.csv  | sort > ponrec_opendata_reduced.csv
+    python manage.py csvimport --csv-file=dati/dataset_latest/ponrec_data_reduced.csv --verbosity=2 --type=desc --encoding="utf8"
 
 * aggiungere dati CIPE::
 
