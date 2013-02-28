@@ -44,7 +44,7 @@
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
 
-* estrarre i progetti CIPE con natura diversa da 03::
+* estrarre i progetti CIPE con natura diversa da 03 e modificarli a mano::
 
     awk -F'";"|^"|"$' '$4=="01"||$4=="02" {printf "%s;%s\n", $2,$4}' dati/dataset_fsc_20130215/patch_cup_natura_cipe.csv | sort 
 
