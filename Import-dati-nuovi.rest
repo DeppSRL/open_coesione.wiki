@@ -67,6 +67,13 @@ possono essere lanciati in parallelo su due shell differenti
     python manage.py loaddata entries.json 
     python manage.py loaddata messages_press.json 
 
+* verificare che tra i Temi non ci sia un tema 14.00 (None) nel menu
+* verificare che tra le Nature Lavori Pubblici sia trasformato in Infrastrutture
+
+* aggiungere la fonte per le descrizioni dei progetti::
+
+    Progetto.objects.filter(descrizione__isnull=False).update(fonte_descrizione='Open Data PON REC', fonte_url='http://www.ponrec.it/open-data')
+
 * rebuild indice solr::
 
   django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
