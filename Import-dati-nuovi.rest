@@ -78,7 +78,8 @@ possono essere lanciati in parallelo su due shell differenti
 
   django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
 
-* ri-generazione delle cache
+* ri-generazione delle cache::
+
   ./cache_generator.sh
 
 Questi ultimi due processi sono estremamente lunghi, ma possono essere lanciati in parallelo, su due shell.
