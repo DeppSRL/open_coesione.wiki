@@ -89,7 +89,7 @@ Questi ultimi due processi sono estremamente lunghi, ma possono essere lanciati 
 
 Per testare, prima dello swap, fissare tilesN.deppsviluppo.org all'IP 30 in /etc/hosts
 E' importante che, su Aruba, tutti e due puntino al 20, perché l'IP di produzione
-rimane semore il 20.
+rimane sempre il 20.
 
 * swap degli IP su OVH (pannello ovh degli IP failover)
 * ri-ordinamento degli IP sui virtual server (pannello ovh del rack virtuale)
