@@ -1,45 +1,36 @@
-* cancellare progetti e soggetti nel DB::
-
-    delete from progetti_localizzazione;
-    delete from progetti_pagamentoprogetto;
-    delete from progetti_ruolo;
-    delete from progetti_progetto;
-    delete from soggetti_soggetto;
-
-* far ripartire memcache::
-
-    /etc/init.d/memcached restart
-
-* verificare sito con totali a 0
-
-* aggiustare gli spazi e le maiuscole nell'header progetti.csv
+* prelevare i dati da DROPBOX e spostarli in /home/oc_rilasci/YYYY-MM-DD,
+  dove la data è la data di validità dei dati
 
 * importare nuovi dati:: 
 
     ln -s dati/datasetYYYYMMDD dati/dataset_latest
 
-    # da lanciare in 6 shell diverse
+    # da lanciare in 2 shell diverse al massimo
     django-admin.py csvimport --csv-file=dati/dataset_latest/progetti.csv --verbosity=2 --type=proj \
-      --encoding="latin1" --limit=100000
+      --limit=100000
     django-admin.py csvimport --csv-file=dati/dataset_latest/progetti.csv --verbosity=2 --type=proj \
-      --encoding="latin1" --offset=100000 --limit=100000
-    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti.csv --verbosity=2 --type=proj \
-      --encoding="latin1" --offset=200000 --limit=100000
-    ... 
+      --offset=100000 --limit=100000
+
+    django-admin.py csvimport --csv-file=dati/dataset_latest/localizzazioni.csv  --verbosity=2 --type=loc 
+    django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti.csv  --verbosity=2 --type=rec 
+    django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti.csv  --verbosity=2 --type=pay 
 
 
-    django-admin.py csvimport --csv-file=dati/dataset_latest/localizzazioni.csv  --verbosity=2 --type=loc --encoding="latin1"
-    django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti.csv  --verbosity=2 --type=rec --encoding="latin1"
-    django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti.csv  --verbosity=2 --type=pay --encoding="latin1"
+* rimozione vecchi dati for ITEM in (Progetto, Localizzazione, PagamentoProgetto, Soggetto)
+  
+    import datetime
+    i = ITEM.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
+    i.delete()
 
-* scaricare e importare le descrizioni PONREC::
+
+* se necessario, scaricare e importare le descrizioni PONREC::
 
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
     awk -F"|" '{if ($8!="") printf "%s|%s\n", $4,$8}' ponrec_opendata.csv  | sort > ponrec_opendata_reduced.csv
     python manage.py csvimport --csv-file=dati/dataset_latest/ponrec_opendata_reduced.csv --verbosity=2 --type=desc --encoding="utf8"
 
 
-* aggiungere dati CIPE::
+* se esistenti, aggiungere dati CIPE::
 
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
@@ -70,7 +61,7 @@ possono essere lanciati in parallelo su due shell differenti
 * verificare che tra i Temi non ci sia un tema 14.00 (None) nel menu
 * verificare che tra le Nature Lavori Pubblici sia trasformato in Infrastrutture
 
-* aggiungere la fonte per le descrizioni dei progetti::
+* se necessario, aggiungere la fonte per le descrizioni dei progetti::
 
     Progetto.objects.filter(descrizione__isnull=False).update(fonte_descrizione='Open Data PON REC', fonte_url='http://www.ponrec.it/open-data')
 
@@ -78,7 +69,9 @@ possono essere lanciati in parallelo su due shell differenti
 
   django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
 
-* ri-generazione delle cache::
+* azzeramento della cache redis
+
+* ri-generazione completa delle cache::
 
   ./cache_generator.sh
 
