@@ -67,9 +67,14 @@ possono essere lanciati in parallelo su due shell differenti
 
 * rebuild indice solr::
 
-  django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
+    django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
 
-* azzeramento della cache redis
+
+* azzeramento della cache redis::
+
+    redis-cli -n 1
+    flushdb
+   
 
 * ri-generazione completa delle cache::
 
