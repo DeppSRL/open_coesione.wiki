@@ -16,7 +16,7 @@
     django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti.csv  --verbosity=2 --type=pay 
 
 
-* rimozione vecchi dati for ITEM in (Progetto, Localizzazione, PagamentoProgetto, Soggetto)
+* rimozione vecchi dati for ITEM in (Progetto, Localizzazione, PagamentoProgetto, Soggetto)::
   
     import datetime
     i = ITEM.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
