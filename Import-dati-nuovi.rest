@@ -22,7 +22,6 @@
     i = ITEM.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
     i.delete()
 
-
 * se necessario, scaricare e importare le descrizioni PONREC::
 
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
@@ -30,7 +29,7 @@
     python manage.py csvimport --csv-file=dati/dataset_latest/ponrec_opendata_reduced.csv --verbosity=2 --type=desc --encoding="utf8"
 
 
-* se esistenti, aggiungere dati CIPE::
+* aggiungere dati CIPE (sempre, perché sono stati rimossi dal precedente punto)::
 
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
@@ -38,9 +37,6 @@
 * estrarre i progetti CIPE con natura diversa da 03 e modificarli a mano::
 
     awk -F'";"|^"|"$' '$4=="01"||$4=="02" {printf "%s;%s\n", $2,$4}' dati/dataset_fsc_20130215/patch_cup_natura_cipe.csv | sort 
-
-i processi per le localizzazioni e i soggetti,
-possono essere lanciati in parallelo su due shell differenti
 
 * slugify dei dati::
 
