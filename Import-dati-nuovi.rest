@@ -22,17 +22,20 @@
     i = ITEM.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
     i.delete()
 
-* se necessario, scaricare e importare le descrizioni PONREC::
-
-    wget http://www.ponrec.it/opendata/ponrec_opendata.csv
-    awk -F"|" '{if ($8!="") printf "%s|%s\n", $4,$8}' ponrec_opendata.csv  | sort > ponrec_opendata_reduced.csv
-    python manage.py csvimport --csv-file=dati/dataset_latest/ponrec_opendata_reduced.csv --verbosity=2 --type=desc --encoding="utf8"
-
 
 * aggiungere dati CIPE (sempre, perché sono stati rimossi dal precedente punto)::
 
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
+
+
+* scaricare e importare le descrizioni PONREC::
+
+    wget http://www.ponrec.it/opendata/ponrec_opendata.csv
+    awk -F"|" '{if ($8!="") printf "%s|%s\n", $4,$8}' ponrec_opendata.csv  | sort > ponrec_opendata_reduced.csv
+    python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=2 --type=desc --encoding="utf8"
+
+
 
 * slugify dei dati::
 
