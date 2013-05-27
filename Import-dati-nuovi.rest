@@ -53,6 +53,8 @@
     python manage.py loaddata entries.json 
     python manage.py loaddata messages_press.json 
 
+
+* verificare http://www.opencoesione.gov.it/fonti-di-finanziamento/#fondi-nazionali (tabella delibere CIPE)
 * verificare che tra i Temi non ci sia un tema 14.00 (None) nel menu
 * verificare che tra le Nature Lavori Pubblici sia trasformato in Infrastrutture
 
