@@ -1,4 +1,4 @@
-## Evoluzioni
+## Manutenzione evolutiva
 Sono richieste le quotazioni per le attività di manutenzione evolutiva
 
 ### Pagine aggregate per le nuove voci del menu
@@ -6,7 +6,7 @@ Le nuove voci Programmi UE FSE/FSE del menu devono portare a una pagina aggregat
 attraverso un link.
 
 ### Pagine statiche da aggiornare: PAC (Piano Azione Coesione)
-??
+Sono da aggiornare i contenuti di questa pagina
 
 ### Progetti doppi (FAS/FSC e CIPE) e progetti inattivi
 I progetti dei fondi FAS/FSC, che arriveranno e quelli CIPE, che già ci sono, 
@@ -36,7 +36,10 @@ Ricerche testuali a faccette (esempio CIPE):
 
 ### Resa dinamica delle fonti di finanziamento.
 Ora sono costruiti da CSV passati dal DPS, 
-Occorre vedere se si possono estrarre direttamente dal DB di opencoesione.
+Occorre vedere se si possono estrarre direttamente dal DB di opencoesione (DPS)
+
+### Spesa certificata
+Anche per questa sezione occorre vedere se è possibile l'aggiornamento dinamico da DB (DPS). Aspettiamo cmq i nuovi dati per aggiornare i grafici.
 
 ### API
 Quotare l'analisi per progettare e realizzare le API. Le API sono il motore per diffondere i dati alle altre applicazioni
