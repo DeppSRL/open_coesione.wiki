@@ -3,7 +3,7 @@
 
 * importare nuovi dati:: 
 
-    ln -s dati/datasetYYYYMMDD dati/dataset_latest
+    ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
     # da lanciare in 2 shell diverse al massimo
     django-admin.py csvimport --csv-file=dati/dataset_latest/progetti.csv --verbosity=2 --type=proj \
