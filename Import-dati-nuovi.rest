@@ -113,7 +113,7 @@
   ./cache_generate_soggetti.sh
 
 
-Questi ultimi tre processi sono estremamente lunghi, ma possono essere lanciati in parallelo, su tre shell.
+Questi ultimi tre processi sono estremamente lunghi, ma possono essere lanciati in parallelo, su shell diverse. Conviene lanciare il processo di ``rebuild_index`` e il ``cache_generate_aggregate``, e solo alla fine il ``cache_generate_soggetti``.
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
 * re-start varnish
