@@ -17,13 +17,13 @@
     done
     
     # da lanciare in shell diverse
-    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_0.csv --verbosity=2 --type=proj
-    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_1.csv --verbosity=2 --type=proj
-    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_2.csv --verbosity=2 --type=proj 
+    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_$i.csv --verbosity=2 --type=proj
 
-    django-admin.py csvimport --csv-file=dati/dataset_latest/localizzazioni.csv  --verbosity=2 --type=loc 
-    django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti.csv  --verbosity=2 --type=rec 
-    django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti.csv  --verbosity=2 --type=pay 
+    # la stessa procedura va seguita, se necessario per gli altri files
+
+    django-admin.py csvimport --csv-file=dati/dataset_latest/localizzazioni_$i.csv  --verbosity=2 --type=loc 
+    django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti_$i.csv  --verbosity=2 --type=rec 
+    django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti_$i.csv  --verbosity=2 --type=pay 
 
 
 * rimozione vecchi dati for ITEM in (Progetto, Localizzazione, PagamentoProgetto, Soggetto)::
