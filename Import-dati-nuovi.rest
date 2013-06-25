@@ -51,7 +51,9 @@
     p.delete()
 
     # soggetti con nessun progetto
-    s = 
+    from django.db.models import Count
+    s = Soggetto.objects.annotate(Count('progetto')).filter(progetto__count=0)
+    s.delete()
 
 
 * aggiungere dati CIPE (verificare se sono aggiornati, in caso vanno aggiornati)::
