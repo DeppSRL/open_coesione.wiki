@@ -45,13 +45,16 @@
 
 * rimozione vecchi dati:: 
 
+    # progetti non aggiornati
     import datetime
-    for item in (Progetto, Localizzazione, PagamentoProgetto, Soggetto):
-      i = item.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
-      i.delete()
+    p = Progetto.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), cipe_flag=False)
+    p.delete()
+
+    # soggetti con nessun progetto
+    s = 
 
 
-* aggiungere dati CIPE (sempre, perché sono stati rimossi dal precedente punto)::
+* aggiungere dati CIPE (verificare se sono aggiornati, in caso vanno aggiornati)::
 
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
