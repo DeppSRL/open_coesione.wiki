@@ -79,7 +79,7 @@
     django-admin.py slugify --type=topic --file=dati/topic_mapping.csv  (controllare)
 
 
-* allineare post del blog da altra macchina (dumpdata loaddata)::
+* allineare post del blog da altra macchina (dumpdata + loaddata)::
 
     python manage.py dumpdata --indent=4 blog.Entry > entries.json
     python manage.py dumpdata --indent=4 open_coesione  > messages_press.json
@@ -88,7 +88,7 @@
     python manage.py loaddata messages_press.json 
 
 
-* verificare http://www.opencoesione.gov.it/fonti-di-finanziamento/#fondi-nazionali (tabella delibere CIPE)
+* verificare http://oc2.staging.deppsvilup..../fonti-di-finanziamento/#fondi-nazionali (tabella delibere CIPE)
 * verificare che tra i Temi non ci sia un tema 14.00 (None) nel menu
 * verificare che tra le Nature Lavori Pubblici sia trasformato in Infrastrutture
 
@@ -109,9 +109,11 @@
 
 * ri-generazione completa delle cache::
 
-  ./cache_generator.sh
+  ./cache_generate_aggregate.sh
+  ./cache_generate_soggetti.sh
 
-Questi ultimi due processi sono estremamente lunghi, ma possono essere lanciati in parallelo, su due shell.
+
+Questi ultimi tre processi sono estremamente lunghi, ma possono essere lanciati in parallelo, su tre shell.
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
 * re-start varnish
