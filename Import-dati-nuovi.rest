@@ -62,11 +62,11 @@
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
 
 
-* scaricare e importare le descrizioni PONREC::
+* scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
 
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
-    head -n 1 ponrec_opendata.csv | awk -F"|" '{if ($8!="") printf "%s|%s\n", $4,$8}' > ponrec_opendata_reduced.csv
-    tail -n +1 ponrec_opendata.csv | awk -F"|" '{if ($8!="") printf "%s|%s\n", $4,$8}' | sort >> ponrec_opendata_reduced.csv
+    head -n 1 ponrec_opendata.csv | awk -F"|" '{if ($25!="") printf "%s|%s\n", $4,$25}' > ponrec_opendata_reduced.csv
+    tail -n +2 ponrec_opendata.csv | awk -F"|" '{if ($25!="") printf "%s|%s\n", $4,$25}' | sort >> ponrec_opendata_reduced.csv
     python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=2 --type=desc --encoding="utf8"
 
 
