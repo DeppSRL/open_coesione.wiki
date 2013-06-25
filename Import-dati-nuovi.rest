@@ -6,6 +6,7 @@
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
     # split del file dei progetti in chunks di dimensione SIZE
+    # cercare di ottenere 2 o 3 chunks, a seconda della ram a disposizione
     RECS=$(wc -l progetti_yyyymmdd.csv | awk {'print $1'})
     SIZE=200000
     for i in $(seq 2 $SIZE $RECS) 
@@ -15,11 +16,10 @@
       tail -n +$i progetti_yyyymmdd.csv | head -n $SIZE >> progetti_$CNT.csv 
     done
     
-    # da lanciare in 2 shell diverse al massimo
-    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti.csv --verbosity=2 --type=proj \
-      --limit=100000
-    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti.csv --verbosity=2 --type=proj \
-      --offset=100000 --limit=100000
+    # da lanciare in shell diverse
+    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_0.csv --verbosity=2 --type=proj
+    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_1.csv --verbosity=2 --type=proj
+    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_2.csv --verbosity=2 --type=proj 
 
     django-admin.py csvimport --csv-file=dati/dataset_latest/localizzazioni.csv  --verbosity=2 --type=loc 
     django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti.csv  --verbosity=2 --type=rec 
