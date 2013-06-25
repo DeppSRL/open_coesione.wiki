@@ -43,11 +43,12 @@
     django-admin.py csvimport --csv-file=dati/dataset_latest/$FILENAME_1.csv --verbosity=2 --type=proj
     django-admin.py csvimport --csv-file=dati/dataset_latest/$FILENAME_2.csv --verbosity=2 --type=proj
 
-* rimozione vecchi dati for ITEM in (Progetto, Localizzazione, PagamentoProgetto, Soggetto)::
-  
+* rimozione vecchi dati 
+
     import datetime
-    i = ITEM.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
-    i.delete()
+    for ITEM in (Progetto, Localizzazione, PagamentoProgetto, Soggetto):
+      i = $ITEM.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
+      i.delete()
 
 
 * aggiungere dati CIPE (sempre, perché sono stati rimossi dal precedente punto)::
