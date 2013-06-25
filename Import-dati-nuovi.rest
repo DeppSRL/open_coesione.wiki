@@ -65,7 +65,8 @@
 * scaricare e importare le descrizioni PONREC::
 
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
-    awk -F"|" '{if ($8!="") printf "%s|%s\n", $4,$8}' ponrec_opendata.csv  | sort > ponrec_opendata_reduced.csv
+    head -n 1 ponrec_opendata.csv | awk -F"|" '{if ($8!="") printf "%s|%s\n", $4,$8}' > ponrec_opendata_reduced.csv
+    tail -n +1 ponrec_opendata.csv | awk -F"|" '{if ($8!="") printf "%s|%s\n", $4,$8}' | sort >> ponrec_opendata_reduced.csv
     python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=2 --type=desc --encoding="utf8"
 
 
