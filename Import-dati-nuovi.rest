@@ -5,26 +5,43 @@
 
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
-    # split del file dei progetti in chunks di dimensione SIZE
-    # cercare di ottenere 2 o 3 chunks, a seconda della ram a disposizione
-    RECS=$(wc -l progetti_yyyymmdd.csv | awk {'print $1'})
-    SIZE=200000
-    for i in $(seq 2 $SIZE $RECS) 
+    # rinominare i files, eliminando la data, che rimane nel nome del path    
+    VALIDITY_DATE=20130430
+    for FILE in progetti soggetti pagamenti localizzazioni 
     do 
-      CNT=$(($i/$SIZE))
-      head -n 1 progetti_yyyymmdd.csv > progetti_$CNT.csv 
-      tail -n +$i progetti_yyyymmdd.csv | head -n $SIZE >> progetti_$CNT.csv 
+        mv ${FILE}_$VALIDITY_DATE.csv $FILE.csv
     done
+
+    ##
+    # function to split a filename.csv into chunks of size SIZE
+    # invoke with: 
+    #   split_csv_file progetti 250000
+    #   split_csv_file soggetti 100000
+    #   ...
+    split_csv_file() {
+        FILENAME=$1
+        SIZE=$2
+        RECS=$(wc -l $FILE.csv | awk {'print $1'})
+        for i in $(seq 2 $SIZE $RECS) 
+        do 
+            CNT=$(($i/$SIZE))
+            head -n 1 $FILENAME.csv > $FILENAME_$CNT.csv 
+            tail -n +$i $FILENAME.csv | head -n $SIZE >> $FILENAME_$CNT.csv 
+        done
+    }
+
+    # split dei file in chunks, la dimensione del chunk dipende
+    # dal numero dei record: alla fine ci devono essere 3 trunk al massimo
+    split_csv_file progetti 250000
+    split_csv_file soggetti 500000
+    split_csv_file pagamenti 2000000
+    split_csv_file location 250000
     
-    # da lanciare in shell diverse
-    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_$i.csv --verbosity=2 --type=proj
-
-    # la stessa procedura va seguita, se necessario per gli altri files
-
-    django-admin.py csvimport --csv-file=dati/dataset_latest/localizzazioni_$i.csv  --verbosity=2 --type=loc 
-    django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti_$i.csv  --verbosity=2 --type=rec 
-    django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti_$i.csv  --verbosity=2 --type=pay 
-
+    # da lanciare in (3) shell diverse
+    # con FILENAME = (progetti, soggetti, localizzazioni, pagamenti)
+    django-admin.py csvimport --csv-file=dati/dataset_latest/$FILENAME_0.csv --verbosity=2 --type=proj
+    django-admin.py csvimport --csv-file=dati/dataset_latest/$FILENAME_1.csv --verbosity=2 --type=proj
+    django-admin.py csvimport --csv-file=dati/dataset_latest/$FILENAME_2.csv --verbosity=2 --type=proj
 
 * rimozione vecchi dati for ITEM in (Progetto, Localizzazione, PagamentoProgetto, Soggetto)::
   
