@@ -3,5 +3,14 @@ Export dati regionali per i temi::
     for i in $(python manage.py dossier_temi --topic-list)
     do 
       echo $i
-      python manage.py dossier_temi --topic=$i > dati/dossier/$i.csv
+      python manage.py dossier_temi --topic=$i > dati/dossier/temi/$i.csv
+    done
+
+Export dati delle province::
+
+    python manage.py dossier_province > dati/dossier/province/tutte.csv
+    for i in aosta piemonte lombardia trentino veneto friuli liguria emilia toscana lazio marche umbria abruzzo campania molise puglia basilicata sicilia calabria sardegna
+    do
+        echo $i
+        python manage.py dossier_province --region=$i > dati/dossier/province/$i.csv
     done
