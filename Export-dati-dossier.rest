@@ -1,6 +1,5 @@
 Export dati regionali per i temi::
-
-    # export 
+ 
     for i in $(python manage.py dossier_temi --topic-list)
     do 
       echo $i
