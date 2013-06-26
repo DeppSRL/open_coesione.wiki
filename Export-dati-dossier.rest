@@ -9,7 +9,11 @@ Export dati regionali per i temi::
 Export dati delle province::
 
     python manage.py dossier_province > dati/dossier/province/tutte.csv
-    for i in aosta piemonte lombardia trentino veneto friuli liguria emilia toscana lazio marche umbria abruzzo campania molise puglia basilicata sicilia calabria sardegna
+    for i in aosta piemonte lombardia trentino veneto friuli \
+          liguria emilia toscana marche umbria \
+          lazio abruzzo campania molise \
+          puglia basilicata calabria \
+          sicilia sardegna
     do
         echo $i
         python manage.py dossier_province --region=$i > dati/dossier/province/$i.csv
