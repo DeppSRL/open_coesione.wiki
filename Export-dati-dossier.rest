@@ -3,5 +3,5 @@ Export dati regionali per i temi::
     for i in $(python manage.py dossier_temi --topic-list)
     do 
       echo $i
-      python manage.py dossier_temi --topic=$i > dati/dossier_espresso/$i.csv
+      python manage.py dossier_temi --topic=$i > dati/dossier/$i.csv
     done
