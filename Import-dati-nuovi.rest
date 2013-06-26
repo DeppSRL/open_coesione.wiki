@@ -98,6 +98,8 @@
 
 * rebuild indice solr::
 
+    s = Soggetto.objects.get(slug='')
+    s.update(slug='no-slug')
     django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
 
 
@@ -113,7 +115,7 @@
   ./cache_generate_soggetti.sh
 
 
-Questi ultimi tre processi sono estremamente lunghi, ma possono essere lanciati in parallelo, su shell diverse. Conviene lanciare il processo di ``rebuild_index`` e il ``cache_generate_aggregate``, e solo alla fine il ``cache_generate_soggetti``.
+Questi ultimi tre processi sono estremamente lunghi, e purtroppo non possono essere lanciati in parallelo, su shell diverse. 
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
 * re-start varnish
