@@ -111,12 +111,12 @@
 
 * ri-generazione completa delle cache::
 
-  ./cache_generate_aggregate.sh
+    ./cache_generate_aggregate.sh
 
-  # cache dei soggetti rigenerata con un task che estrae dinamicamente
-  # i soggetti con più di 200 progetti
-  # per gli altri il tempo di generazione live è < 1sec.
-  python manage.py generatecache --host=http://opencoesione.gov.it:8010 --type=recipients \
+    # cache dei soggetti rigenerata con un task che estrae dinamicamente
+    # i soggetti con più di 200 progetti
+    # per gli altri il tempo di generazione live è < 1sec.
+    python manage.py generatecache --host=http://opencoesione.gov.it:8010 --type=recipients \
       --big-recipient-treshold=200  
 
 
