@@ -120,6 +120,9 @@
       --big-recipient-treshold=200  --verbosity=3
 
 
+Questi ultimi processi sono lunghi, e purtroppo non possono essere lanciati in parallelo, su shell diverse. 
+
+
 La rigenerazione del soggetto lombardia edma, deve essere fatta usando un'altra tecnica, perché richiede 
 decine di minuti::
 
@@ -133,8 +136,6 @@ decine di minuti::
         --tematizzazione=$T
         --verbosity=3 --clear-cache
     done
-
-Questi ultimi tre processi sono estremamente lunghi, e purtroppo non possono essere lanciati in parallelo, su shell diverse. 
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
 * re-start varnish
