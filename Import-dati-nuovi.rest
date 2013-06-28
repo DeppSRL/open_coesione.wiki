@@ -117,8 +117,22 @@
     # i soggetti con più di 200 progetti
     # per gli altri il tempo di generazione live è < 1sec.
     python manage.py generatecache --host=http://opencoesione.gov.it:8010 --type=recipients \
-      --big-recipient-treshold=200  
+      --big-recipient-treshold=200  --verbosity=3
 
+
+La rigenerazione del soggetto lombardia edma, deve essere fatta usando un'altra tecnica, perché richiede 
+decine di minuti::
+
+    python manage.py preparesoggetto \
+      regione-lombardia-codice-beneficiario-edma-22226-80050050154 --verbosity=3 --clear-cache
+
+    for T in totale_costi totale_pagamenti totale_progetti
+    do
+      python manage.py preparesoggetto \
+        regione-lombardia-codice-beneficiario-edma-22226-80050050154 \
+        --tematizzazione=$T
+        --verbosity=3 --clear-cache
+    done
 
 Questi ultimi tre processi sono estremamente lunghi, e purtroppo non possono essere lanciati in parallelo, su shell diverse. 
 
