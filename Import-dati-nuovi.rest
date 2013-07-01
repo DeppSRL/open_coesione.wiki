@@ -109,6 +109,7 @@
     flushdb
    
 * verifica e rimozione soggetti multipli per slug unico::
+
     ## identificazione soggetti multipli per singolo slug
     double_s = [
         (s['slug'], s['n'])\
