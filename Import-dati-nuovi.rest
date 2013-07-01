@@ -135,31 +135,24 @@
 
 * ri-generazione completa delle cache::
 
-    ./cache_generate_aggregate.sh
+    # generazione cache pagine aggregate
+    # se clear-cache non è usato, gli oggetti in cache non sono generati
+    # genera le context-cache dei template, degli xml mapnik e dei json leaflet
+    python manage.py generatecache --type=home --verbosity=2 [--clear-cache]
+    python manage.py generatecache --type=temi --verbosity=2 [--clear-cache]
+    python manage.py generatecache --type=nature --verbosity=2 [--clear-cache]
+    python manage.py generatecache --type=regioni --verbosity=2 [--clear-cache]
+    python manage.py generatecache --type=province --verbosity=2 [--clear-cache]
 
     # cache dei soggetti rigenerata con un task che estrae dinamicamente
     # i soggetti con più di 200 progetti
     # per gli altri il tempo di generazione live è < 1sec.
-    python manage.py generatecache --host=http://opencoesione.gov.it:8010 --type=recipients \
-      --big-recipient-treshold=200  --verbosity=3
+    python manage.py generatecache --type=recipients --big-recipient-treshold=200  --verbosity=2 [--clear-cache]
 
+Nota
+ La rigenerazione del soggetto ``regione-lombardia-codice-beneficiario-edma-22226-80050050154``, 
+ richiede **tre ore**
 
-Questi ultimi processi sono lunghi, e purtroppo non possono essere lanciati in parallelo, su shell diverse. 
-
-
-La rigenerazione del soggetto lombardia edma, deve essere fatta usando un'altra tecnica, perché richiede 
-decine di minuti::
-
-    python manage.py preparesoggetto \
-      regione-lombardia-codice-beneficiario-edma-22226-80050050154 --verbosity=3 --clear-cache
-
-    for T in totale_costi totale_pagamenti totale_progetti
-    do
-      python manage.py preparesoggetto \
-        regione-lombardia-codice-beneficiario-edma-22226-80050050154 \
-        --tematizzazione=$T
-        --verbosity=3 --clear-cache
-    done
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
 * re-start varnish
