@@ -108,6 +108,29 @@
     redis-cli -n 1
     flushdb
    
+* verifica e rimozione soggetti multipli per slug unico::
+    ## identificazione soggetti multipli per singolo slug
+    double_s = [
+        (s['slug'], s['n'])\
+        for s in Soggetto.objects.all().values('slug').annotate(
+            n=Count('slug')
+        ).filter(n__gt=1).order_by('-n')
+    ] 
+
+    ## copia dati in un unico soggetto, rimozione degli altri
+    for i in range(len(double_s)):
+        ss = [s for s in Soggetto.objects.filter(slug=double_s[i][0])]
+        for soggetto in ss[:-1]:
+            for r in soggetto.ruoli:
+
+                dummy, created = Ruolo.objects.get_or_create(
+                    soggetto=ss[-1],
+                    progetto=r.progetto,
+                    ruolo=r.ruolo
+                )
+            soggetto.delete()
+        del ss
+
 
 * ri-generazione completa delle cache::
 
