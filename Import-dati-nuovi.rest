@@ -1,6 +1,10 @@
 * prelevare i dati da DROPBOX e spostarli in /home/oc_rilasci/YYYY-MM-DD,
   dove la data è la data di validità dei dati
 
+
+* verificare che sia presente in Territori, la località **Gravedona ed Uniti** al posto dei tre comuni di 
+**Gravedona**, **Germasino** e **Consiglio di Runo**.
+
 * importare nuovi dati:: 
 
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
@@ -132,6 +136,7 @@
             soggetto.delete()
         del ss
 
+* aggiornamento della data di pubblicazione in home (``templates/homepage.html``).
 
 * ri-generazione completa delle cache::
 
