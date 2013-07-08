@@ -2,7 +2,8 @@
   dove la data è la data di validità dei dati
 
 
-* verificare che sia presente in Territori, la località **Gravedona ed Uniti** al posto dei tre comuni di **Gravedona**, **Germasino** e **Consiglio di Runo**.
+* verificare che sia presente in Territori, la località **Gravedona ed Uniti** 
+  al posto dei tre comuni di **Gravedona**, **Germasino** e **Consiglio di Runo**.
 
 * importare nuovi dati:: 
 
