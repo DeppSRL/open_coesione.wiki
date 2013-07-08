@@ -147,6 +147,7 @@
     python manage.py generatecache --type=nature --verbosity=2 [--clear-cache]
     python manage.py generatecache --type=regioni --verbosity=2 [--clear-cache]
     python manage.py generatecache --type=province --verbosity=2 [--clear-cache]
+    python manage.py generatecache --type=estero --verbosity=2 [--clear-cache]
 
     # cache dei soggetti rigenerata con un task che estrae dinamicamente
     # i soggetti con più di 200 progetti
