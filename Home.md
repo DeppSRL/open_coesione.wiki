@@ -6,3 +6,5 @@
 
 
 ## Report
+
+* [19 giugno 2013](http://github.com/DeppSRL/open_coesione/wiki/Meeting-19-giugno)
