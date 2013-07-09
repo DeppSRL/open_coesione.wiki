@@ -18,3 +18,8 @@ Export dati delle province::
         echo $i
         python manage.py dossier_province --region=$i > dati/dossier/province/$i.csv
     done
+
+
+Export dai dati sui soggetti::
+
+    python manage.py dossier_soggetti > dati/dossier/soggetti.csv
