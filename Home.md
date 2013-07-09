@@ -1,5 +1,8 @@
 ## Procedure
-http://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-dati-spesa-certificata
+
+[Import nuovi dati](http://github.com/DeppSRL/open_coesione/wiki/Import-dati-nuovi)
+[Aggiornamento dati spesa certificata](http://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-dati-spesa-certificata)
+
 
 
 ## Report
