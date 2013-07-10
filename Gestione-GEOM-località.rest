@@ -22,7 +22,7 @@ Descrivo la procedura qui, che può essere utile in futuro.
     geu.save()
 
 * spostare i soggetti::
-    
+
     s_grav = Soggetto.objects.filter(territori=grav)
     s_grav.update(territorio=geu)
     s_germ = Soggetto.objects.filter(territori=germ)
@@ -31,7 +31,7 @@ Descrivo la procedura qui, che può essere utile in futuro.
     s_rumo.update(territorio=geu)
 
 * rimuovere i territori vecchi
-    
+
     grav.delete()
     rumo.delete()
     germ.delete()
