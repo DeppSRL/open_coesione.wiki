@@ -4,11 +4,12 @@ Questo comporta la definizione di un nuovo record in Territori, con la definizio
 
 Descrivo la procedura qui, che può essere utile in futuro.
 
-* creare un nuovo territorio **Gravedona Ed Uniti** con::
+* creare un nuovo territorio **Gravedona ed Uniti** con::
 
     cod_reg = 3
     cod_prov = 13
     cod_com = 013249
+
 
 * definire i nuovi confini (geom) a partire dall'*unione* dei vecchi::
 
