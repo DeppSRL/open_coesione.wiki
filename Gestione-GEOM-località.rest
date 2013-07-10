@@ -30,8 +30,9 @@ Descrivo la procedura qui, che può essere utile in futuro.
     s_rumo = Soggetto.objects.filter(territori=rumo)
     s_rumo.update(territorio=geu)
 
-* rimuovere i territori vecchi
+* rimuovere i territori vecchi::
 
     grav.delete()
     rumo.delete()
     germ.delete()
+
