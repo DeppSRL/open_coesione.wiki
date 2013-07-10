@@ -10,6 +10,7 @@
 
     # rinominare i files, eliminando la data, che rimane nel nome del path    
     VALIDITY_DATE=20130430
+    pushd dati/dataset_latest
     for FILE in progetti soggetti pagamenti localizzazioni 
     do 
         mv ${FILE}_$VALIDITY_DATE.csv $FILE.csv
