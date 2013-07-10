@@ -34,14 +34,18 @@
         done
     }
 
+
     # split dei file in chunks, la dimensione del chunk dipende
     # dal numero dei record: alla fine ci devono essere 3 trunk al massimo
     split_csv_file progetti 250000
     split_csv_file soggetti 500000
     split_csv_file pagamenti 2000000
     split_csv_file localizzazioni 250000
+
+    popd
     
-    # da lanciare in (3) shell diverse
+    ############################################################
+    # da lanciare a mano in (3) shell diverse
     # con FILENAME = (progetti, soggetti, localizzazioni, pagamenti)
     django-admin.py csvimport --csv-file=dati/dataset_latest/${FILENAME}_0.csv --verbosity=2 --type=proj
     django-admin.py csvimport --csv-file=dati/dataset_latest/${FILENAME}_1.csv --verbosity=2 --type=proj
