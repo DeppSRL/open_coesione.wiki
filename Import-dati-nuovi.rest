@@ -29,8 +29,8 @@
         for i in $(seq 2 $SIZE $RECS) 
         do 
             CNT=$(($i/$SIZE))
-            head -n 1 $FILENAME.csv > $FILENAME_$CNT.csv 
-            tail -n +$i $FILENAME.csv | head -n $SIZE >> $FILENAME_$CNT.csv 
+            head -n 1 $FILENAME.csv > ${FILENAME}_$CNT.csv 
+            tail -n +$i $FILENAME.csv | head -n $SIZE >> ${FILENAME}_$CNT.csv 
         done
     }
 
@@ -43,9 +43,9 @@
     
     # da lanciare in (3) shell diverse
     # con FILENAME = (progetti, soggetti, localizzazioni, pagamenti)
-    django-admin.py csvimport --csv-file=dati/dataset_latest/$FILENAME_0.csv --verbosity=2 --type=proj
-    django-admin.py csvimport --csv-file=dati/dataset_latest/$FILENAME_1.csv --verbosity=2 --type=proj
-    django-admin.py csvimport --csv-file=dati/dataset_latest/$FILENAME_2.csv --verbosity=2 --type=proj
+    django-admin.py csvimport --csv-file=dati/dataset_latest/${FILENAME}_0.csv --verbosity=2 --type=proj
+    django-admin.py csvimport --csv-file=dati/dataset_latest/${FILENAME}_1.csv --verbosity=2 --type=proj
+    django-admin.py csvimport --csv-file=dati/dataset_latest/${FILENAME}_2.csv --verbosity=2 --type=proj
 
 * rimozione vecchi dati:: 
 
