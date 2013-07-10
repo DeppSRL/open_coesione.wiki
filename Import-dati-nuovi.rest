@@ -25,7 +25,7 @@
     split_csv_file() {
         FILENAME=$1
         SIZE=$2
-        RECS=$(wc -l $FILE.csv | awk {'print $1'})
+        RECS=$(wc -l ${FILENAME}.csv | awk {'print $1'})
         for i in $(seq 2 $SIZE $RECS) 
         do 
             CNT=$(($i/$SIZE))
@@ -39,7 +39,7 @@
     split_csv_file progetti 250000
     split_csv_file soggetti 500000
     split_csv_file pagamenti 2000000
-    split_csv_file location 250000
+    split_csv_file localizzazioni 250000
     
     # da lanciare in (3) shell diverse
     # con FILENAME = (progetti, soggetti, localizzazioni, pagamenti)
