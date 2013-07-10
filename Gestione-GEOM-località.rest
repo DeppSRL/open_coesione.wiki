@@ -23,11 +23,11 @@ Descrivo la procedura qui, che può essere utile in futuro.
 
 * spostare i soggetti::
 
-    s_grav = Soggetto.objects.filter(territori=grav)
+    s_grav = Soggetto.objects.filter(territorio=grav)
     s_grav.update(territorio=geu)
-    s_germ = Soggetto.objects.filter(territori=germ)
+    s_germ = Soggetto.objects.filter(territorio=germ)
     s_germ.update(territorio=geu)
-    s_rumo = Soggetto.objects.filter(territori=rumo)
+    s_rumo = Soggetto.objects.filter(territorio=rumo)
     s_rumo.update(territorio=geu)
 
 * rimuovere i territori vecchi::
