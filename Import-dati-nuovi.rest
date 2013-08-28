@@ -1,11 +1,14 @@
 * prelevare i dati da DROPBOX e spostarli in /home/oc_rilasci/YYYY-MM-DD,
   dove la data è la data di validità dei dati
+  va creata la directory sotto ``home/oc_rilasci``, poi, su dropbox.com, si copia l'indirizzo link nel clipboard, e il fetch del file si fa con ``wget https://dropbox.com/....`` nel terminale
 
 
 * verificare, in Territori, **Gravedona ed Uniti** al posto dei tre comuni di **Gravedona**, **Germasino** e **Consiglio di Runo**
 
 * importare nuovi dati:: 
 
+    # refresh del link simbolico all'ultimo dataset
+    rm dati/dataset_latest
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
     # rinominare i files, eliminando la data, che rimane nel nome del path    
