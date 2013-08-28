@@ -16,7 +16,9 @@
     pushd dati/dataset_latest
     for FILE in progetti soggetti pagamenti localizzazioni 
     do 
-        mv ${FILE}_$VALIDITY_DATE.csv $FILE.csv
+        unzip ${FILE}_${VALIDITY_DATE}.zip
+        mv ${FILE}_${VALIDITY_DATE}.csv $FILE.csv
+        rm ${FILE}_${VALIDITY_DATE}.zip
     done
 
     ##
