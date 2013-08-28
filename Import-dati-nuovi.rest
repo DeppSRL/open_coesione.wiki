@@ -19,6 +19,7 @@
         unzip ${FILE}_${VALIDITY_DATE}.zip
         mv ${FILE}_${VALIDITY_DATE}.csv $FILE.csv
         rm ${FILE}_${VALIDITY_DATE}.zip
+        chmod a+r ${FILE}.csv
     done
 
     ##
