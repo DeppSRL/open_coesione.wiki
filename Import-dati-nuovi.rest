@@ -89,9 +89,11 @@
 
     django-admin.py slugify --type=proj --verbosity=2
     django-admin.py slugify --type=rec --verbosity=2
-    django-admin.py slugify --type=nature --file=dati/nature_mapping.csv (controllare)
-    django-admin.py slugify --type=topic --file=dati/topic_mapping.csv  (controllare)
+    django-admin.py slugify --type=nature --file=dati/nature_mapping.csv
+    django-admin.py slugify --type=topic --file=dati/topic_mapping.csv
 
+
+* nell'interfaccia di admin, modificare la short label per la Natura Lavori Pubblici in Infrastrutture
 
 * allineare post del blog e rassegna stampa da altra macchina (dumpdata + loaddata)::
 
