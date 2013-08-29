@@ -162,18 +162,18 @@
     # generazione cache pagine aggregate
     # se clear-cache non è usato, gli oggetti in cache non sono generati
     # genera le context-cache dei template, degli xml mapnik e dei json leaflet
-    python manage.py generatecache --type=home --verbosity=2 [--clear-cache]
-    python manage.py generatecache --type=temi --verbosity=2 [--clear-cache]
-    python manage.py generatecache --type=nature --verbosity=2 [--clear-cache]
-    python manage.py generatecache --type=regioni --verbosity=2 [--clear-cache]
-    python manage.py generatecache --type=province --verbosity=2 [--clear-cache]
-    python manage.py generatecache --type=estero --verbosity=2 [--clear-cache]
-    python manage.py generatecache --type=programmi --verbosity=2 [--clear-cache]
+    python manage.py generatecache --type=home --verbosity=2 --clear-cache
+    python manage.py generatecache --type=temi --verbosity=2 --clear-cache
+    python manage.py generatecache --type=nature --verbosity=2 --clear-cache
+    python manage.py generatecache --type=regioni --verbosity=2 --clear-cache
+    python manage.py generatecache --type=province --verbosity=2 --clear-cache
+    python manage.py generatecache --type=estero --verbosity=2 --clear-cache
+    python manage.py generatecache --type=programmi --verbosity=2 --clear-cache
 
     # cache dei soggetti rigenerata con un task che estrae dinamicamente
     # i soggetti con più di 200 progetti
     # per gli altri il tempo di generazione live è < 1sec.
-    python manage.py generatecache --type=recipients --big-recipient-treshold=200  --verbosity=2 [--clear-cache]
+    python manage.py generatecache --type=recipients --big-recipients-treshold=200  --verbosity=2 --clear-cache
 
 Nota
  La rigenerazione del soggetto ``regione-lombardia-codice-beneficiario-edma-22226-80050050154``, 
