@@ -182,7 +182,7 @@ Nota
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
 * re-start varnish
-* clean ``/home/tilestache/cache/*```
+* clean ``/home/tilestache/cache/*``
 
 Per testare, prima dello swap, fissare tilesN.deppsviluppo.org all'IP 30 in /etc/hosts
 E' importante che, su Aruba, tutti e due puntino al 20, perché l'IP di produzione
