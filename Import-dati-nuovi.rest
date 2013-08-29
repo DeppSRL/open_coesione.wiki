@@ -104,12 +104,12 @@
     python manage.py loaddata messages_press.json 
 
 * sync della cartella con i documenti pdf della rassegna stampa.
-  i file sono portati da ``ovh-oc2`` in locale, poi spostati su ``ovh-oc1``,
+  i file sono portati da ``ovh-oc1`` in locale, poi spostati su ``ovh-oc2``,
   ``ovh-oc1`` punta sempre al server in produzione (IP: 20), 
   mentre ``ovh-oc2`` sempre al server di staging (IP: 30)::
 
-    rsync -rtvuzp root@ovh-oc2:/home/open_coesione/media/ media/ 
-    rsync -rtvuzp media/ root@ovh-oc1:/home/open_coesione/media/ 
+    rsync -rtvuzp root@ovh-oc1:/home/open_coesione/media/ media/ 
+    rsync -rtvuzp media/ root@ovh-oc2:/home/open_coesione/media/ 
 
 * verificare http://oc2.staging.deppsvilup..../fonti-di-finanziamento/#fondi-nazionali (tabella delibere CIPE)
 * verificare che tra i Temi non ci sia un tema 14.00 (None) nel menu
