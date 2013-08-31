@@ -184,9 +184,10 @@ Nota
 * re-start varnish
 * clean ``/home/tilestache/cache/*``
 
-Per testare, prima dello swap, fissare tilesN.deppsviluppo.org all'IP 30 in /etc/hosts
-E' importante che, su Aruba, tutti e due puntino al 20, perché l'IP di produzione
-rimane sempre il 20.
-
+Messa in produzione definitiva
+==============================
 * swap degli IP su OVH (pannello ovh degli IP failover)
 * ri-ordinamento degli IP sui virtual server (pannello ovh del rack virtuale)
+Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
+* nella macchina di produzione: ``TILESTACHE_URL = "http://tiles.deppsviluppo.org"``
+* nella macchina di staging: ``TILESTACHE_URL = "http://tiles.staging.deppsviluppo.org"``
