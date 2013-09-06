@@ -68,7 +68,10 @@
     from django.db.models import Count
     s = Soggetto.objects.annotate(Count('progetto')).filter(progetto__count=0)
     s.delete()
-
+    
+    # localizzazioni non aggiornate
+    l = Localizzazione.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
+    l.delete()
 
 * aggiungere dati CIPE (verificare se sono aggiornati, in caso vanno aggiornati)::
 
