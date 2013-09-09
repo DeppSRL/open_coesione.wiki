@@ -68,6 +68,10 @@
     from django.db.models import Count
     s = Soggetto.objects.annotate(Count('progetto')).filter(progetto__count=0)
     s.delete()
+
+    # ruoli non aggiornati
+    r = Ruolo.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
+    r.delete()
     
     # localizzazioni non aggiornate
     l = Localizzazione.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
