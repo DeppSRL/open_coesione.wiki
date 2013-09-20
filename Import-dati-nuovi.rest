@@ -70,12 +70,14 @@
     s.delete()
 
     # ruoli non aggiornati
-    r = Ruolo.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
-    r.delete()
+    # r = Ruolo.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
+    # r.delete()
+
+    #### occhio a non eliminare le localizzazioni e i ruoli dei progetti CIPE
     
     # localizzazioni non aggiornate
-    l = Localizzazione.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
-    l.delete()
+    # l = Localizzazione.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
+    # l.delete()
 
 * aggiungere dati CIPE (verificare se sono aggiornati, in caso vanno aggiornati)::
 
