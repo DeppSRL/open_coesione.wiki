@@ -122,6 +122,11 @@
 
 * verificare http://oc2.staging.deppsvilup..../fonti-di-finanziamento/#fondi-nazionali (tabella delibere CIPE)
 * verificare che tra i Temi non ci sia un tema 14.00 (None) nel menu
+
+  se c'è, bisogna assegnare i progetti di quel tema al tema 8.00;
+  questo succede perché il Tema Competitività delle imprese nei progetti CIPE 
+  è descritto come Competitività per le imprese.
+
 * verificare che tra le Nature Lavori Pubblici sia trasformato in Infrastrutture
 
 * se necessario, aggiungere la fonte per le descrizioni dei progetti::
