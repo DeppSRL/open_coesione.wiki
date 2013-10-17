@@ -1,9 +1,17 @@
 * prelevare i dati da DROPBOX e spostarli in /home/oc_rilasci/YYYY-MM-DD,
   dove la data è la data di validità dei dati
-  va creata la directory sotto ``home/oc_rilasci``, poi, su dropbox.com, si copia l'indirizzo link nel clipboard, e il fetch del file si fa con ``wget https://dropbox.com/....`` nel terminale
+  
+  * creare la directory ``home/oc_rilasci/YYYY-MM-DD``, 
+  * condividere la cartella su dropbox.com, 
+  * copiare l'indirizzo link nel clipboard, 
+  * fetchare il file con ``wget https://dropbox.com/....`` nel terminale
+  * rinominare il file come ``[progetti|soggetti|pagamenti|lacalizzazioni]_YYYYMMDD.zip``
 
 
-* verificare, in Territori, **Gravedona ed Uniti** al posto dei tre comuni di **Gravedona**, **Germasino** e **Consiglio di Runo**
+* verificare, in ``shell_plus``, che ci sia **Gravedona ed Uniti** al posto dei tre comuni di **Gravedona**, **Germasino** e **Consiglio di Runo**::
+    
+    >>> Territorio.objects.filter(denominazione__icontains='gravedona')
+    [<Territorio: Gravedona ed Uniti>]
 
 * importare nuovi dati:: 
 
@@ -12,7 +20,7 @@
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
     # rinominare i files, eliminando la data, che rimane nel nome del path    
-    VALIDITY_DATE=20130430
+    VALIDITY_DATE=20130831
     pushd dati/dataset_latest
     for FILE in progetti soggetti pagamenti localizzazioni 
     do 
@@ -51,11 +59,12 @@
     popd
     
     ############################################################
-    # da lanciare a mano in (3) shell diverse
-    # con FILENAME = (progetti, soggetti, localizzazioni, pagamenti)
-    django-admin.py csvimport --csv-file=dati/dataset_latest/${FILENAME}_0.csv --verbosity=2 --type=proj
-    django-admin.py csvimport --csv-file=dati/dataset_latest/${FILENAME}_1.csv --verbosity=2 --type=proj
-    django-admin.py csvimport --csv-file=dati/dataset_latest/${FILENAME}_2.csv --verbosity=2 --type=proj
+    # da lanciare a mano in (3 o 4) shell diverse
+    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_N.csv --verbosity=2 --type=proj
+    django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti_N.csv --verbosity=2 --type=rec
+    django-admin.py csvimport --csv-file=dati/dataset_latest/localizzazioni_N.csv --verbosity=2 --type=loc
+    django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti_N.csv --verbosity=2 --type=pay
+
 
 * rimozione vecchi dati:: 
 
