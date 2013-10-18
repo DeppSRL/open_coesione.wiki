@@ -80,14 +80,14 @@
     s = Soggetto.objects.annotate(Count('progetto')).filter(progetto__count=0)
     s.delete()
 
-    # ruoli non aggiornati
-    # r = Ruolo.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
-    # r.delete()
-
     #### occhio a non eliminare le localizzazioni e i ruoli dei progetti CIPE
     
+    # ruoli non aggiornati
+    # r = Ruolo.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
+    # r.delete()
+
     # localizzazioni non aggiornate
-    # l = Localizzazione.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD))
+    # l = Localizzazione.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
     # l.delete()
 
 * aggiungere dati CIPE (verificare se sono aggiornati, in caso vanno aggiornati)::
