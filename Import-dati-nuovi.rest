@@ -95,6 +95,8 @@
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
 
+* modificate i dati relativi a Tema principale con codice 14 (i file del CIPE contengono dei label errati)
+
 
 * scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
 
