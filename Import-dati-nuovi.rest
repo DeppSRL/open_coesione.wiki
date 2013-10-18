@@ -7,7 +7,6 @@
   * fetchare il file con ``wget https://dropbox.com/....`` nel terminale
   * rinominare il file come ``[progetti|soggetti|pagamenti|lacalizzazioni]_YYYYMMDD.zip``
 
-
 * verificare, in ``shell_plus``, che ci sia **Gravedona ed Uniti** al posto dei tre comuni di **Gravedona**, **Germasino** e **Consiglio di Runo**::
     
     >>> Territorio.objects.filter(denominazione__icontains='gravedona')
