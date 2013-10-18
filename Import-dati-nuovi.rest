@@ -61,11 +61,11 @@
     popd
     
     ############################################################
-    # da lanciare a mano in (3 o 4) shell diverse
-    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_N.csv --verbosity=2 --type=proj
-    django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti_N.csv --verbosity=2 --type=rec
-    django-admin.py csvimport --csv-file=dati/dataset_latest/localizzazioni_N.csv --verbosity=2 --type=loc
-    django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti_N.csv --verbosity=2 --type=pay
+    # da lanciare a mano in (3 o 4) shell diverse, per N=[0,1,2,3]
+    django-admin.py csvimport --csv-file=dati/dataset_latest/progetti_$N.csv --verbosity=2 --type=proj
+    django-admin.py csvimport --csv-file=dati/dataset_latest/soggetti_$N.csv --verbosity=2 --type=rec
+    django-admin.py csvimport --csv-file=dati/dataset_latest/localizzazioni_$N.csv --verbosity=2 --type=loc
+    django-admin.py csvimport --csv-file=dati/dataset_latest/pagamenti_$N.csv --verbosity=2 --type=pay
 
 
 * rimozione vecchi dati:: 
