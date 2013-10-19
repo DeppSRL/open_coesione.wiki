@@ -137,7 +137,7 @@
 
     Progetto.objects.filter(descrizione__isnull=False).update(fonte_descrizione='Open Data PON REC', fonte_url='http://www.ponrec.it/open-data')
 
-* controllo soggetto con slug vuoti
+* controllo soggetto con slug vuoti::
 
     s = Soggetto.objects.get(slug='')
     s.update(slug='no-slug')
