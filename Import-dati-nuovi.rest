@@ -94,8 +94,7 @@
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
 
-* modificate i dati relativi a Tema principale con codice 14 (i file del CIPE contengono dei label errati)
-
+* modificate i dati relativi a Tema principale con codice 14 (i file del CIPE contengono dei label errati) e trasportarli nel Tema con codice principale 8 (e secondario 8.00)
 
 * scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
 
@@ -133,11 +132,6 @@
     rsync -rtvuzp media/ root@ovh-oc2:/home/open_coesione/media/ 
 
 * verificare http://oc2.staging.deppsvilup..../fonti-di-finanziamento/#fondi-nazionali (tabella delibere CIPE)
-* verificare che tra i Temi non ci sia un tema 14.00 (None) nel menu
-
-  se c'è, bisogna assegnare i progetti di quel tema al tema 8.00;
-  questo succede perché il Tema Competitività delle imprese nei progetti CIPE 
-  è descritto come Competitività per le imprese.
 
 * verificare che tra le Nature Lavori Pubblici sia trasformato in Infrastrutture
 
@@ -145,11 +139,10 @@
 
     Progetto.objects.filter(descrizione__isnull=False).update(fonte_descrizione='Open Data PON REC', fonte_url='http://www.ponrec.it/open-data')
 
-* rebuild indice solr::
+* controllo soggetto con slug vuoti
 
     s = Soggetto.objects.get(slug='')
     s.update(slug='no-slug')
-    django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
 
 
 * azzeramento della cache redis::
@@ -201,9 +194,9 @@
     # per gli altri il tempo di generazione live è < 1sec.
     python manage.py generatecache --type=recipients --big-recipients-treshold=200  --verbosity=2 --clear-cache
 
-Nota
- La rigenerazione del soggetto ``regione-lombardia-codice-beneficiario-edma-22226-80050050154``, 
- richiede **tre ore**
+* ricostruzione dell'indice SOLR::
+
+    django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
 
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
