@@ -3,7 +3,9 @@ Questo perché esistono dei progetti localizzati su più di una regione,
 che, nella somma aggregata vengono contati una volta sola, mentre sono sommati ogni volta
 nei totali parziali delle regioni.
 
+
 Questo script permette di calcolare il totale dei finanziamenti su più regioni::
+
 
     from decimal import Decimal
     from django.db.models import Count
@@ -19,4 +21,8 @@ Questo script permette di calcolare il totale dei finanziamenti su più regioni:
 
     print totale
 
+A questa cifra va aggiunto il finanziamento dei progetti di ambito nazionale:
+http://opencoesione.gov.it/territori/ambito-nazionale/
+e quello dei progetti di ambito esteri:
+http://opencoesione.gov.it/territori/ambito-estero/.
 
