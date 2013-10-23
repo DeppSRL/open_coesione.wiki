@@ -1,0 +1,20 @@
+La somma dei finanziamenti delle regioni è maggiore del totale dei finanziamenti nella home.
+Questo perché esistono dei progetti localizzati su più di una regione,
+che, nella somma aggregata vengono contati una volta sola, mentre sono sommati ogni volta
+nei totali parziali delle regioni.
+
+Questo script permette di calcolare il totale dei finanziamenti su più regioni::
+
+    from decimal import Decimal
+    from django.db.models import Count
+    from progetti.models import Progetto
+
+    p = Progetto.objects.annotate(num_loc=Count('localizzazione')).filter(num_loc__gt=1)
+    totale = Decimal()
+    for pml in p:
+        n_reg = pml.localizzazione_set.values('territorio__cod_reg').distinct().count()
+        if n_reg > 1:
+            totale += pml.fin_totale_pubblico
+            print pml, pml.fin_totale_pubblico, n_reg
+
+    print totale
