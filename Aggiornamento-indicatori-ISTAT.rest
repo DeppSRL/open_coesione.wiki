@@ -1,0 +1,19 @@
+Il task ``istat_dps_update`` che fa scraping sul sito DPS, verifica che ci sia uno zip nuovo da scaricare ed estrae tutti i CSV degli indicatori necessari (di default in ``dati/istat/static/csv/``).
+
+L'opzione ``collectstatic`` effettua la copia dei csv in ``sitestatic/csv/``.
+
+L'opzione ``force-all`` forza lo scaricamento e la rigenerazione di tutti i csv.
+
+In **sviluppo**, si può invocare il task con l'opzione ``force-all`` e poi linkare i csv prodotti nella
+directory ``static/csv``::
+
+    python manage.py istat_dps_update --force-all
+    ln -s dati/istat/csv/* static/csv/
+
+
+In **produzione**, si può linkare, in ``/etc/cron.daily``, uno script che contiene::
+
+    pushd /home/open-coesione
+    . /home/virtualenvs/open_coesione/bin/activate
+    python manage.py istat_dps_update --collectstatic
+
