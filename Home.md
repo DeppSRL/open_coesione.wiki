@@ -4,7 +4,7 @@
 * [Aggiornamento dati spesa certificata](http://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-dati-spesa-certificata)
 * [Export dati dossier](http://github.com/DeppSRL/open_coesione/wiki/Export-dati-dossier)
 * [Gestione località](http://github.com/DeppSRL/open_coesione/wiki/Gestione-GEOM-localit%C3%A0)
-
+* [Correzione titoli progetti con CF mascherati](https://github.com/DeppSRL/open_coesione/wiki/Correzione-titoli-progetti-con-CF-mascherato)
 ## Report
 
 * [19 giugno 2013](http://github.com/DeppSRL/open_coesione/wiki/Meeting-19-giugno)
