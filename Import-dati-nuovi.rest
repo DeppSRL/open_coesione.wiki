@@ -139,9 +139,11 @@
 
     python manage.py dumpdata --indent=4 blog.Entry > entries.json
     python manage.py dumpdata --indent=4 open_coesione  > messages_press.json
+    python manage.py dumpdata --indent=4 progetti.SegnalazioneProgetto > segnalazioni.json
 
     python manage.py loaddata entries.json 
     python manage.py loaddata messages_press.json 
+    python manage.py loaddata segnalazioni.json 
 
 * sync della cartella con i documenti pdf della rassegna stampa.
   i file sono portati da ``ovh-oc1`` in locale, poi spostati su ``ovh-oc2``,
