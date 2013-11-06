@@ -1,0 +1,13 @@
+In un file ``titoli_cf_errato_masked.csv`` sono elencati ``codice_locale`` e ``titolo_progetto``
+dei progetti che sono stati inviati con titolo contenente il CF anche se era da mascherare.
+La procedura per modificare i titoli, a partire dal csv, può essere eseguita nella python shell::
+
+    import csv
+    csvfile = open('titoli_cf_errato_masked.csv', 'rb')
+    reader = csv.reader(csvfile, delimiter=';')
+    r = reader.next() # skip first line (header)
+    for r in reader:
+        print r[0]
+        p = Progetto.objects.get(pk=r[0])
+        p.titolo_progetto = r[1]
+        p.save()
