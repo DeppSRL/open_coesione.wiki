@@ -12,7 +12,7 @@ Procedura di import per i dati CIPE::
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
 
-    # correzione della Natura
+    # correzione della Natura per 10 progetti differenti
     p = Progetto.objects.filter(pk__in=(
       'IPS_00099', 'IPS_00100', 'IPS_00109', 'UPS_00014',
       'UPS_00024', 'UPS_00026', 'UPS_00027', 'UPS_00028', 'UPS_00047', 'UPS_00069'
