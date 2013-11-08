@@ -226,7 +226,11 @@
 
 * ricostruzione dell'indice SOLR::
 
+    # ricostruzione completa (utile quando cambia lo schema o lastruttura dei dati)    
     django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
+    
+    # update (se ci sono cambi dei valori)
+    django-admin.py update_index --verbosity=3 --batch-size=500 [progetti|soggetti]
 
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
