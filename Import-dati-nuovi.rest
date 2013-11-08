@@ -103,6 +103,15 @@
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
 
+    # correzione della Natura
+    p = Progetto.objects.filter(pk__in=(
+      'IPS_00099', 'IPS_00100', 'IPS_00109', 'UPS_00014', 
+      'UPS_00024', 'UPS_00026', 'UPS_00027', 'UPS_00028', 'UPS_00047', 'UPS_00069'
+    )) 
+    natura1 = ClassificazioneAzione.objects.get(pk='01')
+    p.update(classificazione_azione=natura1)
+
+
 * modificate i dati relativi a Tema principale con codice 14 (i file del CIPE contengono dei label errati) e trasportarli nel Tema con codice principale 8 (e secondario 8.00)::
 
     >>> tema_comp = Tema.objects.get(codice='8.00')
