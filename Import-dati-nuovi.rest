@@ -130,9 +130,13 @@
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
     head -n 1 ponrec_opendata.csv | awk -F"|" '{if ($25!="") printf "%s|%s\n", $4,$25}' > ponrec_opendata_reduced.csv
     tail -n +2 ponrec_opendata.csv | awk -F"|" '{if ($25!="") printf "%s|%s\n", $4,$25}' | sort >> ponrec_opendata_reduced.csv
-    python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=2 --type=desc --encoding="utf8"
+    python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=3 --type=pongat --encoding="utf8"
 
+* scaricare e importare le descrizioni PONGAT::
 
+    # scaricare il CSV dal sito del dps (link in basso)
+    wget http://www.dps.tesoro.it/documentazione/[FILENAME.csv] -O dati/pongat_YYYYMMDD.csv
+    python manage.py csvimport --csv-file=pongat_YYYYMMDD.csv --verbosity=3 --type=pongat 
 
 * slugify dei dati::
 
