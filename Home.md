@@ -1,5 +1,6 @@
 ## Procedure
 * [Import nuovi dati](http://github.com/DeppSRL/open_coesione/wiki/Import-dati-nuovi)
+* [Disattivazione progetti eliminati](http://github.com/DeppSRL/open_coesione/wiki/Disattivazione-progetti-eliminati)
 * [Import dati CIPE](https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE)
 * [Aggiornamento dati spesa certificata](http://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-dati-spesa-certificata)
 * [Export dati dossier](http://github.com/DeppSRL/open_coesione/wiki/Export-dati-dossier)
