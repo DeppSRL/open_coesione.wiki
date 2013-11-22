@@ -20,6 +20,7 @@
     rm dati/dataset_latest
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
+
     # rinominare i files, eliminando la data, che rimane nel nome del path    
     VALIDITY_DATE=20130831
     pushd dati/dataset_latest
