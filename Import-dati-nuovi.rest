@@ -130,9 +130,12 @@
 * scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
 
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
+    mv ponrec_opendata.csv dati/
+    pushd dati
     head -n 1 ponrec_opendata.csv | awk -F"|" '{if ($25!="") printf "%s|%s\n", $4,$25}' > ponrec_opendata_reduced.csv
     tail -n +2 ponrec_opendata.csv | awk -F"|" '{if ($25!="") printf "%s|%s\n", $4,$25}' | sort >> ponrec_opendata_reduced.csv
-    python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=3 --type=pongat --encoding="utf8"
+    popd
+    python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=3 --type=ponrec --encoding="utf8"
 
 * scaricare e importare le descrizioni PONGAT::
 
