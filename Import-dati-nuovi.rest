@@ -110,7 +110,7 @@
       'IPS_00099', 'IPS_00100', 'IPS_00109', 'UPS_00014', 
       'UPS_00024', 'UPS_00026', 'UPS_00027', 'UPS_00028', 'UPS_00047', 'UPS_00069'
     )) 
-    natura1 = ClassificazioneAzione.objects.get(pk='01.00')
+    natura1 = ClassificazioneAzione.objects.get(pk='01.99')
     p.update(classificazione_azione=natura1)
 
 
