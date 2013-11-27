@@ -1,0 +1,23 @@
+Per aggiornare la spesa certificata, partendo dal file Excel, copiato in dati/spesa_certificata
+
+* Esportare in formato CSV, direttamente da Excel (separatore ";", newline: "\n\r")
+* Verificare gli accenti in due delle linee del CSV
+* Lanciare il task di import::
+
+    python manage.py spesacertificata \
+      --csv-file=dati/spesa_certificata/2_Target_Risultati_20131031.csv \
+      --dest-path=dati/spesa_certificata/ --verbosity=3
+
+* Copiare il file su tutte e due le macchine::
+
+    scp open_coesione/static/csv/spesa_certificata/co* \ 
+        root@ovhd1:/home/open_coesione/open_coesione/static/csv/spesa_certificata/
+
+    scp open_coesione/static/csv/spesa_certificata/co* 
+        root@ovhd2:/home/open_coesione/open_coesione/static/csv/spesa_certificata/
+
+* Aggiornare i CSV e restart sui server::
+    
+    python manage.py collectstatic --noinput
+    /etc/init.d/uwsgi restart
+    /etc/init.d/varnish restart
