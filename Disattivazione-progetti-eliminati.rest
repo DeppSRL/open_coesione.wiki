@@ -5,6 +5,7 @@ Per identificare i progetti rimossi da un import all'altro, occorre prima proced
     psql -Uguglielmo open_coesione \
       -c"select '\"' || cod_locale_progetto || '\"' from progetti_progetto" | \
       tail -n+3 | sed 's/^[ \t]*//' | sort > clp_db.csv
+    # da questo file va eliminata manualmente la prima riga
 
     # estrazione codici locali di tutti i progetti dell'ultimo import (quelli validi)
     cat dati/dataset_latest/progetti.csv | awk -F";" '{print $1}' | sort > clp_valid.csv
