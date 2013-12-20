@@ -11,10 +11,10 @@ Per identificare i progetti rimossi da un import all'altro, occorre prima proced
     cat dati/dataset_latest/progetti.csv | awk -F";" '{print $1}' | sort > clp_valid.csv
 
     # identificazione progetti da disattivare
-    comm -23 clp_db.csv clp_orig.csv > clp_invalid.csv
+    comm -23 clp_db.csv clp_valid.csv > clp_invalid.csv
 
     # identificazione progetti da controllare (potrebbero non essere stati importati) 
-    comm -13 clp_db.csv clp_orig.csv > clp_check.csv
+    comm -13 clp_db.csv clp_valid.csv > clp_check.csv
 
     # lancio del tas di disattivazione bulk
     pyhton manage.py deactivate --csv-file=clp_invalid.csv [--dryrun]
