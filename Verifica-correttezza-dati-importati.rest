@@ -27,6 +27,7 @@ che corrisponda a ``clp_check.csv``::
     for f in progetti soggetti localizzazioni pagamenti
     do
       head -n 1 ../${f}.csv  > ${f}.csv
+      echo ${f}.csv
       cat clp_check.csv | xargs -I {} grep -n {} ../${f}.csv >> ${f}.csv
     done
     popd
