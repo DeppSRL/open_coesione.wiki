@@ -32,11 +32,10 @@ che corrisponda a ``clp_check.csv``::
     done
     popd
 
-A questo punto si può procedere con il lancio dell'import, per questo subset di dati,
-impostando la ``verbosity`` a 3::
+A questo punto si può procedere con il lancio dell'import, per questo subset di dati::
 
-    python manage.py csvimport --csv-file=dati/dataset_latest/check/progetti.csv --verbosity=3 --type=proj
-    python manage.py csvimport --csv-file=dati/dataset_latest/check/soggetti.csv --verbosity=3 --type=rec
-    python manage.py csvimport --csv-file=dati/dataset_latest/check/localizzazioni.csv --verbosity=3 --type=loc
-    python manage.py csvimport --csv-file=dati/dataset_latest/check/pagamenti.csv --verbosity=3 --type=pay
+    python manage.py csvimport --csv-file=dati/dataset_latest/check/progetti.csv --verbosity=2 --type=proj
+    python manage.py csvimport --csv-file=dati/dataset_latest/check/soggetti.csv --verbosity=2 --type=rec
+    python manage.py csvimport --csv-file=dati/dataset_latest/check/localizzazioni.csv --verbosity=2 --type=loc
+    python manage.py csvimport --csv-file=dati/dataset_latest/check/pagamenti.csv --verbosity=2 --type=pay
 
