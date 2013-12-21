@@ -28,7 +28,7 @@ che corrisponda a ``clp_check.csv``::
     do
       head -n 1 ../${f}.csv  > ${f}.csv
       echo ${f}.csv
-      cat clp_check.csv | xargs -I {} grep -n {} ../${f}.csv >> ${f}.csv
+      cat clp_check.csv | xargs -I {} grep {} ../${f}.csv >> ${f}.csv
     done
     popd
 
