@@ -1,6 +1,5 @@
 Per identificare i progetti rimossi da un import all'altro, occorre prima procedere con l'import dei progetti a partire dai nuovi dati, poi seguire questi passi::
 
-
     # estrazione codici locali di tutti i progetti da DB
     psql -Uguglielmo open_coesione \
       -c"select '\"' || cod_locale_progetto || '\"' from progetti_progetto" | \
