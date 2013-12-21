@@ -7,7 +7,8 @@ Per identificare i progetti rimossi da un import all'altro, occorre prima proced
     # da questo file va eliminata manualmente la prima riga
 
     # estrazione codici locali di tutti i progetti dell'ultimo import (quelli validi)
-    cat dati/dataset_latest/progetti.csv | awk -F";" '{print $1}' | sort > clp_valid.csv
+    # è già eliminata l'intestazione
+    cat dati/dataset_latest/progetti.csv | awk -F";" '{print $1}' | tail -n+2 | sort > clp_valid.csv
 
     # identificazione progetti da disattivare
     comm -23 clp_db.csv clp_valid.csv > clp_invalid.csv
