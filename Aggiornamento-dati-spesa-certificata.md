@@ -11,3 +11,10 @@ Poi occorre lanciare questo task::
         --csv-file=dati/spesa_certificata/2_Target_Risultati_20130531.csv  \
         --verbosity=3 --dest-path=open_coesione/static/csv/spesa_certificata/
 
+
+In produzione, basta fare un ``collectstatic`` e un restart di Varnish::
+
+    python manage collectstatic --noinput
+    /etc/init.d/varnish restart
+
+
