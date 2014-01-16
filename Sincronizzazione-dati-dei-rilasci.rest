@@ -1,0 +1,10 @@
+I dati rilasciati sono messi su Dropbox dal DPS.
+
+Sono trasferiti su staging, in ``/home/oc_rilasci``.
+Devono essere sincronizzati sulle due macchine OC e può essere fatto attraverso ``rsync``, 
+a partire dalla macchina ``staging``::
+
+    pushd /home/oc_rilasci
+    rsync -rtvuz --progress ./* root@ovhd1:/home/oc_rilasci/ 
+    rsync -rtvuz --progress ./* root@ovhd2:/home/oc_rilasci/ 
+    popd
