@@ -140,7 +140,7 @@
 * scaricare e importare le descrizioni PONGAT::
 
     # scaricare il CSV dal sito del dps (link in basso)
-    wget http://www.dps.tesoro.it/documentazione/[FILENAME.csv] -O dati/pongat_YYYYMMDD.csv
+    wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O dati/pongat_20130831.csv
     python manage.py csvimport --csv-file=dati/pongat_YYYYMMDD.csv --verbosity=3 --type=pongat 
 
 * slugify dei dati::
