@@ -17,6 +17,6 @@ Per identificare i progetti rimossi da un import all'altro, occorre prima proced
     # identificazione progetti da controllare (potrebbero non essere stati importati) 
     comm -13 clp_db.csv clp_valid.csv > clp_check.csv
 
-    # lancio del tas di disattivazione bulk
+    # lancio del task di disattivazione bulk (non disattiva i progetti CIPE)
     python manage.py deactivate --csv-file=clp_invalid.csv [--dryrun]
 
