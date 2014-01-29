@@ -5,7 +5,7 @@ I contatti sono gestiti attraverso un DB::
            |----------------|1        N|----------------|            |---------------|
            | first_name     |----------* contact (FK)   |N          1| name          |
            | last_name      |          | source (FK)    *------------| uri           |
-           | email          |          | sub_type       |            +---------------+
+           | email          |          | type           |            +---------------+
            +----------------+          | role           |                    1|
                                        | notes          |                     |
                                        +----------------+                     |
