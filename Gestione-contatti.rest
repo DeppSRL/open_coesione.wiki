@@ -1,33 +1,31 @@
 I contatti sono gestiti attraverso un DB::
 
-
-
            +----------------+          +----------------+            +---------------+
            |    Contact     |          |  Subscription  |            |    Source     |
            |----------------|1        N|----------------|            |---------------|
-           | first_name     +----------| contact (FK)   |N          1| name          |
-           | last_name      |          | source (FK)    |------------+ uri           |
-           | email          |          | sub_type       |            |               |
-           +----------------+          | role           |            +--------+------+
-                                       | notes          |                    1|
+           | first_name     |----------* contact (FK)   |N          1| name          |
+           | last_name      |          | source (FK)    *------------| uri           |
+           | email          |          | sub_type       |            +---------------+
+           +----------------+          | role           |                    1|
+                                       | notes          |                     |
                                        +----------------+                     |
                                                 |1                            |
                                                 |                             |
                                                 |N                            |
-                                     +----------+----------+                  |
+                                     +----------*----------+                  |
                                      | SubscriptionContext |                  |
                                      |---------------------|                  |
                                      | subscription (FK)   |                  |
                                      | context  (FK)       |                  |
-                                     +----------+----------+                  |
+                                     +----------*----------+                  |
                                                 |N                            |
                                                 |                             |
                                                 |1                            |
-                                        +-------+--------+                    |
+                                        +----------------+                    |
                                         |    Context     |                    |
                                         |----------------|                    |
                                         | name           |N                   |
-                                        | description    +--------------------+
+                                        | description    *--------------------+
                                         | source (FK)    |
                                         +----------------+
 
