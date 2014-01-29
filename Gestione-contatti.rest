@@ -38,5 +38,4 @@ Le estrazioni in CSV possono essere di questa forma::
 
     first_name;last_name;email;source_name;source_uri;subscription_type;context1,context2,context3,...
 
-dove ``contexts_list`` è un elenco di contesti di interesse, che usa un carattere di separazione differente
-rispetto a quello usato nel CSV
+dove è importante che l'elenco di contesti di interesse usi un carattere di separazione differente rispetto a quello usato nel CSV
