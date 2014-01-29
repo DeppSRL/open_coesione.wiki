@@ -1,36 +1,38 @@
 I contatti sono gestiti attraverso un DB::
 
-             +----------------+          +----------------+            +---------------+
-             |    Contact     |          |  Subscription  |            |    Source     |
-             |----------------|1        N|----------------|            |---------------|
-             | first_name     +----------| contact (FK)   |N          1| name          |
-             | last_name      |          | source (FK)    |------------+ uri           |
-             | email          |          | sub_type       |            |               |
-             +----------------+          | note           |            +--------+------+
-                                         +----------------+                    1|
-                                                  |1                            |
-                                                  |                             |
-                                                  |                             |
-                                                  |N                            |
-                                       +----------+----------+                  |
-                                       | SubscriptionContext |                  |
-                                       |---------------------|                  |
-                                       | subscription (FK)   |                  |
-                                       | context  (FK)       |                  |
-                                       +----------+----------+                  |
-                                                  |N                            |
-                                                  |                             |
-                                                  |1                            |
-                                          +-------+--------+                    |
-                                          |    Context     |                    |
-                                          |----------------|                    |
-                                          | name           |N                   |
-                                          | description    +--------------------+
-                                          | source (FK)    |
-                                          +----------------+
+
+
+           +----------------+          +----------------+            +---------------+
+           |    Contact     |          |  Subscription  |            |    Source     |
+           |----------------|1        N|----------------|            |---------------|
+           | first_name     +----------| contact (FK)   |N          1| name          |
+           | last_name      |          | source (FK)    |------------+ uri           |
+           | email          |          | sub_type       |            |               |
+           +----------------+          | role           |            +--------+------+
+                                       | notes          |                    1|
+                                       +----------------+                     |
+                                                |1                            |
+                                                |                             |
+                                                |N                            |
+                                     +----------+----------+                  |
+                                     | SubscriptionContext |                  |
+                                     |---------------------|                  |
+                                     | subscription (FK)   |                  |
+                                     | context  (FK)       |                  |
+                                     +----------+----------+                  |
+                                                |N                            |
+                                                |                             |
+                                                |1                            |
+                                        +-------+--------+                    |
+                                        |    Context     |                    |
+                                        |----------------|                    |
+                                        | name           |N                   |
+                                        | description    +--------------------+
+                                        | source (FK)    |
+                                        +----------------+
 
 Un ``Contact`` contiene esclusivamente l'email e il nome e cognome (non obbligatori).
-Un contatto può iscriversi alla newsletter da ``Source`` (siti) differenti ed essere di un certo tipo (``sub_type``): [cittadino, public servant, developer, giornalista, ...]. 
+Un contatto può iscriversi alla newsletter da ``Source`` (siti) differenti ed essere di un certo tipo (``sub_type``): [cittadino, public servant, developer, giornalista, ...] ed avere un dato ruolo (``role``). 
 
 Il ``Context`` serve per identificare eventuali aree di interesse, all'interno di un determinato sito.
 
