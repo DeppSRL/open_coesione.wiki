@@ -30,7 +30,7 @@ I contatti sono gestiti attraverso un DB::
                                         +----------------+
 
 Un ``Contact`` contiene esclusivamente l'email e il nome e cognome (non obbligatori).
-Un contatto può iscriversi alla newsletter da ``Source`` (siti) differenti ed essere di un certo tipo (``sub_type``): [cittadino, public servant, developer, giornalista, ...] ed avere un dato ruolo (``role``). 
+Un contatto può iscriversi (``Subscription``) alla newsletter da ``Source`` (siti) differenti ed essere di un certo ``sub_type`` (cittadino, public servant, developer, giornalista, ...) ed avere un dato ``role``.
 
 Il ``Context`` serve per identificare eventuali aree di interesse, all'interno di un determinato sito.
 
