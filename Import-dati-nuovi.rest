@@ -82,6 +82,10 @@
     l = Localizzazione.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
     l.delete()
 
+    # pagamenti non aggiornati
+    pp = PagamentoProgetto.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
+    pp.delete()
+
     # soggetti con nessun progetto
     from django.db.models import Count
     s = Soggetto.objects.annotate(Count('progetto')).filter(progetto__count=0)
