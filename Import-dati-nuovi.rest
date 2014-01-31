@@ -83,7 +83,9 @@
     l.delete()
 
     # pagamenti non aggiornati
-    pp = PagamentoProgetto.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
+    pp = PagamentoProgetto.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), 
+           progetto__cipe_flag=False
+         )
     pp.delete()
 
     # soggetti con nessun progetto
