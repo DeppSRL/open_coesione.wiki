@@ -69,27 +69,24 @@
 
 * disattivazione vecchi progetti, vedere http://github.com/DeppSRL/open_coesione/wiki/Disattivazione-progetti-eliminati
 
-* rimozione vecchi dati (DEPRECATA):: 
+* rimozione vecchi ruoli e localizzazioni:: 
 
-    # progetti non aggiornati
-    import datetime
-    p = Progetto.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), cipe_flag=False)
-    p.delete()
+    #### identificare il timestamp di inizio dell'import
+    #### occhio a non eliminare le localizzazioni e i ruoli dei progetti CIPE
+    
+    # ruoli non aggiornati
+    r = Ruolo.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
+    r.delete()
+
+    # localizzazioni non aggiornate
+    l = Localizzazione.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
+    l.delete()
 
     # soggetti con nessun progetto
     from django.db.models import Count
     s = Soggetto.objects.annotate(Count('progetto')).filter(progetto__count=0)
     s.delete()
 
-    #### occhio a non eliminare le localizzazioni e i ruoli dei progetti CIPE
-    
-    # ruoli non aggiornati
-    # r = Ruolo.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
-    # r.delete()
-
-    # localizzazioni non aggiornate
-    # l = Localizzazione.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
-    # l.delete()
 
 * aggiungere dati CIPE (verificare se sono aggiornati, in caso vanno aggiornati)::
     
