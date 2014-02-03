@@ -178,10 +178,6 @@
 
 * verificare http://oc2.staging.deppsvilup..../fonti-di-finanziamento/#fondi-nazionali (tabella delibere CIPE)
 
-* se necessario, aggiungere la fonte per le descrizioni dei progetti::
-
-    Progetto.objects.filter(descrizione__isnull=False).update(fonte_descrizione='Open Data PON REC', fonte_url='http://www.ponrec.it/open-data')
-
 * rimozione soggetto con slug vuoti::
 
     s = Soggetto.objects.filter(slug='')
