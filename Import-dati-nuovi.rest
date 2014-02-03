@@ -135,6 +135,8 @@
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
     mv ponrec_opendata.csv dati/
     pushd dati
+    # remove bom chars with:
+    # vi ponrec_opendata.csv [:set nobomb; :wq]
     head -n 1 ponrec_opendata.csv | awk -F"|" '{if ($25!="") printf "%s|%s\n", $4,$25}' > ponrec_opendata_reduced.csv
     tail -n +2 ponrec_opendata.csv | awk -F"|" '{if ($25!="") printf "%s|%s\n", $4,$25}' | sort >> ponrec_opendata_reduced.csv
     popd
