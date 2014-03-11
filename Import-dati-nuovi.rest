@@ -267,6 +267,7 @@ Messa in produzione definitiva
 * swap degli IP su OVH (pannello ovh degli IP failover)
 * ri-ordinamento degli IP sui virtual server (pannello ovh del rack virtuale)
 
+
 Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
 
 * nella macchina di produzione: ``TILESTACHE_URL = "http://tiles.deppsviluppo.org"``
