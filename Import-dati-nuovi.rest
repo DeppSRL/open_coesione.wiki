@@ -12,6 +12,7 @@
     >>> Territorio.objects.filter(denominazione__icontains='gravedona')
     [<Territorio: Gravedona ed Uniti>]
 
+
 * assicurarsi che nei settings ``DEBUG=False``
 
 
