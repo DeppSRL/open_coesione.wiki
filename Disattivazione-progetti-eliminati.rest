@@ -13,7 +13,6 @@ Per identificare i progetti rimossi da un import all'altro, occorre prima proced
     sort clp_valid_tmp.csv > vlp_valid.csv
     rm clp_valid_tmp.csv
 
-
     # identificazione progetti da disattivare
     comm -23 clp_db.csv clp_valid.csv > clp_invalid.csv
 
