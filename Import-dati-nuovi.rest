@@ -1,6 +1,7 @@
 * prelevare i dati da DROPBOX e spostarli in /home/oc_rilasci/YYYY-MM-DD,
   dove la data è la data di validità dei dati
   
+
   * creare la directory ``home/oc_rilasci/YYYY-MM-DD``,
   * condividere la cartella su dropbox.com, 
   * copiare l'indirizzo link nel clipboard, 
