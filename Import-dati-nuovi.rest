@@ -84,17 +84,19 @@
 
     #### identificare il timestamp di inizio dell'import
     #### occhio a non eliminare le localizzazioni e i ruoli dei progetti CIPE
-    
+    import datetime
+    dt = datetime.datetime(YYYY,MM,DD)
+
     # ruoli non aggiornati
-    r = Ruolo.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
+    r = Ruolo.objects.filter(modified__lt=dt, progetto__cipe_flag=False)
     r.delete()
 
     # localizzazioni non aggiornate
-    l = Localizzazione.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), progetto__cipe_flag=False)
+    l = Localizzazione.objects.filter(modified__lt=dt, progetto__cipe_flag=False)
     l.delete()
 
     # pagamenti non aggiornati
-    pp = PagamentoProgetto.objects.filter(modified__lt=datetime.datetime(YYYY,MM,DD), 
+    pp = PagamentoProgetto.objects.filter(modified__lt=dt, 
            progetto__cipe_flag=False
          )
     pp.delete()
