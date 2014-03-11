@@ -75,6 +75,10 @@
 
 * disattivazione vecchi progetti, vedere http://github.com/DeppSRL/open_coesione/wiki/Disattivazione-progetti-eliminati
 
+* marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
+
+    python manage.py markoverlapping dati/dataset_latest/sostituzioni.csv -v3
+
 * rimozione vecchi ruoli e localizzazioni:: 
 
     #### identificare il timestamp di inizio dell'import
