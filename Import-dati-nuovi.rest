@@ -183,9 +183,9 @@
     python manage.py loaddata segnalazioni.json 
 
 * sync della cartella con i documenti pdf della rassegna stampa.
-  i file sono portati da ``ovh-oc1`` in locale, poi spostati su ``ovh-oc2``,
-  ``ovh-oc1`` punta sempre al server in produzione (IP: 20), 
-  mentre ``ovh-oc2`` sempre al server di staging (IP: 30)::
+  i file sono portati da ``ovhd1`` in locale, poi spostati su ``ovhd2``,
+  ``ovhd1`` punta sempre al server in produzione (IP: 20), 
+  mentre ``ovhd2`` sempre al server di staging (IP: 30)::
 
     rsync -rtvuzp root@ovhd1:/home/open_coesione/media/ media/ 
     rsync -rtvuzp media/ root@ovhd2:/home/open_coesione/media/ 
