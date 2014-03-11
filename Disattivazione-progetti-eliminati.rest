@@ -1,14 +1,18 @@
 Per identificare i progetti rimossi da un import all'altro, occorre prima procedere con l'import dei progetti a partire dai nuovi dati, poi seguire questi passi::
 
-    # estrazione codici locali di tutti i progetti da DB
+    # estrazione codici locali di tutti i progetti non-cipe da DB
     psql -Uguglielmo open_coesione \
-      -c"select '\"' || cod_locale_progetto || '\"' from progetti_progetto" | \
+      -c"select '\"' || cod_locale_progetto || '\"' from progetti_progetto where cipe_flag=false;" | \
       tail -n+3 | sed 's/^[ \t]*//' | sort > clp_db.csv
     # da questo file va eliminata manualmente la prima riga
 
     # estrazione codici locali di tutti i progetti dell'ultimo import (quelli validi)
     # è già eliminata l'intestazione
-    cat dati/dataset_latest/progetti.csv | awk -F";" '{print $1}' | tail -n+2 | sort > clp_valid.csv
+    cat dati/dataset_latest/progetti.csv | awk -F";" '{print $1}' | tail -n+2 | sort > clp_valid_tmp.csv
+    cat dati/dataset_latest/progetti_FSC0713.csv | awk -F";" '{print $1}' | tail -n+2 | sort >> clp_valid_tmp.csv
+    sort clp_valid_tmp.csv > vlp_valid.csv
+    rm clp_valid_tmp.csv
+
 
     # identificazione progetti da disattivare
     comm -23 clp_db.csv clp_valid.csv > clp_invalid.csv
