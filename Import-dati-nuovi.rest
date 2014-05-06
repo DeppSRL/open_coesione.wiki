@@ -270,6 +270,11 @@ Messa in produzione definitiva
 
 Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
 
-
 * nella macchina di produzione: ``TILESTACHE_URL = "http://tiles.deppsviluppo.org"``
 * nella macchina di staging: ``TILESTACHE_URL = "http://tiles.staging.deppsviluppo.org"``
+
+Attivazione/Disattivazione script di backup
+
+* nella macchina di produzione: linkare lo script /home/backup.sh, come oc_backup in /etc/cron.daily
+* nella macchina di staging: rimuovere il link oc_backup da /etc/cron.daily
+
