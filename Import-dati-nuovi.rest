@@ -27,10 +27,13 @@
     pushd dati/dataset_latest
     for FILE in progetti soggetti pagamenti localizzazioni 
     do 
-        # unzip o unrar x ${FILE}_${VALIDITY_DATE}.zip
-        mv ${FILE}_${VALIDITY_DATE}.csv $FILE.csv
-        rm ${FILE}_${VALIDITY_DATE}.zip
-        chmod a+r ${FILE}.csv
+        for FONTE in FS0713 FSC0713 PAC
+        do
+            # unzip o unrar x ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
+            rm ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
+            chmod a+r ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
+            chmod u+w ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
+        done
     done
 
     ##
@@ -54,25 +57,25 @@
 
     # split dei file in chunks, la dimensione del chunk dipende
     # dal numero dei record: alla fine ci devono essere 3 trunk al massimo
-    split_csv_file progetti 250000
-    split_csv_file soggetti 500000
-    split_csv_file pagamenti 2000000
-    split_csv_file localizzazioni 250000
+    split_csv_file progetti_FS0713_${VALIDITY_DATE} 250000
+    split_csv_file soggetti_FS0713_${VALIDITY_DATE} 500000
+    split_csv_file pagamenti_FS0713_${VALIDITY_DATE} 2000000
+    split_csv_file localizzazioni_FS0713_${VALIDITY_DATE} 250000
 
     popd
     
     ############################################################
     # da lanciare a mano in (3 o 4) shell diverse, per N=[0,1,2,3]
-    python manage.py csvimport --csv-file=dati/dataset_latest/progetti_$N.csv --verbosity=2 --type=proj
-    python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_$N.csv --verbosity=2 --type=rec
-    python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_$N.csv --verbosity=2 --type=loc
-    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_$N.csv --verbosity=2 --type=pay
+    python manage.py csvimport --csv-file=dati/dataset_latest/progetti_FS0713_${VALIDITY_DATE}_$N.csv --verbosity=2 --type=proj
+    python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_FS0713_${VALIDITY_DATE}_$N.csv --verbosity=2 --type=rec
+    python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_FS0713_${VALIDITY_DATE}_$N.csv --verbosity=2 --type=loc
+    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FS0713_${VALIDITY_DATE}_$N.csv --verbosity=2 --type=pay
 
     # da lanciare su una sola shell
-    python manage.py csvimport --csv-file=dati/dataset_latest/progetti_FSC0713.csv --verbosity=2 --type=proj
-    python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_FSC0713.csv --verbosity=2 --type=rec
-    python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_FSC0713.csv --verbosity=2 --type=loc
-    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FSC0713.csv --verbosity=2 --type=pay
+    python manage.py csvimport --csv-file=dati/dataset_latest/progetti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=proj
+    python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=rec
+    python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=loc
+    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
 
 * disattivazione vecchi progetti, vedere http://github.com/DeppSRL/open_coesione/wiki/Disattivazione-progetti-eliminati
 
@@ -281,4 +284,3 @@ Attivazione/Disattivazione script di backup
   * ``/home/open_coesione/daily_tasks.sh``, come ``oc_daily_tasks``
 
 * nella macchina di staging: rimuovere i link ``oc_backup`` e ``oc_daily_tasks`` da ``/etc/cron.daily``
-
