@@ -1,4 +1,5 @@
-Prima occorre lanciare la disattivazione dei progetti inattivi segnalati dal DPS
+Prima occorre lanciare la disattivazione dei progetti inattivi segnalati dal DPS::
+
     python manage.py deactivate --csv-file=dati/dataset_latest/progetti_inattivi_${VALIDITY_DATE} [--dryrun]
 
 Dopo quest'operazione, per identificare eventuali progetti da rimuovere, non segnalati correttamente, 
