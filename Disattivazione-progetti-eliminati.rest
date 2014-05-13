@@ -15,7 +15,7 @@ occorre seguire questi passi::
     csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_FS0713_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_valid_tmp.csv
     csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_FSC0713_${VALIDITY_DATE}.csv | tail -n+2 | sort >> clp_valid_tmp.csv
     csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_PAC_${VALIDITY_DATE}.csv | tail -n+2 | sort >> clp_valid_tmp.csv
-    sort clp_valid_tmp.csv > clp_valid.csv
+    sort clp_valid_tmp.csv | uniq > clp_valid.csv
     rm clp_valid_tmp.csv
 
     # identificazione progetti da disattivare
