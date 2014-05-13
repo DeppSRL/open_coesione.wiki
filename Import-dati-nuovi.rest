@@ -81,7 +81,7 @@
 
 * marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
 
-    python manage.py markoverlapping dati/dataset_latest/sostituzioni.csv -v2 [--dry-run]
+    python manage.py markoverlapping --csv-file=dati/dataset_latest/sostituzioni.csv -v2 [--dry-run]
 
 
 * rimozione vecchi ruoli e localizzazioni:: 
