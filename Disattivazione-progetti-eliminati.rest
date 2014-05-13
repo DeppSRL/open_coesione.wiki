@@ -5,9 +5,9 @@ Prima occorre lanciare la disattivazione dei progetti inattivi segnalati dal DPS
 Dopo quest'operazione, per identificare eventuali progetti da rimuovere, non segnalati correttamente, 
 occorre seguire questi passi::
 
-    # estrazione codici locali di tutti i progetti non-cipe da DB
+    # estrazione codici locali di tutti i progetti attivi, non-cipe da DB
     psql -Uguglielmo open_coesione \
-      -c"select '\"' || cod_locale_progetto || '\"' from progetti_progetto where cipe_flag=false;" | \
+      -c"select '\"' || cod_locale_progetto || '\"' from progetti_progetto where cipe_flag=false and active_flag=true;" | \
       tail -n+3 | sed 's/^[ \t]*//' | sed 's/"//g' | sort | tail -n+2 > clp_db.csv
 
     # estrazione codici locali di tutti i progetti dell'ultimo import (quelli validi)
