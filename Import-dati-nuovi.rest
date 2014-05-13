@@ -208,7 +208,6 @@
         ss = [s for s in Soggetto.objects.filter(slug=double_s[i][0])]
         for soggetto in ss[:-1]:
             for r in soggetto.ruoli:
-
                 dummy, created = Ruolo.objects.get_or_create(
                     soggetto=ss[-1],
                     progetto=r.progetto,
