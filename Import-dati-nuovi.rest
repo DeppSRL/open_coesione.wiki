@@ -77,6 +77,11 @@
     python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=loc
     python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
 
+    python manage.py csvimport --csv-file=dati/dataset_latest/progetti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=proj
+    python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=rec
+    python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=loc
+    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
+
 * disattivazione vecchi progetti, vedere http://github.com/DeppSRL/open_coesione/wiki/Disattivazione-progetti-eliminati
 
 * marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
