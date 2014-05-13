@@ -159,8 +159,8 @@
     pushd dati
     # remove bom chars with:
     # vi ponrec_opendata.csv [:set nobomb; :wq]
-    head -n 1 ponrec_opendata.csv | awk -F"|" '{if ($25!="") printf "%s|%s\n", $4,$25}' > ponrec_opendata_reduced.csv
-    tail -n +2 ponrec_opendata.csv | awk -F"|" '{if ($25!="") printf "%s|%s\n", $4,$25}' | sort >> ponrec_opendata_reduced.csv
+    csvcut -c4,25 ponrec_opendata.csv | head -n 1 | sort > ponrec_opendata_reduced.csv
+    csvcut -c4,25 ponrec_opendata.csv | tail -n +2 | sort | awk 'BEGIN {FS=","} $2!=" " {print}' >> ponrec_opendata_reduced.csv
     popd
     python manage.py csvimport --csv-file=dati/ponrec_opendata_reduced.csv --verbosity=3 --type=ponrec --encoding="utf8"
 
@@ -179,24 +179,6 @@
 
 
 * nell'interfaccia di admin, modificare la short label per la Natura Lavori Pubblici in Infrastrutture
-
-* allineare post del blog e rassegna stampa da altra macchina (dumpdata + loaddata)::
-
-    python manage.py dumpdata --indent=4 blog.Entry > entries.json
-    python manage.py dumpdata --indent=4 open_coesione  > messages_press.json
-    python manage.py dumpdata --indent=4 progetti.SegnalazioneProgetto > segnalazioni.json
-
-    python manage.py loaddata entries.json 
-    python manage.py loaddata messages_press.json 
-    python manage.py loaddata segnalazioni.json 
-
-* sync della cartella con i documenti pdf della rassegna stampa.
-  i file sono portati da ``ovhd1`` in locale, poi spostati su ``ovhd2``,
-  ``ovhd1`` punta sempre al server in produzione (IP: 20), 
-  mentre ``ovhd2`` sempre al server di staging (IP: 30)::
-
-    rsync -rtvuzp root@ovhd1:/home/open_coesione/media/ media/ 
-    rsync -rtvuzp media/ root@ovhd2:/home/open_coesione/media/ 
 
 * verificare http://oc2.staging.deppsvilup..../fonti-di-finanziamento/#fondi-nazionali (tabella delibere CIPE)
 
@@ -263,6 +245,25 @@
     
     # update (se ci sono cambi dei valori)
     django-admin.py update_index --verbosity=3 --batch-size=500 [progetti|soggetti]
+
+
+* allineare post del blog e rassegna stampa da altra macchina (dumpdata + loaddata)::
+
+    python manage.py dumpdata --indent=4 blog.Entry > entries.json
+    python manage.py dumpdata --indent=4 open_coesione  > messages_press.json
+    python manage.py dumpdata --indent=4 progetti.SegnalazioneProgetto > segnalazioni.json
+
+    python manage.py loaddata entries.json 
+    python manage.py loaddata messages_press.json 
+    python manage.py loaddata segnalazioni.json 
+
+* sync della cartella con i documenti pdf della rassegna stampa.
+  i file sono portati da ``ovhd1`` in locale, poi spostati su ``ovhd2``,
+  ``ovhd1`` punta sempre al server in produzione (IP: 20), 
+  mentre ``ovhd2`` sempre al server di staging (IP: 30)::
+
+    rsync -rtvuzp root@ovhd1:/home/open_coesione/media/ media/ 
+    rsync -rtvuzp media/ root@ovhd2:/home/open_coesione/media/ 
 
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
