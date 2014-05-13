@@ -20,6 +20,7 @@ occorre seguire questi passi::
 
     # identificazione progetti da disattivare
     comm -23 clp_db.csv clp_valid.csv > clp_invalid.csv
+    # rimuovere la riga contenente righe manualmente
 
 
     # identificazione progetti da controllare (potrebbero non essere stati importati) 
