@@ -245,18 +245,23 @@
     # update (se ci sono cambi dei valori)
     django-admin.py update_index --verbosity=3 --batch-size=500 [progetti|soggetti]
 
+* blocco server pubblico (varnish manutenzione) su entrambe le macchine
 
-* allineare post del blog e rassegna stampa da altra macchina (dumpdata + loaddata)::
+* allineare dati da altra macchina (dumpdata + loaddata)::
 
     python manage.py dumpdata --indent=4 blog.Entry > entries.json
-    python manage.py dumpdata --indent=4 open_coesione  > messages_press.json
+    python manage.py dumpdata --indent=4 open_coesione  > contact_press_pillole.json
     python manage.py dumpdata --indent=4 progetti.SegnalazioneProgetto > segnalazioni.json
+    python manage.py dumpdata --indent=4 auth.User > utenti.json
+    python manage.py dumpdata --indent=4 rubrica > rubrica.json
 
     python manage.py loaddata entries.json 
-    python manage.py loaddata messages_press.json 
+    python manage.py loaddata contact_press_pillole.json 
     python manage.py loaddata segnalazioni.json 
+    python manage.py loaddata utenti.json
+    python manage.py loaddata rubrica.json
 
-* sync della cartella con i documenti pdf della rassegna stampa.
+* sync delle cartelle con documenti e dati
   i file sono portati da ``ovhd1`` in locale, poi spostati su ``ovhd2``,
   ``ovhd1`` punta sempre al server in produzione (IP: 20), 
   mentre ``ovhd2`` sempre al server di staging (IP: 30)::
@@ -269,12 +274,13 @@
 * re-start varnish
 * clean ``/home/tilestache/cache/*``
 
+
 Messa in produzione definitiva
 ==============================
 
 * swap degli IP su OVH (pannello ovh degli IP failover)
 * ri-ordinamento degli IP sui virtual server (pannello ovh del rack virtuale)
-
+* rimozione blocco server pubblico (varnish manutenzione) su entrambe le macchine
 
 Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
 
