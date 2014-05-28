@@ -26,4 +26,8 @@ occorre seguire questi passi::
     # identificazione progetti da controllare (potrebbero non essere stati importati) 
     comm -13 clp_db.csv clp_valid.csv > clp_check.csv
 
-    
+Vanno gestite eventuali sovrapposizioni. Il task seguente resetta le fonti per i progetti mappati nel file ``sovrapposizioni_YYYYMMDD.csv`` (le rimuove tutte e le ri-aggiunge).
+
+    python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_YYYYMMDD.csv -v3
+
+
