@@ -71,6 +71,10 @@
     python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_FS0713_${VALIDITY_DATE}_$N.csv --verbosity=2 --type=loc
     python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FS0713_${VALIDITY_DATE}_$N.csv --verbosity=2 --type=pay
 
+    ## lanciare i pagamenti anche pre N = 4,5
+    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FS0713_${VALIDITY_DATE}_4.csv --verbosity=2 --type=pay
+    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FS0713_${VALIDITY_DATE}_5.csv --verbosity=2 --type=pay
+
     # da lanciare su una sola shell
     python manage.py csvimport --csv-file=dati/dataset_latest/progetti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=proj
     python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=rec
@@ -81,6 +85,8 @@
     python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=rec
     python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=loc
     python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
+
+
 
 * disattivazione vecchi progetti, vedere http://github.com/DeppSRL/open_coesione/wiki/Disattivazione-progetti-eliminati
 
