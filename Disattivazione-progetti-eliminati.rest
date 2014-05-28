@@ -28,6 +28,8 @@ occorre seguire questi passi::
 
 Vanno gestite eventuali sovrapposizioni. Il task seguente resetta le fonti per i progetti mappati nel file ``sovrapposizioni_YYYYMMDD.csv`` (le rimuove tutte e le ri-aggiunge).
 
+::
+
     python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_YYYYMMDD.csv -v3
 
 
