@@ -1,0 +1,29 @@
+Alcune note su come le fonti (FS, FSC, PAC, ...) vengono assegnate ai progetti.
+
+Gestione delle sovrapposizioni
+==============================
+Nei nuovi rilasci dei dati è stato necessario descrivere come alcun progetti, che nascono all'interno di determinati programmi, possono passare sotto altri programmi, ed avere, in determinati periodi di tempo, fonti multiple.
+
+Il file ``sovrapposizioni_YYYYMMDD.csv`` descrive puntualmente le sovrapposizioni dei progetti elencati.
+La procedura ``sovrapposizioni``, rimuove le fonti di ciascun progetto elencato e le ri-aggiunge, resettando di fatto la situazione ad ogni rilascio.
+
+Un progetto che compare in una sovrapposizione, in genere compare in tutti i tracciati record contrassegnati con un 1 nel file di sovrapposizione. Il campo ``DPS_COD_FONTE``, del progetto, in entrambi i tracciati, riporta invece un'unica fonte (probabilmente quella originale). Nei casi in cui il progetto compare nel file ``sovrapposizioni``, le indicazioni ivi contenute hanno precedenza rispetto a quanto indicato nel campo ``DPS_COD_FONTE``.
+
+
+Gestione dei cambiamenti
+========================
+In pochissimi casi, alcuni progetti *cambiano* fonte (da FS a FSC o da FS a PAC). In questo caso, la procedura di import, che **aggiunge** le fonti, senza mai sostituirle, non riesce a tracciare questa situazione e va integrata con una procedura, a valle, di verifica della consistenza.
+
+Il task ``consistenza_fonti``, data una fonte (FS0713, FSC0713, PAC), verifica che i progetti assegnati a quella fonte siano consistenti.
+
+Indicati con:
+
+* **D** l'insieme dei progetti (non CIPE, attivi) contenuti nel DB 
+* **C** l'insieme dei progetti contenuti nel tracciato progetti_FONTE.csv
+
+Per tutti i progetti nell'insieme **D** - **C** (in **D**, ma non in **C**), viene **rimossa** la fonte.
+Per tutti i progetti nell'insieme **C** - **C** (in **C**, ma non in **D**), viene **aggiunta** la fonte.
+
+La maggior parte dei progetti dovrebbe mantenere lo status quo.
+
+La procedura ``consistenza_fonti`` si può applicare con l'opzione ``--dry-run``, per avere una preview delle operazioni che saranno effettuate.
