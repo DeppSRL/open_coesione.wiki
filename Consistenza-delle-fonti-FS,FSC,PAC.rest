@@ -2,7 +2,7 @@ Alcune note su come le fonti (FS, FSC, PAC, ...) vengono assegnate ai progetti.
 
 Gestione delle sovrapposizioni
 ==============================
-Nei nuovi rilasci dei dati è stato necessario descrivere come alcun progetti, che nascono all'interno di determinati programmi, possono passare sotto altri programmi, ed avere fonti multiple.
+Nei nuovi rilasci dei dati è stato necessario descrivere come alcun progetti, che nascono all'interno di determinati programmi, possano passare sotto altri programmi, ed avere fonti multiple.
 
 Il file ``sovrapposizioni_YYYYMMDD.csv`` descrive puntualmente le sovrapposizioni dei progetti elencati, attive al dato rilascio.
 
