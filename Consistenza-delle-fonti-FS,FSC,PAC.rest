@@ -2,19 +2,25 @@ Alcune note su come le fonti (FS, FSC, PAC, ...) vengono assegnate ai progetti.
 
 Gestione delle sovrapposizioni
 ==============================
-Nei nuovi rilasci dei dati è stato necessario descrivere come alcun progetti, che nascono all'interno di determinati programmi, possono passare sotto altri programmi, ed avere, in determinati periodi di tempo, fonti multiple.
+Nei nuovi rilasci dei dati è stato necessario descrivere come alcun progetti, che nascono all'interno di determinati programmi, possono passare sotto altri programmi, ed avere fonti multiple.
 
-Il file ``sovrapposizioni_YYYYMMDD.csv`` descrive puntualmente le sovrapposizioni dei progetti elencati.
-La procedura ``sovrapposizioni``, rimuove le fonti di ciascun progetto elencato e le ri-aggiunge, resettando di fatto la situazione ad ogni rilascio.
+Il file ``sovrapposizioni_YYYYMMDD.csv`` descrive puntualmente le sovrapposizioni dei progetti elencati, attive al dato rilascio.
+
+La procedura ``sovrapposizioni``, rimuove le fonti di ciascun progetto elencato e le ri-aggiunge, resettando di fatto la situazione a quella fotografata dal file ``sovrapposizioni``, per i progetti lì elencati.
 
 Un progetto che compare in una sovrapposizione, in genere compare in tutti i tracciati record contrassegnati con un 1 nel file di sovrapposizione. Il campo ``DPS_COD_FONTE``, del progetto, in entrambi i tracciati, riporta invece un'unica fonte (probabilmente quella originale). Nei casi in cui il progetto compare nel file ``sovrapposizioni``, le indicazioni ivi contenute hanno precedenza rispetto a quanto indicato nel campo ``DPS_COD_FONTE``.
 
 
-Gestione dei cambiamenti
-========================
-In pochissimi casi, alcuni progetti *cambiano* fonte (da FS a FSC o da FS a PAC). In questo caso, la procedura di import, che **aggiunge** le fonti, senza mai sostituirle, non riesce a tracciare questa situazione e va integrata con una procedura, a valle, di verifica della consistenza.
+Eccezioni alle sovrapposizioni
+==============================
+Ci sono pochi casi in cui i progetti *cambiano* fonte (da FS a FSC o da FS a PAC), senza passare per il file ``sovrapposizioni``, oppure vengono rimossi da una fonte e spariscono quindi dal file, da un rilascio all'altro.
 
-Il task ``consistenza_fonti``, data una fonte (FS0713, FSC0713, PAC), verifica che i progetti assegnati a quella fonte siano consistenti.
+La procedura di import dei dati da CSV, **aggiunge** le fonti, senza mai sostituirle e non riesce a gestire queste situazioni. Va integrata con una procedura, a valle, di verifica della consistenza delle fonti.
+
+
+Procedura gestione consistenza delle fonti
+==========================================
+Il task ``consistenza_fonti``, data una fonte (FS0713, FSC0713, PAC), verifica che i progetti assegnati a quella fonte siano consistenti e procede a un riallineamento, dove richiesto.
 
 Indicati con:
 
