@@ -32,4 +32,9 @@ Vanno gestite eventuali sovrapposizioni. Il task seguente resetta le fonti per i
 
     python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_YYYYMMDD.csv -v3
 
+Occorre poi verificare la consistenza delle fonti, come indicato in https://github.com/DeppSRL/open_coesione/wiki/Consistenza-delle-fonti-FS,FSC,PAC.
+
+Ad esempio::
+
+    python manage.py consistenza_fonti --fonte=FS0713 --data-path=dati/dataset_latest --dry-run -v2
 
