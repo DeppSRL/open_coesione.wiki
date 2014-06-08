@@ -290,8 +290,16 @@ Messa in produzione definitiva
 
 Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
 
-* nella macchina di produzione: ``TILESTACHE_URL = "http://tiles.deppsviluppo.org"``
-* nella macchina di staging: ``TILESTACHE_URL = "http://tiles.staging.deppsviluppo.org"``
+* nella macchina di produzione:
+
+  * ``TILESTACHE_URL = "http://tiles.deppsviluppo.org"``
+  * set del nome di dominio del sito in admin: ``opencoesione.gov.it``
+
+* nella macchina di staging: 
+
+  * ``TILESTACHE_URL = "http://tiles.staging.deppsviluppo.org"``
+  * set del nome di dominio del sito in admin: ``oc2.staging.deppsviluppo.org``
+
 
 Attivazione/Disattivazione script di backup
 
