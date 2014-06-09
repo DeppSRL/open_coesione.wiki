@@ -35,7 +35,7 @@ Procedura di import per i dati CIPE::
     >>> tema_comp = Tema.objects.get(codice='8.00')
     >>> tema_comp
     <Tema: 8.00  >
-    >>> p = Progetto.objects.filter(cipe_flag=True, tema__codice='14.00')
+    >>> p = Progetto.fullobjects.filter(cipe_flag=True, tema__codice='14.00')
     >>> p.count()
     25
     >>> p.update(tema=tema_comp)
