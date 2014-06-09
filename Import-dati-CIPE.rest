@@ -1,6 +1,6 @@
 Procedura di import per i dati CIPE::
 
-    # si possono rimuovere i CUP e le localizzazioni, prima, per sicurezza
+    # si possono rimuovere i CUP, i ruoli e le localizzazioni, prima, per sicurezza
     c = CUP.objects.all()
     c.count()
     c.delete()
@@ -8,6 +8,10 @@ Procedura di import per i dati CIPE::
     l = Localizzazione.objects.filter(progetto__cipe_flag=True)
     l.count()
     l.delete()
+
+    r = Ruolo.objects.filter(progetto__cipe_flag=True)
+    r.count()
+    r.delete()
 
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
     python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
