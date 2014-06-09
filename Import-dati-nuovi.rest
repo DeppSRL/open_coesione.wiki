@@ -90,11 +90,6 @@
 
 * disattivazione vecchi progetti, vedere http://github.com/DeppSRL/open_coesione/wiki/Disattivazione-progetti-eliminati
 
-* marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
-
-    python manage.py markoverlapping --csv-file=dati/dataset_latest/sostituzioni.csv -v2 [--dry-run]
-
-
 * rimozione vecchi ruoli e localizzazioni:: 
 
     #### identificare il timestamp di inizio dell'import
@@ -122,40 +117,7 @@
     s.delete()
 
 
-* aggiungere dati CIPE (verificare se sono aggiornati, in caso vanno aggiornati)::
-    
-    # si possono rimuovere i CUP e le localizzazioni, prima, per sicurezza
-    c = CUP.objects.all()
-    c.count()
-    c.delete()
-
-    l = Localizzazione.objects.filter(progetto__cipe_flag=True)
-    l.count()
-    l.delete()
-
-    python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
-    python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
-
-    # correzione della Natura
-    p = Progetto.objects.filter(pk__in=(
-      'IPS_00099', 'IPS_00100', 'IPS_00109', 'UPS_00014', 
-      'UPS_00024', 'UPS_00026', 'UPS_00027', 'UPS_00028', 'UPS_00047', 'UPS_00069'
-    )) 
-    natura1 = ClassificazioneAzione.objects.get(pk='01.99')
-    p.update(classificazione_azione=natura1)
-
-
-* modificate i dati relativi a Tema principale con codice 14 (i file del CIPE contengono dei label errati) e trasportarli nel Tema con codice principale 8 (e secondario 8.00)::
-
-    >>> tema_comp = Tema.objects.get(codice='8.00')
-    >>> tema_comp
-    <Tema: 8.00  >
-    >>> p = Progetto.objects.filter(cipe_flag=True, tema__codice='14.00')
-    >>> p.count()
-    25
-    >>> p.update(tema=tema_comp)
-    >>> p.count()
-    0
+* verifica dati CIPE (se c'è aggiornamento, eseguire procedura: https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE ::
 
 
 * scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
