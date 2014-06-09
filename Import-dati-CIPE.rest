@@ -23,3 +23,22 @@ Procedura di import per i dati CIPE::
     ))
     natura1 = ClassificazioneAzione.objects.get(pk='01')
     p.update(classificazione_azione=natura1)
+
+
+* marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
+
+    python manage.py sostituzioni --csv-file=dati/dataset_latest/sostituzioni.csv -v2 [--dry-run]
+
+    
+* modificate i dati relativi a Tema principale con codice 14 (i file del CIPE contengono dei label errati) e trasportarli nel Tema con codice principale 8 (e secondario 8.00)::
+
+    >>> tema_comp = Tema.objects.get(codice='8.00')
+    >>> tema_comp
+    <Tema: 8.00  >
+    >>> p = Progetto.objects.filter(cipe_flag=True, tema__codice='14.00')
+    >>> p.count()
+    25
+    >>> p.update(tema=tema_comp)
+    >>> p.count()
+    0
+
