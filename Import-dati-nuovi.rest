@@ -229,6 +229,10 @@
     python manage.py loaddata utenti.json
     python manage.py loaddata rubrica.json
 
+    python manage.py slugify --type=blog
+    python manage.py slugify --type=pillola
+
+
 * sync delle cartelle con documenti e dati
   i file sono portati da ``ovhd1`` in locale, poi spostati su ``ovhd2``,
   ``ovhd1`` punta sempre al server in produzione (IP: 20), 
