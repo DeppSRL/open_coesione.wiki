@@ -1,0 +1,18 @@
+Dopo il rilascio dei dati, la macchina ``ovh2`` che è di sviluppo, deve essere allineata a quella di produzione.
+
+Allineamento del codice::
+
+    git checkout dev
+    git pull origin dev
+
+Su Amazon S3, ci sono i files del backup::
+
+    s3cmd get s3://open_coesione/daily/20140625/media_dump.tgz
+    s3cmd get s3://open_coesione/daily/20140625/solr_dump.tgz
+    s3cmd get s3://open_coesione/daily/20140625/redis_dump.rdb.gz
+    s3cmd get s3://open_coesione/daily/20140625/pg_dump.gz
+
+    mv media media.000
+    tar xvzf media_dump.tgz
+
+    mv /home/solr/cores/open_coesione/
