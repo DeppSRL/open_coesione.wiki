@@ -28,6 +28,13 @@ ordine di data, anche quando questo non sarebbe necessario.
 Il controllo avviene internamente, leggendo il contenuto di ``media/open_data/.current_istat_zip``,
 che punta all'ultimo file processato e viene aggiornato automaticamente dal task.
 
+
+Aggiornamento viste e templates
+-------------------------------
+Vanno aggiornate le date nella vista OpenDataView, e la data di ultimo aggiornamento nel template
+open_data.html, usando la dicitura *mese anno*, senza il giorno.
+
+
 Nota
 ----
 Per un problema di compatibilità tra ``csvkit`` e ``python 2.6``, è necessario avviare il task in produzione
