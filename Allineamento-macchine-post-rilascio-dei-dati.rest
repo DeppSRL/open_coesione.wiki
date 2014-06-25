@@ -47,3 +47,12 @@ Su Amazon S3, ci sono i files del backup, per DB, Solr, Redis e media::
     popd
 
 Allineare il nome del dominio in ``Admin/Site`` a ``oc2.staging.deppsviluppo.org``.
+
+Pulire tutte le cache di tilestache, tranne world::
+
+   pushd /home/tilestache/cache
+   rm -rf nature*
+   rm -rf programmi*
+   rm -rf province*
+   rm -rf regioni*
+   rm -rf temi*
