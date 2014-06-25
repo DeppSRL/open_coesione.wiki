@@ -1,19 +1,36 @@
-Il task ``istat_dps_update`` che fa scraping sul sito DPS, verifica che ci sia uno zip nuovo da scaricare ed estrae tutti i CSV degli indicatori necessari (di default in ``dati/istat/static/csv/``).
+Procedura da seguire quando arriva la notifica di un nuovo caricamento del file degli indicatori ISTAT in ``oc_rilasci`` su Dropbox.
 
-L'opzione ``collectstatic`` effettua la copia dei csv in ``sitestatic/csv/``.
+Copiare il file da Dropbox nella sezione open_data in locale::
 
-L'opzione ``force-all`` forza lo scaricamento e la rigenerazione di tutti i csv.
+    pushd media/open_data/
+    wget https://www.dropbox.com/s/3vsaqr0t7paiv04/Indicatori_regionali_20140624.zip
+    popd
 
-In **sviluppo**, si può invocare il task con l'opzione ``force-all`` e poi linkare i csv prodotti nella
-directory ``static/csv``::
+Lanciare il task ``istatupdate``::
 
-    python manage.py istat_dps_update --force-all
-    ln -s dati/istat/csv/* static/csv/
+    python manage.py istatupdate --verbosity=3 [--collectstatic] [--forceupdate]
 
+Il task ``istat_update`` verifica che il file degli indicatori sia l'ultimo, e, se necessario, estrae tutti i dati degli indicatori necessari, copiandoli in ``open_coesione/static/csv/``::
 
-In **produzione**, si può linkare, in ``/etc/cron.daily``, uno script che contiene::
+    regioni.csv
+    temi.csv
+    indicatori
+      1.csv
+      2.csv
+      ...
+
+L'opzione ``collectstatic`` invoca il management task ``collectstatic`` automaticamente,
+ed è da aggiungere esclusivamente in produzione.
+
+L'opzione ``forceupdate`` forza l'update degli indicatori a partire dall'ultimo zip, in 
+ordine di data, anche quando questo non sarebbe necessario.
+
+Il controllo avviene internamente, leggendo il contenuto di ``media/open_data/.current_istat_zip``,
+che punta all'ultimo file processato e viene aggiornato automaticamente dal task.
+
+Per rendere automatico il controllo, in **produzione**, si può linkare, in ``/etc/cron.daily``, uno script con questo codice::
 
     pushd /home/open-coesione
     . /home/virtualenvs/open_coesione/bin/activate
-    python manage.py istat_dps_update --collectstatic
+    python manage.py istatupdate --collectstatic
 
