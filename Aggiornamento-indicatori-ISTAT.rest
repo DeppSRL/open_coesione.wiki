@@ -28,9 +28,18 @@ ordine di data, anche quando questo non sarebbe necessario.
 Il controllo avviene internamente, leggendo il contenuto di ``media/open_data/.current_istat_zip``,
 che punta all'ultimo file processato e viene aggiornato automaticamente dal task.
 
+Nota
+----
+Per un problema di compatibilità tra ``csvkit`` e ``python 2.6``, è necessario avviare il task in produzione
+nel virtualenv ``open-coesione-27``::
+
+    workon open-coesione-27
+    python manage.py istatupdate --collectstatic [--force-update]
+    deactivate
+
 Per rendere automatico il controllo, in **produzione**, si può linkare, in ``/etc/cron.daily``, uno script con questo codice::
 
     pushd /home/open-coesione
-    . /home/virtualenvs/open_coesione/bin/activate
+    . /home/virtualenvs/open-coesione-2.7/bin/activate
     python manage.py istatupdate --collectstatic
-
+    deactivate
