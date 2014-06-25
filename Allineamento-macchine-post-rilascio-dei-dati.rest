@@ -4,15 +4,46 @@ Allineamento del codice::
 
     git checkout dev
     git pull origin dev
+    python manage.py collectstatic
 
-Su Amazon S3, ci sono i files del backup::
+Su Amazon S3, ci sono i files del backup, per DB, Solr, Redis e media::
+
+    pushd /home
 
     s3cmd get s3://open_coesione/daily/20140625/media_dump.tgz
     s3cmd get s3://open_coesione/daily/20140625/solr_dump.tgz
     s3cmd get s3://open_coesione/daily/20140625/redis_dump.rdb.gz
     s3cmd get s3://open_coesione/daily/20140625/pg_dump.gz
 
-    mv media media.000
+    mv open_coesione/media open_coesione/media.000
     tar xvzf media_dump.tgz
+    chgrp -R uwsgi open_coesione/media
+    chmod -R g+w open_coesione/media
 
-    mv /home/solr/cores/open_coesione/
+    mv solr/data/open_coesione solr/data/open_coesione.000
+    tar xvzf solr_dump.tgz
+    chown -R tomcat6:tomcat6 solr/data/open_coesione
+
+    /etc/init.d/redis-server stop
+    gunzip redis_dump.rdb.gz 
+    mv /var/lib/redis/dump.rdb /var/lib/redis/dump.rdb.000
+    mv redis_dump.rdb /var/lib/redis/dump.rdb
+    chown redis:redis /var/lib/redis/dump.rdb
+    chmod g+w /var/lib/redis/dump.rdb
+    chmod o-r  /var/lib/redis/dump.rdb
+    /etc/init.d/redis-server start
+
+    # IMPORTANTE: uscire da tutte le shell
+    gunzip pg_dump.gz
+    psql -Uguglielmo open_coesione < pg_dump
+
+    # verificare corretto funzionamento del sito
+    rm media_dump.tgz
+    rm solr_dump.tgz
+    rm pg_dump
+    rm -rf media.000
+    rm -rf /home/solr/data/open_coesione.000
+
+    popd
+
+Allineare il nome del dominio in ``Admin/Site`` a ``oc2.staging.deppsviluppo.org``.
