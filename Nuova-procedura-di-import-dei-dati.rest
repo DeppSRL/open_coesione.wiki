@@ -1,6 +1,9 @@
+Analisi
+=======
+
 In questa procedura i dati sono rimossi tutti e poi inseriti nuovamente.
 
-Importante!!! Prima di procedere, bisogna analizzare che la rimozione dei dati non comporti l'impossibilità
+Prima di procedere, bisogna analizzare che la rimozione dei dati non comporti l'impossibilità
 di riagganciare correttamente eventuali contenuti correlati inseriti a livello editoriale (i dati non provenienti dalla procedura di import).
 
 Le ``foreign_key`` devono fare riferimento a campi non di tipo ``auto_increment``, ma a codici univoci.
@@ -9,22 +12,28 @@ Ossia, ripetendo la procedura di importazione, il collegamento deve essere ripri
 Bisogna fare attenzione a questi modelli:
 
 * ProgettoDeliberaCIPE (è collegata a Progetto, attraverso il codice_progetto_locale)
-* Documenti e URL aggregati a Programmi (c'è una generic relation)
+* Documenti e URL aggregati a Programmi (c'è una generic relation, nessun problema)
 * Segnalazioni (si fa riferimento al CUP, nessuna FK)
+
+Per ``ProgettoDeliberaCIPE`` occorre fare un dump in json, poi, dopo aver rimosso i progetti
+e averli re-importati, si può fare di nuovo il caricamento (da testare).
+
+::
+
+    python manage.py dumpdata --indent=4 progetti.ProgettoDeliberaCIPE > progetto_delibera_cipe.json
+    # [Rimozione progetti]
+    # [Caricamento progetti]
+    python manage.py loaddata < progetto_delibera_cipe.json
 
 Ci sono delle informazioni (ad es. i label di temi e natura) che sono nel DB.
 Va fatta una procedura automatica di ri-popolazione in questi casi.
 
 
-
-
-
+Procedura
+=========
 
 * trasportare i dati da DROPBOX in Amazon S3 (http://app.otixo.com)
-
 * spostare i dati su server di sviluppo e staging::
-  
+
     s3cmd rsync s3://open_coesione/oc_rilasci/ /home/oc_rilasci/
-
 * assicurarsi che nei settings ``DEBUG=False``
-
