@@ -10,9 +10,10 @@
     rm dati/dataset_latest
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
+    pushd dati/dataset_latest/totale
+    
     # rinominare i files, eliminando la data, che rimane nel nome del path    
-    VALIDITY_DATE=20130831
-    pushd dati/dataset_latest
+    VALIDITY_DATE=20140430
     for FILE in progetti soggetti pagamenti localizzazioni 
     do 
         for FONTE in FS0713 FSC0713 PAC
@@ -23,6 +24,13 @@
             chmod u+w ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
         done
     done
+    
+    # spostamento di tutti i CSV nella directory madre
+    # gli zip rimangono qui per gli open data 
+    mv *.csv ..
+
+    # cambio directory per lanciare le procedure di split
+    cd ..
 
     ##
     # function to split a filename.csv into chunks of size SIZE
