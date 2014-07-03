@@ -1,5 +1,25 @@
 In questa procedura i dati sono rimossi tutti e poi inseriti nuovamente.
 
+Importante!!! Prima di procedere, bisogna analizzare che la rimozione dei dati non comporti l'impossibilità
+di riagganciare correttamente eventuali contenuti correlati inseriti a livello editoriale (i dati non provenienti dalla procedura di import).
+
+Le ``foreign_key`` devono fare riferimento a campi non di tipo ``auto_increment``, ma a codici univoci.
+Ossia, ripetendo la procedura di importazione, il collegamento deve essere ripristinato correttamente.
+
+Bisogna fare attenzione a questi modelli:
+
+* ProgettoDeliberaCIPE (è collegata a Progetto, attraverso il codice_progetto_locale)
+* Documenti e URL aggregati a Programmi (c'è una generic relation)
+* Segnalazioni (si fa riferimento al CUP, nessuna FK)
+
+Ci sono delle informazioni (ad es. i label di temi e natura) che sono nel DB.
+Va fatta una procedura automatica di ri-popolazione in questi casi.
+
+
+
+
+
+
 * trasportare i dati da DROPBOX in Amazon S3 (http://app.otixo.com)
 
 * spostare i dati su server di sviluppo e staging::
@@ -7,3 +27,4 @@ In questa procedura i dati sono rimossi tutti e poi inseriti nuovamente.
     s3cmd rsync s3://open_coesione/oc_rilasci/ /home/oc_rilasci/
 
 * assicurarsi che nei settings ``DEBUG=False``
+
