@@ -1,20 +1,8 @@
-* prelevare i dati da DROPBOX e spostarli in /home/oc_rilasci/YYYY-MM-DD,
-  dove la data è la data di validità dei dati
-  
-  * creare la directory ``home/oc_rilasci/YYYY-MM-DD``,
-  * condividere la cartella su dropbox.com, 
-  * copiare l'indirizzo link nel clipboard, 
-  * fetchare il file con ``wget https://dropbox.com/....`` nel terminale
-  * rinominare il file come ``[progetti|soggetti|pagamenti|lacalizzazioni]_YYYYMMDD.zip``
+* trasportare i dati da DROPBOX in Amazon S3 (http://app.otixo.com)
+* spostare i dati su server di sviluppo e staging::
 
-* verificare, in ``shell_plus``, che ci sia **Gravedona ed Uniti** al posto dei tre comuni di **Gravedona**, **Germasino** e **Consiglio di Runo**::
-    
-    >>> Territorio.objects.filter(denominazione__icontains='gravedona')
-    [<Territorio: Gravedona ed Uniti>]
-
-
+    s3cmd get s3://open_coesione/oc_rilasci/ /home/oc_rilasci/
 * assicurarsi che nei settings ``DEBUG=False``
-
 
 * importare nuovi dati:: 
 
