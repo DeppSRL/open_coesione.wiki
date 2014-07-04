@@ -50,6 +50,11 @@
         done
     }
 
+    # modifica dei permessi (-rw-r--r--)
+    chmod 644 *.csv
+
+    # rimozione del BOM a inizio file, per tutti i CSV
+    find . -type f -name "*.csv" | xargs vi +"argdo se nobomb | wq" 
 
     # split dei file in chunks, la dimensione del chunk dipende
     # dal numero dei record: alla fine ci devono essere 3 trunk al massimo
