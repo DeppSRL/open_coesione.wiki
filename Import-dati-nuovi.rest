@@ -121,7 +121,7 @@
 * verifica dati CIPE (se c'è aggiornamento, vedere
 https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE)
 
-* i progetti CIPE che entrano nel monitoraggio devono essere *sostituiti**::
+* i progetti CIPE che entrano nel monitoraggio devono essere *sostituiti*::
 
     python manage.py sostituzioni --csv-file=dati/dataset_latest/sostituzioni.csv -v2 [--dry-run]
 
