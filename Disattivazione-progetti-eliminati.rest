@@ -12,9 +12,10 @@ occorre seguire questi passi::
 
     # estrazione codici locali di tutti i progetti dell'ultimo import (quelli validi)
     # è già eliminata l'intestazione (c'è bisogno di aver installato csvkit)
-    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_FS0713_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_valid_tmp.csv
-    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_FSC0713_${VALIDITY_DATE}.csv | tail -n+2 | sort >> clp_valid_tmp.csv
-    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_PAC_${VALIDITY_DATE}.csv | tail -n+2 | sort >> clp_valid_tmp.csv
+    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_FS0713_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_FS0713.csv
+    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_FSC0713_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_FSC0713.csv
+    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_PAC_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_PAC.csv
+    cat clp_FS0713.csv FSC0713.csv clp_PAC.csv > clp_valid_tmp.csv
     sort clp_valid_tmp.csv | uniq > clp_valid.csv
     rm clp_valid_tmp.csv
 
@@ -36,5 +37,7 @@ Occorre poi verificare la consistenza delle fonti, come indicato in https://gith
 
 Ad esempio::
 
-    python manage.py consistenza_fonti --fonte=FS0713 --data-path=dati/dataset_latest --dry-run -v2
+    python manage.py consistenza_fonti --fonte=FS0713 --data-path=./ --dry-run -v2
+    python manage.py consistenza_fonti --fonte=FSC0713 --data-path=./ --dry-run -v2
+    python manage.py consistenza_fonti --fonte=PAC --data-path=./ --dry-run -v2
 
