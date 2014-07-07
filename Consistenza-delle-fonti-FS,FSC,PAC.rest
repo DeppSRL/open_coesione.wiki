@@ -28,7 +28,7 @@ Indicati con:
 * **C** l'insieme dei progetti contenuti nel tracciato progetti_FONTE.csv
 
 Per tutti i progetti nell'insieme **D** - **C** (in **D**, ma non in **C**), viene **rimossa** la fonte.
-Per tutti i progetti nell'insieme **C** - **C** (in **C**, ma non in **D**), viene **aggiunta** la fonte.
+Per tutti i progetti nell'insieme **C** - **D** (in **C**, ma non in **D**), viene **aggiunta** la fonte.
 
 La maggior parte dei progetti dovrebbe mantenere lo status quo.
 
