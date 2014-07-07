@@ -128,14 +128,13 @@ https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE)
 * scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
 
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
-    mv ponrec_opendata.csv dati/
-    pushd dati
-    # remove bom chars with:
-    # vi ponrec_opendata.csv [:set nobomb; :wq]
+
+    # rimozione BOM
+    vi +"argdo se nobomb | wq" ponrec_opendata.csv 
+
     csvcut -c4,25 ponrec_opendata.csv | head -n 1 | sort > ponrec_opendata_reduced.csv
     csvcut -c4,25 ponrec_opendata.csv | tail -n +2 | sort | awk 'BEGIN {FS=","} $2!=" " {print}' >> ponrec_opendata_reduced.csv
-    popd
-    python manage.py csvimport --csv-file=dati/ponrec_opendata_reduced.csv --verbosity=3 --type=ponrec --encoding="utf8"
+    python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=3 --type=ponrec --encoding="utf8"
 
 * scaricare e importare le descrizioni PONGAT::
 
