@@ -138,16 +138,18 @@ https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE)
 
 * scaricare e importare le descrizioni PONGAT::
 
-    # scaricare il CSV dal sito del dps (link in basso)
-    wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O dati/pongat_20130831.csv
-    python manage.py csvimport --csv-file=dati/pongat_YYYYMMDD.csv --verbosity=3 --type=pongat 
+    # scaricare il CSV dal sito del dps
+    # http://www.dps.tesoro.it/qsn/pon_governance/qsn_pongovernance_elencobeneficiari.asp
+    # mi pare che i dati siano fermi ad agosto 2013
+    wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat_20130831.csv
+    python manage.py csvimport --csv-file=pongat_YYYYMMDD.csv --verbosity=3 --type=pongat 
 
 * slugify dei dati::
 
-    django-admin.py slugify --type=proj --verbosity=2
-    django-admin.py slugify --type=rec --verbosity=2
-    django-admin.py slugify --type=nature --file=dati/nature_mapping.csv
-    django-admin.py slugify --type=topic --file=dati/topic_mapping.csv
+    python manage.py slugify --type=proj --verbosity=2
+    python manage.py slugify --type=rec --verbosity=2
+    python manage.py slugify --type=nature --file=dati/nature_mapping.csv
+    python manage.py slugify --type=topic --file=dati/topic_mapping.csv
 
 
 * nell'interfaccia di admin, modificare la short label per la Natura Lavori Pubblici in Infrastrutture
