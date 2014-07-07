@@ -118,8 +118,12 @@
     s.delete()
 
 
-* verifica dati CIPE (se c'è aggiornamento, eseguire procedura: https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE ::
+* verifica dati CIPE (se c'è aggiornamento, vedere
+https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE)
 
+* i progetti CIPE che entrano nel monitoraggio devono essere *sostituiti**::
+
+    python manage.py sostituzioni --csv-file=dati/dataset_latest/sostituzioni.csv -v2 [--dry-run]
 
 * scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
 
