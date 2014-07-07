@@ -2,19 +2,35 @@ Prima occorre lanciare la disattivazione dei progetti inattivi segnalati dal DPS
 
     python manage.py deactivate --csv-file=dati/dataset_latest/prog_inattivi_${VALIDITY_DATE}.csv -v2 [--dryrun]
 
-Dopo quest'operazione, per identificare eventuali progetti da rimuovere, non segnalati correttamente, 
-occorre seguire questi passi::
+
+Vanno gestite eventuali sovrapposizioni. Il task seguente resetta le fonti per i progetti mappati nel file ``sovrapposizioni_YYYYMMDD.csv`` (le rimuove tutte e le ri-aggiunge).
+
+::
+
+    python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_YYYYMMDD.csv -v3
+
+Occorre poi verificare la consistenza delle fonti, come indicato in https://github.com/DeppSRL/open_coesione/wiki/Consistenza-delle-fonti-FS,FSC,PAC.
+
+Prima è necessario produrre gli elenchi separati dei Codici Locale Progetto (clp) ::
+
+    # è già eliminata l'intestazione (c'è bisogno di aver installato csvkit)
+    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_FS0713_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_FS0713.csv
+    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_FSC0713_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_FSC0713.csv
+    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_PAC_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_PAC.csv
+
+    python manage.py consistenza_fonti --fonte=FS0713 --data-path=./ --dry-run -v2
+    python manage.py consistenza_fonti --fonte=FSC0713 --data-path=./ --dry-run -v2
+    python manage.py consistenza_fonti --fonte=PAC --data-path=./ --dry-run -v2
+
+
+Poi, si possono identificare i progetti non più attivi o quelli da controllare::
 
     # estrazione codici locali di tutti i progetti attivi, non-cipe da DB
     psql -Uguglielmo open_coesione \
       -c"select '\"' || cod_locale_progetto || '\"' from progetti_progetto where cipe_flag=false and active_flag=true;" | \
       tail -n+3 | sed 's/^[ \t]*//' | sed 's/"//g' | sort | tail -n+2 > clp_db.csv
 
-    # estrazione codici locali di tutti i progetti dell'ultimo import (quelli validi)
-    # è già eliminata l'intestazione (c'è bisogno di aver installato csvkit)
-    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_FS0713_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_FS0713.csv
-    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_FSC0713_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_FSC0713.csv
-    csvcut -d";" -cCOD_LOCALE_PROGETTO dati/dataset_latest/progetti_PAC_${VALIDITY_DATE}.csv | tail -n+2 | sort > clp_PAC.csv
+    # merge dei clp in un unico file, sort, distinct
     cat clp_FS0713.csv clp_FSC0713.csv clp_PAC.csv > clp_valid_tmp.csv
     sort clp_valid_tmp.csv | uniq > clp_valid.csv
     rm clp_valid_tmp.csv
@@ -26,18 +42,3 @@ occorre seguire questi passi::
 
     # identificazione progetti da controllare (potrebbero non essere stati importati) 
     comm -13 clp_db.csv clp_valid.csv > clp_check.csv
-
-Vanno gestite eventuali sovrapposizioni. Il task seguente resetta le fonti per i progetti mappati nel file ``sovrapposizioni_YYYYMMDD.csv`` (le rimuove tutte e le ri-aggiunge).
-
-::
-
-    python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_YYYYMMDD.csv -v3
-
-Occorre poi verificare la consistenza delle fonti, come indicato in https://github.com/DeppSRL/open_coesione/wiki/Consistenza-delle-fonti-FS,FSC,PAC.
-
-Ad esempio::
-
-    python manage.py consistenza_fonti --fonte=FS0713 --data-path=./ --dry-run -v2
-    python manage.py consistenza_fonti --fonte=FSC0713 --data-path=./ --dry-run -v2
-    python manage.py consistenza_fonti --fonte=PAC --data-path=./ --dry-run -v2
-
