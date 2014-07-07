@@ -154,7 +154,7 @@ https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE)
 
 * nell'interfaccia di admin, modificare la short label per la Natura Lavori Pubblici in Infrastrutture
 
-* verificare http://oc2.staging.deppsvilup..../fonti-di-finanziamento/#fondi-nazionali (tabella delibere CIPE)
+* verificare http://oc2.staging.deppsviluppo.org/fonti-di-finanziamento/#fondi-nazionali (tabella delibere CIPE)
 
 * rimozione soggetto con slug vuoti::
 
