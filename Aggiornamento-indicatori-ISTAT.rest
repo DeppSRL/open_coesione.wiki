@@ -1,9 +1,9 @@
 Procedura da seguire quando arriva la notifica di un nuovo caricamento del file degli indicatori ISTAT in ``oc_rilasci`` su Dropbox.
 
-Copiare il file da Dropbox nella sezione open_data in locale::
+Copiare il file da Dropbox su Amazon (otixo)::
 
     pushd media/open_data/
-    wget https://www.dropbox.com/s/3vsaqr0t7paiv04/Indicatori_regionali_20140624.zip
+    s3cmd get s3://open_coesione/oc_rilasci/YYYY-MM-DD/indicatori/Indicatori_regionali_[DATA_INDICATORI].zip 
     popd
 
 Lanciare il task ``istatupdate``::
@@ -37,8 +37,7 @@ open_data.html, usando la dicitura *mese anno*, senza il giorno.
 
 Nota
 ----
-Per un problema di compatibilità tra ``csvkit`` e ``python 2.6``, è necessario avviare il task in produzione
-nel virtualenv ``open-coesione-27``::
+Per un problema di compatibilità tra ``csvkit`` e ``python 2.6``, è necessario effettuare questa operazione sul server che contiene il virtualenv ``open-coesione-27``::
 
     workon open-coesione-27
     python manage.py istatupdate --collectstatic [--force-update]
@@ -50,3 +49,17 @@ Per rendere automatico il controllo, in **produzione**, si può linkare, in ``/e
     . /home/virtualenvs/open-coesione-2.7/bin/activate
     python manage.py istatupdate --collectstatic
     deactivate
+
+
+I dati possono essere sincronizzati sull'altro server (meglio farlo ubito) attraverso ``rsync``, usando l'IP.
+
+Es::
+
+    pushd open_coesione/static
+    rsync -rtvuz csv/ root@IP:/home/open_coesione/open_coesione/static/csv/
+    popd
+
+Dopodiché, sul server, occorre invocare il ``collectstatic``::
+
+    python manage.py collectstatic --noinput
+
