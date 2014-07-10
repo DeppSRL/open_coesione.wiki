@@ -1,0 +1,55 @@
+Se provate la pagina del team http://oc2.staging.deppsviluppo.org/team/
+vedete che ci sono testi, immagini e video di prova.
+
+Entrando nell'amministrazione come utente OcDPS, e cliccando su "Pagine flat" (colonna centrale),
+potete gestire le pagine flat (di solo contenuto, che non sono generate a partire dai dati).
+
+E' possibile modificare la pagina team, rimuoverla o crearne altre.
+
+I campi:
+
+* URL - è la url della pagina (ad esempio /team/). Vediamo dopo a che serve.
+* Titolo - Il titolo, che viene mostrato nella stessa pagina.
+* Content - Il contenuto vero e proprio. Può contenere testi, link a documenti, video, ... (i pulsanti
+per aggiungere questo tipo di contenuti sono nella barra superiore, seconda linea).
+* Sites - Va selezionato sempre, anche se è solo uno (serve, non chiedete perché)
+
+Dopo aver modificato i campi, Il pulsante Save, in basso, permette il salvataggio della pagina.
+Si può: 
+
+* salvare e tornare all'elenco delle pagine (Save)
+* salvare e continuare a modificare la pagina
+* salvare e creare direttamente un'altra pagina
+
+Si può visualizzare un'anteprima, senza salvare, premendo il pulsante piccolo con la lente d'ingrandimento, accanto al pulsante HTML.
+
+
+Per inserire una pagina del menu
+--------------------------------
+Si visiti una pagina del footer (ad es. Partnership nazionali).
+Il sistema da un errore (Oooops, pagina non trovata) e nella barra degli indirizzi del browser 
+compare http://oc2.staging.deppsviluppo.org/partnership-nazionali/
+L'ultima parte della url (/partnership-nazionali/), con slash sia all'inizio che alla fine, è quello che va messo nel campo URL di una nuova pagina.
+
+Subito dopo aver creato una nuova pagina con la url uguale a /partnership-nazionali/, quella pagina diventa disponibile e accessibile a tutti (cache permettendo).
+
+La cache di frontend, che serve per rendere il sito veloce quando ci sono molte richieste,
+è impostata a 2 minuti, per la parte che vedono gli utenti (frontend), mentre non è attiva per l'amministrazione (backend).
+Questo significa che i cambiamenti che fate nel backend, saranno visualizzabili dagli utenti solamente quando la cache scade
+ossia al massimo dopo 2 minuti.
+
+
+Files e immagini
+----------------
+Se mentre si scrive, si seleziona un testo e si preme il pulsante di creazione del collegamento (la catena non spezzata, nella seconda riga),
+si apre una finestra in popup e, accanto al campo URL Link, compare un'icona di una cartella. Cliccandoci, si apre un altro popup dove è possibile selezionare o aggiungere (caricare) dei file (ad esempio dei pdf) dalla sezione media.
+
+La selezione di un file, genera automaticamente la URL del collegamento. 
+A quel punto, salvando (pulsante inserisci), il testo selezionato diventa un link, attraverso il quale visualizzare il PDF.
+
+Per le immagini la procedura è molto simile, basta premere il pulsante con l'immagine, sempre in seconda linea (Inserisci/modifica immagine).
+Anche qui, accanto al campo URL Immagine, compare un'icona, premendo la quale è possibile selezionare le immagini.
+La selezione delle immagini permette di scegliere le dimensioni della thumbnail (piccola, media, grande, dim. originale... ). 
+
+I documenti e le immagini possono poi essere gestiti nella sezione "Files e immagini" (colonna centrale della pagina principale del backend).
+Si possono organizzare in cartelle e sottocartelle e ricercare.
