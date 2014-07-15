@@ -6,6 +6,14 @@ Allineamento del codice::
     git pull origin dev
     python manage.py collectstatic
 
+
+Allineamento delle migrazioni::
+
+   for APP in blog idioticon open_coesione progetti rubrica soggetti tagging territori
+   do  
+       rsync -rtvuz root@176.31.74.20:/home/open_coesione/$APP/migrations/ rubrica/migrations/
+   done
+
 Su Amazon S3, ci sono i files del backup, per DB, Solr, Redis e media::
 
     pushd /home
