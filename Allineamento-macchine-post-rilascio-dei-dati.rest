@@ -11,7 +11,7 @@ Allineamento delle migrazioni::
 
    for APP in blog idioticon open_coesione progetti rubrica soggetti tagging territori
    do  
-       rsync -rtvuz root@176.31.74.20:/home/open_coesione/$APP/migrations/ rubrica/migrations/
+       rsync -rtvuz root@176.31.74.20:/home/open_coesione/$APP/migrations/ $APP/migrations/
    done
 
 Su Amazon S3, ci sono i files del backup, per DB, Solr, Redis e media::
