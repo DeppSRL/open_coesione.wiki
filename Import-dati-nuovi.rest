@@ -276,10 +276,5 @@ Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
 
 Attivazione/Disattivazione script di backup
 
-* nella macchina di produzione: in ``/etc/cron.daily``, linkare questi script:
-
-  * ``/home/backup.sh``, come ``oc_backup``,
-  * ``/home/open_coesione/daily_tasks.sh``, come ``oc_daily_tasks``
-  * modificare ``/home/tilestache/application.py``, attivando la riga di staging
-
-* nella macchina di staging: rimuovere i link ``oc_backup`` e ``oc_daily_tasks`` da ``/etc/cron.daily``
+* nella macchina di produzione: in ``/etc/cron.daily``, linkare ``/home/backup.sh``, come ``oc_backup``
+* nella macchina di staging: rimuovere i link ``oc_backup`` da ``/etc/cron.daily``
