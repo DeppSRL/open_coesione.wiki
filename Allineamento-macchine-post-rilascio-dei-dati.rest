@@ -13,6 +13,7 @@ Allineamento delle migrazioni::
    do  
        rsync -rtvuz root@176.31.74.20:/home/open_coesione/$APP/migrations/ $APP/migrations/
    done
+   python manage migrate --fake
 
 Su Amazon S3, ci sono i files del backup, per DB, Solr, Redis e media::
 
