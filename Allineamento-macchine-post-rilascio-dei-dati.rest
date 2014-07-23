@@ -1,5 +1,7 @@
 Dopo il rilascio dei dati, la macchina ``ovh2`` che è di sviluppo, deve essere allineata a quella di produzione.
 
+ Quest'operazione va effettuata almeno il giorno dopo la messa online, perché i backup storati su amazon devono  essere quelli nuovi.
+
 Allineamento del codice::
 
     git checkout dev
