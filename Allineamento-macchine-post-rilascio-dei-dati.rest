@@ -15,16 +15,17 @@ Allineamento delle migrazioni::
    do  
        rsync -rtvuz root@176.31.74.20:/home/open_coesione/$APP/migrations/ $APP/migrations/
    done
-   python manage migrate --fake
+   python manage.py migrate --fake
 
 Su Amazon S3, ci sono i files del backup, per DB, Solr, Redis e media::
 
+    today = 20140723
     pushd /home
 
-    s3cmd get s3://open_coesione/daily/20140625/media_dump.tgz
-    s3cmd get s3://open_coesione/daily/20140625/solr_dump.tgz
-    s3cmd get s3://open_coesione/daily/20140625/redis_dump.rdb.gz
-    s3cmd get s3://open_coesione/daily/20140625/pg_dump.gz
+    s3cmd get s3://open_coesione/daily/$today/media_dump.tgz
+    s3cmd get s3://open_coesione/daily/$today/solr_dump.tgz
+    s3cmd get s3://open_coesione/daily/$today/redis_dump.rdb.gz
+    s3cmd get s3://open_coesione/daily/$today/pg_dump.gz
 
     mv open_coesione/media open_coesione/media.000
     tar xvzf media_dump.tgz
