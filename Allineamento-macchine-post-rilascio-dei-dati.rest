@@ -35,6 +35,7 @@ Su Amazon S3, ci sono i files del backup, per DB, Solr, Redis e media::
     mv solr/data/open_coesione solr/data/open_coesione.000
     tar xvzf solr_dump.tgz
     chown -R tomcat6:tomcat6 solr/data/open_coesione
+    /etc/init.d/tomcat6 restart
 
     /etc/init.d/redis-server stop
     gunzip redis_dump.rdb.gz 
