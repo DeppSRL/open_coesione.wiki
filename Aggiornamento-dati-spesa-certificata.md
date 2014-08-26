@@ -21,3 +21,16 @@ In produzione e staging, poi, basta fare un ``collectstatic`` e un restart di Va
     /etc/init.d/varnish restart
 
 
+Per cambiare i valori nei box in alto a destra delle pagine dei programmi, occorre trasformare 
+il file Dotazioni_Certificazioni_YYYYMMDD.xlsx in formato csv e poi lanciare un management task::
+
+    pushd media/open_data
+    in2csv Dotazioni_Certificazioni_$DATE.xlsx | sed -e 's/,/;/g' > Dotazioni_Certificazioni_$DATE.csv 
+    popd
+
+    python manage.py csvimport --type=prog --csv-file=media/open_data/Dotazioni_Certificazioni_$DATE.csv -v3
+
+Purtroppo, ``in2csv`` funziona bene solamente sul portatile (questioni di librerie usate, probabilmente),
+quindi l'operazione di conversione va realizzata sul portatile, poi occorre copiare il csv generato in staging e produzione.
+
+Questa attività sarebbe assai facilitata dal componente storage.
