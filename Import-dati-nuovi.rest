@@ -19,7 +19,8 @@
     do 
         for FONTE in FS0713 FSC0713 PAC
         do
-            # unzip o unrar x ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
+            unzip ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
+            # unrar x ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
             rm ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
             chmod a+r ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
             chmod u+w ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
