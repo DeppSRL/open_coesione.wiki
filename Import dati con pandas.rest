@@ -1,0 +1,106 @@
+Occorre lavorare nel virtualenv ``open_coesione27``, perché altrimenti pandas non viene importato correttamente.
+
+La procedura prevede la cancellazione di progetti e soggetti, prima dell'import.
+Per rimuovere i progetti è bene lavorare in psql, usando `truncate`::
+
+    truncate soggetti_soggetto;
+
+    truncate progetti_localizzazione;
+    truncate progetti_pagamentoprogetto;
+    truncate progetti_progetto_has_fonte;
+    truncate progetti_progetto_overlapping_projects;
+    truncate progetti_cup;
+    truncate progetti_progettodeliberacipe;
+    delete from progetti_progetto where cod_locale_progetto =any(array(select cod_locale_progetto from progetti_progetto limit 100000));
+
+La rimozione dei progetti è problematica e per ora deve essere fatta con la sequenza di operazioni indicate, 
+usando il delete limitato per avere feedback più immediato (in genere quindici sec. per cancellare 100k records).
+
+Questo può essere dovuto a problemi sui constraints per ``progetti_progetto`` o al fatto che a quella tabella sono associate delle viste::
+
+    # refresh del link simbolico all'ultimo dataset
+    rm dati/dataset_latest
+    ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
+
+    pushd dati/dataset_latest/totale
+    
+    # rinominare i files, eliminando la data, che rimane nel nome del path    
+    VALIDITY_DATE=20140430
+    for FILE in progetti soggetti pagamenti localizzazioni 
+    do 
+        for FONTE in FS0713 FSC0713 PAC
+        do
+            unzip ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
+            # unrar x ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
+            rm ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
+            chmod a+r ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
+            chmod u+w ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
+        done
+    done
+    
+    # rimozione del BOM a inizio file, per tutti i CSV
+    # è una procedura che conviene fare a mano
+    # la procedura sotto si avvicina, ma non funziona benissimo
+    # find . -type f -name "*.csv" | xargs vi +"argdo se nobomb | wq" 
+
+    # aprire il file con vi, poi ":set nobomb" e ":wq"
+
+    popd
+    
+    python manage.py csvimport_new --csv-file=dati/dataset_latest/progetti_FS0713_${VALIDITY_DATE}.csv --verbosity=2 --type=proj
+    python manage.py csvimport_new --csv-file=dati/dataset_latest/soggetti_FS0713_${VALIDITY_DATE}.csv --verbosity=2 --type=rec
+
+
+    python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_FS0713_${VALIDITY_DATE}.csv --verbosity=2 --type=loc
+    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FS0713_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
+
+    ## lanciare i pagamenti anche pre N = 4,5
+    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FS0713_${VALIDITY_DATE}_4.csv --verbosity=2 --type=pay
+    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FS0713_${VALIDITY_DATE}_5.csv --verbosity=2 --type=pay
+
+    # da lanciare su una sola shell
+    python manage.py csvimport --csv-file=dati/dataset_latest/progetti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=proj
+    python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=rec
+    python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=loc
+    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
+
+    python manage.py csvimport --csv-file=dati/dataset_latest/progetti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=proj
+    python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=rec
+    python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=loc
+    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
+
+
+
+* re-inserimento dati CIPE (vedere https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE)
+
+* i progetti CIPE che entrano nel monitoraggio devono essere *sostituiti*::
+
+    python manage.py sostituzioni --csv-file=dati/dataset_latest/sostituzioni.csv -v2 [--dry-run]
+
+* scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
+
+    wget http://www.ponrec.it/opendata/ponrec_opendata.csv
+
+    # rimozione BOM
+    vi +"argdo se nobomb | wq" ponrec_opendata.csv 
+
+    csvcut -c4,25 ponrec_opendata.csv | head -n 1 | sort > ponrec_opendata_reduced.csv
+    csvcut -c4,25 ponrec_opendata.csv | tail -n +2 | sort | awk 'BEGIN {FS=","} $2!=" " {print}' >> ponrec_opendata_reduced.csv
+    python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=3 --type=ponrec --encoding="utf8"
+
+* scaricare e importare le descrizioni PONGAT::
+
+    # scaricare il CSV dal sito del dps
+    # http://www.dps.tesoro.it/qsn/pon_governance/qsn_pongovernance_elencobeneficiari.asp
+    # mi pare che i dati siano fermi ad agosto 2013
+    wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat_20130831.csv
+    python manage.py csvimport --csv-file=pongat_YYYYMMDD.csv --verbosity=3 --type=pongat 
+
+* slugify dei dati::
+
+    python manage.py slugify --type=proj --verbosity=2
+    python manage.py slugify --type=rec --verbosity=2
+    python manage.py slugify --type=nature --file=dati/nature_mapping.csv
+    python manage.py slugify --type=topic --file=dati/topic_mapping.csv
+
+
