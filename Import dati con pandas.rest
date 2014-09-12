@@ -1,3 +1,5 @@
+Questo step è parte della procedura di `messa in produzione dei dati aggiornati <https://github.com/DeppSRL/open_coesione/wiki/Messa-in-produzione-nuovi-dati>`_
+
 Occorre lavorare nel virtualenv ``open_coesione27``, perché altrimenti pandas non viene importato correttamente.
 
 La procedura prevede la cancellazione di progetti e soggetti, prima dell'import.
