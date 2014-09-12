@@ -1,7 +1,7 @@
 Questa è la procedura da seguire per mettere in produzione i dati aggiornati.
 
-Import dati da dropbox su machina di staging
-============================================
+Import dati da su staging
+=========================
 
 * procedura differenziale (quella originale, senza rimozione di progetti e soggetti)
 * procedura integrale (quella nuova)
