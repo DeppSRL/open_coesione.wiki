@@ -3,8 +3,8 @@ Questa è la procedura da seguire per mettere in produzione i dati aggiornati.
 Import dati da su staging
 =========================
 
-* `procedura differenziale<https://github.com/DeppSRL/open_coesione/wiki/Import-dati-(procedura-differenziale)>`_
-* procedura integrale (quella nuova)
+* `procedura integrale (pandas) <>`_
+* `procedura differenziale (originale) <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-(procedura-differenziale)>`_
 
 
 Pulizia della cache
