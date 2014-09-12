@@ -4,7 +4,7 @@ Import dati da su staging
 =========================
 
 * `procedura integrale (pandas) <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-con-pandas>`_
-* `procedura differenziale (originale) <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-(procedura-differenziale)>`_
+* `procedura differenziale (deprecata) <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-(procedura-differenziale)>`_
 
 
 Pulizia della cache
