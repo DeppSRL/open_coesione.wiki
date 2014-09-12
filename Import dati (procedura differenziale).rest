@@ -1,3 +1,5 @@
+Questo step è parte della procedura di `messa in produzione dei dati aggiornati <https://github.com/DeppSRL/open_coesione/wiki/Messa-in-produzione-nuovi-dati>`_
+
 * trasportare i dati da DROPBOX in Amazon S3 (http://app.otixo.com)
 * spostare i dati su server di sviluppo e staging::
 
