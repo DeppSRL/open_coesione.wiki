@@ -1,0 +1,112 @@
+Questa è la procedura da seguire per mettere in produzione i dati aggiornati.
+
+Import dati da dropbox su machina di staging
+============================================
+
+* procedura differenziale (quella originale, senza rimozione di progetti e soggetti)
+* procedura integrale (quella nuova)
+
+
+Pulizia della cache
+===================
+
+* azzeramento della cache redis::
+
+    redis-cli -n 1
+    flushdb
+   
+* ri-generazione completa delle cache::
+
+    # generazione cache pagine aggregate
+    # se clear-cache non è usato, gli oggetti in cache non sono generati
+    # genera le context-cache dei template, degli xml mapnik e dei json leaflet
+    python manage.py generatecache --type=home --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=regioni --verbosity=2 --clear-cache
+
+    python manage.py generatecache --type=temi --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=estero --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=programmi --verbosity=2 --clear-cache
+
+    # cache per nature, province e
+    # soggetti con più di 200 progetti
+    python manage.py generatecache --type=nature --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=province --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=recipients --big-recipients-treshold=200  --verbosity=2 --clear-cache
+
+
+Ricostruzione indice SOLR
+=========================
+
+::
+
+    # ricostruzione completa (utile quando cambia lo schema o lastruttura dei dati)    
+    django-admin.py rebuild_index --verbosity=3 --noinput --batch-size=500
+    
+    # update (se ci sono cambi dei valori)
+    django-admin.py update_index --verbosity=3 --batch-size=500 [progetti|soggetti]
+
+
+Sincronizzazione contenuti
+==========================
+
+* aggiornamento della data di pubblicazione in home di staging (``templates/homepage.html``).
+
+* blocco server pubblico (varnish manutenzione) su entrambe le macchine
+
+* allineare dati da altra macchina (dumpdata + loaddata)::
+
+    python manage.py dumpdata --indent=4 blog.Entry > entries.json
+    python manage.py dumpdata --indent=4 open_coesione  > contact_press_pillole.json
+    python manage.py dumpdata --indent=4 progetti.SegnalazioneProgetto > segnalazioni.json
+    python manage.py dumpdata --indent=4 auth.User > utenti.json
+    python manage.py dumpdata --indent=4 rubrica > rubrica.json
+
+    python manage.py loaddata entries.json 
+    python manage.py loaddata contact_press_pillole.json 
+    python manage.py loaddata segnalazioni.json 
+    python manage.py loaddata utenti.json
+    python manage.py loaddata rubrica.json
+
+    python manage.py slugify --type=blog
+    python manage.py slugify --type=pillola
+
+
+* sync delle cartelle con documenti e dati
+  i file sono portati da ``ovhd1`` in locale, poi spostati su ``ovhd2``,
+  ``ovhd1`` punta sempre al server in produzione (IP: 20), 
+  mentre ``ovhd2`` sempre al server di staging (IP: 30)::
+
+    rsync -rtvuzp root@ovhd1:/home/open_coesione/media/ media/ 
+    rsync -rtvuzp media/ root@ovhd2:/home/open_coesione/media/ 
+
+
+* re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
+* re-start varnish
+* clean ``/home/tilestache/cache/*``
+
+
+Swap definitivo
+===============
+
+* swap degli IP su OVH (pannello ovh degli IP failover)
+* ri-ordinamento degli IP sui virtual server (pannello ovh del rack virtuale)
+* rimozione blocco server pubblico (varnish manutenzione) su entrambe le macchine
+
+Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
+
+* nella macchina di produzione:
+
+  * ``TILESTACHE_URL = "http://tiles.deppsviluppo.org"``
+  * set del nome di dominio del sito in admin: ``opencoesione.gov.it``
+  * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
+
+* nella macchina di staging: 
+
+  * ``TILESTACHE_URL = "http://tiles.staging.deppsviluppo.org"``
+  * set del nome di dominio del sito in admin: ``oc2.staging.deppsviluppo.org``
+  * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
+
+Attivazione/Disattivazione script di backup
+
+* nella macchina di produzione: in ``/etc/cron.daily``, linkare ``/home/backup.sh``, come ``oc_backup``
+* nella macchina di staging: rimuovere i link ``oc_backup`` da ``/etc/cron.daily``
