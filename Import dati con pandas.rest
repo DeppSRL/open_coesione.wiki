@@ -2,8 +2,20 @@ Questo step è parte della procedura di `messa in produzione dei dati aggiornati
 
 Occorre lavorare nel virtualenv ``open_coesione27``, perché altrimenti pandas non viene importato correttamente.
 
-La procedura prevede la cancellazione di progetti e soggetti, prima dell'import.
-Per rimuovere i progetti è bene lavorare in psql, usando `truncate`::
+* trasportare i dati da DROPBOX in Amazon S3 (usando http://app.otixo.com)
+* spostare i dati su server di sviluppo e staging::
+
+    s3cmd --recursive get s3://open_coesione/oc_rilasci/YYYY-MM-DD/ /home/oc_rilasci/YYYY-MM-DD/
+
+* assicurarsi che nei settings ``DEBUG=False``
+* cancellazione di progetti e soggetti, prima dell'import; per rimuovere i progetti è bene lavorare in psql, usando `truncate` (ove possibile)::
+
+    # La rimozione dei progetti è problematica e per ora deve essere fatta 
+    # con la sequenza di operazioni indicate, usando il delete limitato 
+    # per avere feedback più immediato (in genere 15s. per cancellare 100k records).
+
+    # Questo può essere dovuto a problemi sui constraints per ``progetti_progetto`` 
+    # o al fatto che a quella tabella sono associate delle viste
 
     truncate soggetti_soggetto;
 
@@ -15,10 +27,8 @@ Per rimuovere i progetti è bene lavorare in psql, usando `truncate`::
     truncate progetti_progettodeliberacipe;
     delete from progetti_progetto where cod_locale_progetto =any(array(select cod_locale_progetto from progetti_progetto limit 100000));
 
-La rimozione dei progetti è problematica e per ora deve essere fatta con la sequenza di operazioni indicate, 
-usando il delete limitato per avere feedback più immediato (in genere quindici sec. per cancellare 100k records).
 
-Questo può essere dovuto a problemi sui constraints per ``progetti_progetto`` o al fatto che a quella tabella sono associate delle viste::
+* import dei dati::
 
     # refresh del link simbolico all'ultimo dataset
     rm dati/dataset_latest
