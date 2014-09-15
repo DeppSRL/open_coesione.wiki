@@ -78,7 +78,7 @@ Occorre lavorare nel virtualenv ``open_coesione27``, perché altrimenti pandas n
 
 
 
-* `re-inserimento dati CIPE <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE)>`_
+* `re-inserimento dati CIPE <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE>`_
 
 * i progetti CIPE che entrano nel monitoraggio devono essere *sostituiti*::
 
