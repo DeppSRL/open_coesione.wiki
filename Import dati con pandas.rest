@@ -97,7 +97,7 @@ Occorre lavorare nel virtualenv ``open_coesione27``, perché altrimenti pandas n
     # http://www.dps.tesoro.it/qsn/pon_governance/qsn_pongovernance_elencobeneficiari.asp
     # mi pare che i dati siano fermi ad agosto 2013
     wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat_20130831.csv
-    python manage.py csvimport --csv-file=pongat_YYYYMMDD.csv --verbosity=3 --type=pongat 
+    python manage.py csvimport --csv-file=pongat_YYYYMMDD.csv --verbosity=3 --type=pongat --encoding="latin1"
 
 * slugify dei dati::
 
