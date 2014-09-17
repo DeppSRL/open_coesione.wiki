@@ -77,8 +77,24 @@ Occorre lavorare nel virtualenv ``open_coesione27``, perché altrimenti pandas n
     python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
 
 
-
 * `re-inserimento dati CIPE <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE>`_
+
+* import progetti inattivi::
+
+    s3cmd get s3://open_coesione/oc_rilasci/YYYY-MM-DD/*inattivi*.zip dati/dataset_latest/
+    pushd dati/dataset_latest
+    unzip  *inattivi*.zip
+    rm *.zip
+    popd
+    
+    python manage.py csvimport_new --type=proj --verbosity=2 \
+        --csv-file=dati/dataset_latest/prog_inattivi_${VALIDITY_DATE}.csv
+    python manage.py csvimport_new --type=sog --verbosity=2 \
+        --csv-file=dati/dataset_latest/sog_inattivi_${VALIDITY_DATE}.csv
+    python manage.py csvimport --type=loc --verbosity=2 \
+        --csv-file=dati/dataset_latest/pag_inattivi_${VALIDITY_DATE}.csv
+    python manage.py csvimport --type=pay --verbosity=2 \
+        --csv-file=dati/dataset_latest/pag_inattivi_${VALIDITY_DATE}.csv
 
 * scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
 
@@ -98,6 +114,8 @@ Occorre lavorare nel virtualenv ``open_coesione27``, perché altrimenti pandas n
     # mi pare che i dati siano fermi ad agosto 2013
     wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat_20130831.csv
     python manage.py csvimport --csv-file=pongat_YYYYMMDD.csv --verbosity=3 --type=pongat --encoding="latin1"
+
+
 
 * slugify dei dati::
 
