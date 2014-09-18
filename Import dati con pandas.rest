@@ -96,6 +96,10 @@ Occorre lavorare nel virtualenv ``open_coesione27``, perché altrimenti pandas n
     python manage.py csvimport --type=pay --verbosity=2 \
         --csv-file=dati/dataset_latest/pag_inattivi_${VALIDITY_DATE}.csv
 
+* fix per le sovrapposizioni delle fonti::
+
+    python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv --verbosity=2
+
 * scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
 
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
