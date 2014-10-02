@@ -82,7 +82,15 @@ Sincronizzazione contenuti
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
 * re-start varnish
-* clean ``/home/tilestache/cache/*``
+* clean all tilestache cache, but the world layer::
+
+    rm -rf /home/tilestache/cache/pro*
+    rm -rf /home/tilestache/cache/regioni_*
+    rm -rf /home/tilestache/cache/temi_*
+    rm -rf /home/tilestache/cache/nature_*
+    rm -rf /home/tilestache/cache/
+    rm -rf /home/tilestache/cache/gruppo-programmi_*
+
 
 
 Swap definitivo
