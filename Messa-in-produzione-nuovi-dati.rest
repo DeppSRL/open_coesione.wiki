@@ -7,6 +7,10 @@ Import dati da su staging
 * `procedura differenziale (stabile) <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-(procedura-differenziale)>`_
 
 
+Aggiornamento pagina Opendata
+=============================
+* `procedura aggiornamento dati e vista <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-pagina-OpenData>`_
+
 Pulizia della cache
 ===================
 
