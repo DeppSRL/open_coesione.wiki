@@ -3,7 +3,7 @@ La pagina ``opendata`` deve essere aggiornata ogni volta che vengono modificati 
 Nuovi dati FSE/FSC/PAC
 ======================
 
-* caricamento file zip in area opendata
+* caricamento file zip in area opendata::
 
     DATE=YYYY-MM-DD
     pushd /home/open_coesione/media/open_data/
