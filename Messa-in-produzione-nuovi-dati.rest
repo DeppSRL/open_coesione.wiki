@@ -60,12 +60,14 @@ Sincronizzazione contenuti
     python manage.py dumpdata --indent=4 progetti.SegnalazioneProgetto > segnalazioni.json
     python manage.py dumpdata --indent=4 auth.User > utenti.json
     python manage.py dumpdata --indent=4 rubrica > rubrica.json
+    python manage.py dumpdata --indent=4 flatpages > flatpages.json
 
     python manage.py loaddata entries.json 
     python manage.py loaddata contact_press_pillole.json 
     python manage.py loaddata segnalazioni.json 
     python manage.py loaddata utenti.json
     python manage.py loaddata rubrica.json
+    python manage.py loaddata flatpages.json
 
     python manage.py slugify --type=blog
     python manage.py slugify --type=pillola
