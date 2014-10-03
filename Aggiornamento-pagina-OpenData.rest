@@ -1,0 +1,21 @@
+La pagina ``opendata`` deve essere aggiornata ogni volta che vengono modificati i dati sottostanti.
+
+Nuovi dati FSE/FSC/PAC
+======================
+
+* caricamento file zip in area opendata
+
+    DATE=YYYY-MM-DD
+    pushd /home/open_coesione/media/open_data/
+    for F in progetti soggetti localizzazioni pagamenti
+    do
+      s3cmd get s3://open_coesione/oc_rilasci/$DATE/totale/$F_*.zip .
+    done
+    pushd regione
+    s3cmd get s3://open_coesione/oc_rilasci/2014-06-30/regione/*.zip .
+    popd
+    popd
+
+* modifica ``data_date`` in ``open_coesione/views.py:OpenDataView``
+* modifica date aggiornamento in ``templates/flat/open_data.html``
+
