@@ -4,7 +4,7 @@ Vanno copiati in ``media/open_data/`` e linkati come ``_latest``.
 
 Dal file Excel dei Target, si può produrre il CSV, usando il comando::
 
-    in2csv media/open_data/Target_Risultati_latest.xlsx > dati/spesa_certificata/Target_Risultati_latest.csv
+    in2csv media/open_data/Target_Risultati_latest.xlsx > media/open_data/Target_Risultati_latest.csv
 
 Poi occorre lanciare questo task::
 
