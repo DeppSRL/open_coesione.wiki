@@ -34,6 +34,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
             rm ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
             chmod a+r ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
             chmod u+w ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
+            vi ${FILE}_${FONTE}_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
         done
     done
     
@@ -114,5 +115,4 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     python manage.py slugify --type=rec --verbosity=2
     python manage.py slugify --type=nature --file=dati/nature_mapping.csv
     python manage.py slugify --type=topic --file=dati/topic_mapping.csv
-
 
