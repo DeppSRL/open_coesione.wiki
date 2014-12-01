@@ -39,10 +39,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     done
     
     # rimozione del BOM a inizio file, per tutti i CSV
-    # è una procedura che conviene fare a mano
-    # la procedura sotto si avvicina, ma non funziona benissimo
-    # find . -type f -name "*.csv" | xargs vi +"argdo se nobomb | wq" 
-
+    # potrebbe essere necessario farla a mano (da testare se funziona nel loop)
     # aprire il file con vi, poi ":set nobomb" e ":wq"
 
     popd
