@@ -1,27 +1,8 @@
-Procedura di import per i dati CIPE::
-
-    # si possono rimuovere i CUP, i ruoli e le localizzazioni, prima, per sicurezza
-    c = CUP.objects.all()
-    c.count()
-    c.delete()
-
-    l = Localizzazione.objects.filter(progetto__cipe_flag=True)
-    l.count()
-    l.delete()
-
-    r = Ruolo.objects.filter(progetto__cipe_flag=True)
-    r.count()
-    r.delete()
-
-    python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/progetti_soggetti.csv --verbosity=2 --type=cipeproj --encoding='utf8'
-    python manage.py csvimport --csv-file=dati/dataset_fsc_YYYYMMDD/localizzazioni.csv --verbosity=2 --type=loc --encoding='utf8'
-
-
+Procedura post-import per i dati CIPE::
 
 * marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
 
     python manage.py sostituzioni --csv-file=dati/dataset_latest/sostituzioni.csv -v2 [--dry-run]
-
     
 * modificate i dati relativi a Tema principale con codice 14 (i file del CIPE contengono dei label errati) e trasportarli nel Tema con codice principale 8 (e secondario 8.00)::
 
