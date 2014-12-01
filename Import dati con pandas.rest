@@ -39,9 +39,9 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     for FILE in prog loc pag
     do
         unzip ../${FILE}_inattivi_${VALIDITY_DATE}.zip
-        chmod a+r ${FILE}_${VALIDITY_DATE}.csv
-        chmod u+w ${FILE}_${VALIDITY_DATE}.csv
-        vi ${FILE}_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
+        chmod a+r ${FILE}_inattivi_${VALIDITY_DATE}.csv
+        chmod u+w ${FILE}_inattivi_${VALIDITY_DATE}.csv
+        vi ${FILE}_inattivi_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
     done
     
     # rimozione del BOM a inizio file, per tutti i CSV
