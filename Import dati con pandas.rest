@@ -5,7 +5,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 * trasportare i dati da DROPBOX in Amazon S3 (usando http://app.otixo.com)
 * spostare i dati su server di sviluppo e staging::
 
-    s3cmd --recursive get s3://open_coesione/oc_rilasci/YYYY-MM-DD/ /home/oc_rilasci/YYYY-MM-DD/
+    s3cmd --recursive get s3://open_coesione/oc_rilasci/YYYY-MM-DD /home/oc_rilasci/
 
 * assicurarsi che nei settings ``DEBUG=False``
 * cancellazione di progetti e soggetti, prima dell'import; per rimuovere i progetti è bene lavorare in psql, usando `truncate` (ove possibile)::
