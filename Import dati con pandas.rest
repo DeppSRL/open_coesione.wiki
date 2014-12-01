@@ -15,13 +15,13 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     truncate soggetti_soggetto cascade;
     truncade progetti_progetto cascade;
 
-* import dei dati::
+* import dei dati (attivi e inattivi)::
 
     # refresh del link simbolico all'ultimo dataset
     rm dati/dataset_latest
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
-    pushd dati/dataset_latest/totale
+    pushd dati/dataset_latest
     
     # rinominare i files, eliminando la data, che rimane nel nome del path    
     VALIDITY_DATE=20140430
@@ -30,12 +30,18 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
         for FONTE in FS0713 FSC0713 PAC
         do
             unzip ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
-            # unrar x ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
-            rm ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
             chmod a+r ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
             chmod u+w ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
             vi ${FILE}_${FONTE}_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
         done
+    done  
+
+    for FILE in prog loc pag
+    do
+        unzip ../prog_inattivi_${VALIDITY_DATE}.zip
+        chmod a+r ${FILE}_${VALIDITY_DATE}.csv
+        chmod u+w ${FILE}_${VALIDITY_DATE}.csv
+        vi ${FILE}_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
     done
     
     # rimozione del BOM a inizio file, per tutti i CSV
@@ -44,42 +50,13 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
     popd
     
-    python manage.py csvimport_new --csv-file=dati/dataset_latest/totale/progetti_FS0713_${VALIDITY_DATE}.csv --verbosity=2 --type=proj
-    python manage.py csvimport_new --csv-file=dati/dataset_latest/totale/soggetti_FS0713_${VALIDITY_DATE}.csv --verbosity=2 --type=rec
-
-
-    python manage.py csvimport --csv-file=dati/dataset_latest/totale/localizzazioni_FS0713_${VALIDITY_DATE}.csv --verbosity=2 --type=loc
-    python manage.py csvimport --csv-file=dati/dataset_latest/totale/pagamenti_FS0713_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
-
-    python manage.py csvimport --csv-file=dati/dataset_latest/progetti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=proj
-    python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=rec
-    python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=loc
-    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_FSC0713_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
-
-    python manage.py csvimport --csv-file=dati/dataset_latest/progetti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=proj
-    python manage.py csvimport --csv-file=dati/dataset_latest/soggetti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=rec
-    python manage.py csvimport --csv-file=dati/dataset_latest/localizzazioni_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=loc
-    python manage.py csvimport --csv-file=dati/dataset_latest/pagamenti_PAC_${VALIDITY_DATE}.csv --verbosity=2 --type=pay
+    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --type=progetti
+    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --type=soggetti
+    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --type=localizzazioni
+    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --type=pagamenti
 
 
 * `re-inserimento dati CIPE <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-CIPE>`_
-
-* import progetti inattivi::
-
-    s3cmd get s3://open_coesione/oc_rilasci/YYYY-MM-DD/*inattivi*.zip dati/dataset_latest/
-    pushd dati/dataset_latest
-    unzip  *inattivi*.zip
-    rm *.zip
-    popd
-    
-    python manage.py csvimport_new --type=proj --verbosity=2 \
-        --csv-file=dati/dataset_latest/prog_inattivi_${VALIDITY_DATE}.csv
-    python manage.py csvimport_new --type=sog --verbosity=2 \
-        --csv-file=dati/dataset_latest/sog_inattivi_${VALIDITY_DATE}.csv
-    python manage.py csvimport --type=loc --verbosity=2 \
-        --csv-file=dati/dataset_latest/pag_inattivi_${VALIDITY_DATE}.csv
-    python manage.py csvimport --type=pay --verbosity=2 \
-        --csv-file=dati/dataset_latest/pag_inattivi_${VALIDITY_DATE}.csv
 
 * fix per le sovrapposizioni delle fonti::
 
