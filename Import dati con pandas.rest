@@ -8,27 +8,12 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     s3cmd --recursive get s3://open_coesione/oc_rilasci/YYYY-MM-DD /home/oc_rilasci/
 
 * assicurarsi che nei settings ``DEBUG=False``
-* cancellazione di progetti e soggetti, prima dell'import; per rimuovere i progetti è bene lavorare in psql, usando `truncate` (ove possibile)::
+* cancellazione di progetti e soggetti, prima dell'import; per rimuovere i progetti è bene lavorare in psql, usando `truncate cascade`::
 
     psql -Upostgres open_coesione
 
-    # La rimozione dei progetti è problematica e per ora deve essere fatta 
-    # con la sequenza di operazioni indicate, usando il delete limitato 
-    # per avere feedback più immediato (in genere 15s. per cancellare 100k records).
-
-    # Questo può essere dovuto a problemi sui constraints per ``progetti_progetto`` 
-    # o al fatto che a quella tabella sono associate delle viste
-
-    truncate soggetti_soggetto;
-
-    truncate progetti_localizzazione;
-    truncate progetti_pagamentoprogetto;
-    truncate progetti_progetto_has_fonte;
-    truncate progetti_progetto_overlapping_projects;
-    truncate progetti_cup;
-    truncate progetti_progettodeliberacipe;
-    delete from progetti_progetto where cod_locale_progetto =any(array(select cod_locale_progetto from progetti_progetto limit 100000));
-
+    truncate soggetti_soggetto cascade;
+    truncade progetti_progetto cascade;
 
 * import dei dati::
 
