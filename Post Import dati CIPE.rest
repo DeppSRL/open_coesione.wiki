@@ -1,4 +1,4 @@
-Procedura post-import per i dati CIPE::
+Procedura post-import per i dati CIPE
 
 * marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
 
