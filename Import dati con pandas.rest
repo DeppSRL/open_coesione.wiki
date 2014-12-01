@@ -10,6 +10,8 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 * assicurarsi che nei settings ``DEBUG=False``
 * cancellazione di progetti e soggetti, prima dell'import; per rimuovere i progetti è bene lavorare in psql, usando `truncate` (ove possibile)::
 
+    psql -Upostgres open_coesione
+
     # La rimozione dei progetti è problematica e per ora deve essere fatta 
     # con la sequenza di operazioni indicate, usando il delete limitato 
     # per avere feedback più immediato (in genere 15s. per cancellare 100k records).
