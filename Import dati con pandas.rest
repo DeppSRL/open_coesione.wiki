@@ -48,8 +48,12 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     # potrebbe essere necessario farla a mano (da testare se funziona nel loop)
     # aprire il file con vi, poi ":set nobomb" e ":wq"
 
+    # creazione link simbolici a file CIPE (fino a che non saranno rilasciati con gli altri)
+    ln -s /home/oc_rilasci/assegnazioni_CIPE_20121231.csv totale/assegnazioni_CIPE_${VALIDITY_DATE}.csv
+    ln -s /home/oc_rilasci/localizzazioni_CIPE_20121231.csv totale/localizzazioni_CIPE_${VALIDITY_DATE}.csv
+
     popd
-    
+
     python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --type=progetti
     python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --type=soggetti
     python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --type=progetti-cipe
@@ -90,4 +94,3 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     python manage.py slugify --type=rec --verbosity=2
     python manage.py slugify --type=nature --file=dati/nature_mapping.csv
     python manage.py slugify --type=topic --file=dati/topic_mapping.csv
-
