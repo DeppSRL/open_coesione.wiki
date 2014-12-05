@@ -45,9 +45,6 @@ Ricostruzione indice SOLR
 
     # ricostruzione completa (utile quando cambia lo schema o lastruttura dei dati)    
     python manage.py rebuild_index --verbosity=3 --noinput --batch-size=500
-    
-    # update (se ci sono cambi dei valori)
-    python manage.py update_index --verbosity=3 --batch-size=500 [progetti|soggetti]
 
 
 Sincronizzazione contenuti
