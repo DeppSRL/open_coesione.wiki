@@ -15,6 +15,7 @@ Procedura post-import per i dati CIPE
     >>> p.update(tema=tema_comp)
     >>> p.count()
     0
+    >>> Tema.objects.filter(codice='14.00').delete()
 
 * correzione della Natura per 10 progetti differenti, si passa dalla classificazione con codice 03.00 (Infrastrutture) alla 01.99 - Acquisto di beni e servizi, Altro::
 
@@ -24,4 +25,3 @@ Procedura post-import per i dati CIPE
     ))
     classif = ClassificazioneAzione.objects.get(pk='01.99')
     p.update(classificazione_azione=classif)
-
