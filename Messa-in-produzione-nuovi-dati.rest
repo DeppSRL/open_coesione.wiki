@@ -11,6 +11,15 @@ Aggiornamento pagina Opendata
 =============================
 * `procedura aggiornamento dati e vista <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-pagina-OpenData>`_
 
+Mark progetti da non indicizzare
+================================
+Prima bisogna rimuovere il BOM da tutti i files di tipo _privacy,
+poi si possono lanciare i task che marcano progetti e soggetti da mascherare::
+
+    python manage.py csvimport_new --import-type=update-privacy-progetti --csv-path=dati/dataset_latest/ --csv-date=20140831 --append --verbosity=3
+    python manage.py csvimport_new --import-type=update-privacy-soggetti --csv-path=dati/dataset_latest/ --csv-date=20140831 --append --verbosity=3
+
+
 Pulizia della cache
 ===================
 
