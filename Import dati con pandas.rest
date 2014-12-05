@@ -94,3 +94,14 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     python manage.py slugify --type=rec --verbosity=2
     python manage.py slugify --type=nature --file=dati/nature_mapping.csv
     python manage.py slugify --type=topic --file=dati/topic_mapping.csv
+
+
+* mascheramento progetti e soggetti (privacy)::
+
+    # Prima bisogna rimuovere il BOM da tutti i files di tipo _privacy,
+    # poi si possono lanciare i task che marcano progetti e soggetti da mascherare::
+
+    python manage.py csvimport_new --import-type=update-privacy-progetti --csv-path=dati/dataset_latest/ --csv-date=20140831 --append --verbosity=3
+    python manage.py csvimport_new --import-type=update-privacy-soggetti --csv-path=dati/dataset_latest/ --csv-date=20140831 --append --verbosity=3
+
+
