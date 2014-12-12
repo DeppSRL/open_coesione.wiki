@@ -93,7 +93,6 @@ Sincronizzazione contenuti
     rm -rf /home/tilestache/cache/regioni_*
     rm -rf /home/tilestache/cache/temi_*
     rm -rf /home/tilestache/cache/nature_*
-    rm -rf /home/tilestache/cache/
     rm -rf /home/tilestache/cache/gruppo-programmi_*
 
 
