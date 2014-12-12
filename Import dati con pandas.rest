@@ -68,6 +68,10 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     vi dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv +"argdo se nobomb | wq" 
     python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv --verbosity=2
 
+* fix delle priorità dei Temi
+    
+    python manage.py set_temi_priorita
+
 * scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
 
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
