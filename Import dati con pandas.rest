@@ -68,7 +68,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     vi dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv +"argdo se nobomb | wq" 
     python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv --verbosity=2
 
-* fix delle priorità dei Temi
+* fix delle priorità dei Temi::
     
     python manage.py set_temi_priorita
 
@@ -91,14 +91,6 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat_20130831.csv
     python manage.py csvimport --csv-file=pongat_YYYYMMDD.csv --verbosity=3 --type=pongat --encoding="latin1"
 
-
-
-* slugify dei dati::
-
-    python manage.py slugify --type=proj --verbosity=2
-    python manage.py slugify --type=rec --verbosity=2
-    python manage.py slugify --type=nature --file=dati/nature_mapping.csv
-    python manage.py slugify --type=topic --file=dati/topic_mapping.csv
 
 
 * mascheramento progetti e soggetti (privacy)::
