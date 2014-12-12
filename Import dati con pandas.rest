@@ -98,6 +98,10 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     # Prima bisogna rimuovere il BOM da tutti i files di tipo _privacy,
     # poi si possono lanciare i task che marcano progetti e soggetti da mascherare::
 
-    python manage.py csvimport_new --import-type=update-privacy-progetti --csv-path=dati/dataset_latest/ --csv-date=20140831 --append --verbosity=3
-    python manage.py csvimport_new --import-type=update-privacy-soggetti --csv-path=dati/dataset_latest/ --csv-date=20140831 --append --verbosity=3
+    vi prog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
+    vi sog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"                                     
+    vi sog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"                            
+    vi prog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq" 
+    python manage.py csvimport_new --import-type=update-privacy-progetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
+    python manage.py csvimport_new --import-type=update-privacy-soggetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
 
