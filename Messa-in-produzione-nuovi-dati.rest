@@ -56,6 +56,7 @@ Sincronizzazione contenuti
 
 * allineare dati da altra macchina (dumpdata + loaddata)::
 
+    # su ovhd1
     python manage.py dumpdata --indent=4 blog.Entry > entries.json
     python manage.py dumpdata --indent=4 open_coesione  > contact_press_pillole.json
     python manage.py dumpdata --indent=4 progetti.SegnalazioneProgetto > segnalazioni.json
@@ -63,6 +64,7 @@ Sincronizzazione contenuti
     python manage.py dumpdata --indent=4 rubrica > rubrica.json
     python manage.py dumpdata --indent=4 flatpages > flatpages.json
 
+    # su ovhd2
     python manage.py loaddata entries.json 
     python manage.py loaddata contact_press_pillole.json 
     python manage.py loaddata segnalazioni.json 
