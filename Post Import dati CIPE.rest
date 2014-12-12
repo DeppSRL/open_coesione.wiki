@@ -1,8 +1,9 @@
 Procedura post-import per i dati CIPE
 
 * marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
-
-    python manage.py sostituzioni --csv-file=dati/dataset_latest/sostituzioni.csv -v2 [--dry-run]
+    
+    vi dati/dataset_latest/sostituzioni_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
+    python manage.py sostituzioni --csv-file=dati/dataset_latest/sostituzioni_${VALIDITY_DATE} -v2 [--dry-run]
     
 * modificate i dati relativi a Tema principale con codice 14 (i file del CIPE contengono dei label errati) e trasportarli nel Tema con codice principale 8 (e secondario 8.00)::
 
