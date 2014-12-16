@@ -10,10 +10,10 @@ Nuovi dati FSE/FSC/PAC
     for F in progetti soggetti localizzazioni pagamenti
     do
       rm ${F}_*
-      s3cmd get s3://open_coesione/oc_rilasci/$DATE/totale/${F}_*.zip .
+      cp /home/oc_rilasci/$DATE/totale/${F}_*.zip .
     done
     pushd regione
-    s3cmd get s3://open_coesione/oc_rilasci/$DATE/regione/*.zip .
+    cp /home/oc_rilasci/$DATE/regione/*.zip .
     popd
     popd
 
