@@ -5,16 +5,15 @@ Nuovi dati FSE/FSC/PAC
 
 * caricamento file zip in area opendata::
 
-    DATE=YYYY-MM-DD
-    pushd /home/open_coesione/media/open_data/
+    pushd /home/open_coesione
     for F in progetti soggetti localizzazioni pagamenti
     do
-      rm ${F}_*
-      cp /home/oc_rilasci/$DATE/totale/${F}_*.zip .
+      rm media/open_data/${F}_*
+      cp dati/dataset_latest/totale/${F}_*.zip media/open_data/
     done
     pushd regione
-    cp /home/oc_rilasci/$DATE/regione/*.zip .
-    popd
+    rm -f regione/*.zip
+    cp dati/dataset_latest/regione/*.zip media/open_data/regione/
     popd
 
 * modifica ``data_date`` in ``open_coesione/views.py:OpenDataView``
