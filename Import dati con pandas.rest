@@ -13,7 +13,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     psql -Upostgres open_coesione
 
     truncate soggetti_soggetto cascade;
-    truncade progetti_progetto cascade;
+    truncate progetti_progetto cascade;
 
 * import dei dati (attivi e inattivi)::
 
@@ -21,7 +21,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     rm dati/dataset_latest
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
-    pushd dati/dataset_latest
+    pushd dati/dataset_latest/totale
     
     # rinominare i files, eliminando la data, che rimane nel nome del path    
     VALIDITY_DATE=20140430
