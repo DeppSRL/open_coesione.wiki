@@ -8,11 +8,10 @@ Nuovi dati FSE/FSC/PAC
     pushd /home/open_coesione
     for F in progetti soggetti localizzazioni pagamenti
     do
-      rm media/open_data/${F}_*
+      rm media/open_data/${F}_*.zip
       cp dati/dataset_latest/totale/${F}_*.zip media/open_data/
     done
-    pushd regione
-    rm -f regione/*.zip
+    rm regione/*.zip
     cp dati/dataset_latest/regione/*.zip media/open_data/regione/
     popd
 
