@@ -11,7 +11,7 @@ Nuovi dati FSE/FSC/PAC
       rm media/open_data/${F}_*.zip
       cp dati/dataset_latest/totale/${F}_*.zip media/open_data/
     done
-    rm regione/*.zip
+    rm media/open_data/regione/*.zip
     cp dati/dataset_latest/regione/*.zip media/open_data/regione/
     popd
 
