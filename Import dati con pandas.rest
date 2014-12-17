@@ -3,11 +3,13 @@ Questo step è parte della procedura di `messa in produzione dei dati aggiornati
 Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altrimenti pandas non viene importato correttamente.
 
 * trasportare i dati da DROPBOX in Amazon S3 (usando http://app.otixo.com)
+
 * spostare i dati su tutti e due i server (per tenerli allineati)::
 
     s3cmd --recursive get s3://open_coesione/oc_rilasci/YYYY-MM-DD /home/oc_rilasci/
 
 * assicurarsi che nei settings ``DEBUG=False``
+
 * cancellazione di progetti e soggetti, prima dell'import; per rimuovere i progetti è bene lavorare in psql, usando `truncate cascade`::
 
     psql -Upostgres open_coesione
@@ -23,8 +25,9 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
     pushd dati/dataset_latest/totale
     
-    # rinominare i files, eliminando la data, che rimane nel nome del path    
-    VALIDITY_DATE=20140430
+    # scompattamento dei file e rimozione del BOM
+
+    VALIDITY_DATE=YYYMMDD
     for FILE in progetti soggetti pagamenti localizzazioni 
     do 
         for FONTE in FS0713 FSC0713 PAC
@@ -43,10 +46,6 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
         chmod u+w ${FILE}_inattivi_${VALIDITY_DATE}.csv
         vi ${FILE}_inattivi_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
     done
-    
-    # rimozione del BOM a inizio file, per tutti i CSV
-    # potrebbe essere necessario farla a mano (da testare se funziona nel loop)
-    # aprire il file con vi, poi ":set nobomb" e ":wq"
 
     # creazione link simbolici a file CIPE (fino a che non saranno rilasciati con gli altri)
     ln -s /home/oc_rilasci/assegnazioni_CIPE_20121231.csv assegnazioni_CIPE_${VALIDITY_DATE}.csv
@@ -60,48 +59,55 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=localizzazioni
     python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=pagamenti
 
+* marking di progetti e soggetti da mascherare (privacy)::
 
-* `post-inserimento dati CIPE <https://github.com/DeppSRL/open_coesione/wiki/Post-Import-dati-CIPE>`_
+    # rimozione del BOM
+    vi dati/dataset_latest/prog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
+    vi dati/dataset_latest/sog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"                                     
+    vi dati/dataset_latest/sog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"                            
+    vi dati/dataset_latest/prog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq" 
 
-* fix per le sovrapposizioni delle fonti::
-
-    vi dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv +"argdo se nobomb | wq" 
-    python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv --verbosity=2
-
-* fix delle priorità dei Temi::
-    
-    python manage.py set_temi_priorita
-
-* scaricare e importare le descrizioni PONREC (verificare che il campo Sintesi sia il numero 25)::
-
-    wget http://www.ponrec.it/opendata/ponrec_opendata.csv
-
-    # rimozione BOM
-    vi +"argdo se nobomb | wq" ponrec_opendata.csv 
-
-    csvcut -c4,25 ponrec_opendata.csv | head -n 1 | sort > ponrec_opendata_reduced.csv
-    csvcut -c4,25 ponrec_opendata.csv | tail -n +2 | sort | awk 'BEGIN {FS=","} $2!=" " {print}' >> ponrec_opendata_reduced.csv
-    python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=3 --type=ponrec --encoding="utf8"
-
-* scaricare e importare le descrizioni PONGAT::
-
-    # scaricare il CSV dal sito del dps
-    # http://www.dps.tesoro.it/qsn/pon_governance/qsn_pongovernance_elencobeneficiari.asp
-    # mi pare che i dati siano fermi ad agosto 2013
-    wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat_20130831.csv
-    python manage.py csvimport --csv-file=pongat_YYYYMMDD.csv --verbosity=3 --type=pongat --encoding="latin1"
-
-
-
-* mascheramento progetti e soggetti (privacy)::
-
-    # Prima bisogna rimuovere il BOM da tutti i files di tipo _privacy,
-    # poi si possono lanciare i task che marcano progetti e soggetti da mascherare::
-
-    vi prog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
-    vi sog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"                                     
-    vi sog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"                            
-    vi prog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq" 
     python manage.py csvimport_new --import-type=update-privacy-progetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
     python manage.py csvimport_new --import-type=update-privacy-soggetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
 
+* marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
+    
+    # rimozione del BOM
+    vi dati/dataset_latest/sostituzioni_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
+
+    python manage.py sostituzioni --csv-file=dati/dataset_latest/sostituzioni_${VALIDITY_DATE}.csv --verbosity=2
+
+* fix per le sovrapposizioni delle fonti::
+
+    # rimozione del BOM
+    vi dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv +"argdo se nobomb | wq" 
+
+    python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv --verbosity=2
+
+* download e import delle descrizioni PONREC::
+
+    wget http://www.ponrec.it/opendata/ponrec_opendata.csv
+
+    # rimozione del BOM
+    vi +"argdo se nobomb | wq" ponrec_opendata.csv
+
+    # verificare che il campo Sintesi sia il numero 25
+    csvcut -n ponrec_opendata.csv
+
+    csvcut -c4,25 ponrec_opendata.csv | head -n 1 | sort > ponrec_opendata_reduced.csv
+    csvcut -c4,25 ponrec_opendata.csv | tail -n +2 | sort | awk 'BEGIN {FS=","} $2!=" " {print}' >> ponrec_opendata_reduced.csv
+
+    python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=3 --type=ponrec --encoding="utf8"
+
+* download e import delle descrizioni PONGAT::
+
+    # download del CSV dal sito del dps
+    # http://www.dps.tesoro.it/qsn/pon_governance/qsn_pongovernance_elencobeneficiari.asp
+    # mi pare che i dati siano fermi ad agosto 2013
+    wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat_20130831.csv
+
+    python manage.py csvimport --csv-file=pongat_YYYYMMDD.csv --verbosity=3 --type=pongat --encoding="latin1"
+
+* fix delle priorità dei temi (solo se variate)::
+    
+    python manage.py set_temi_priorita
