@@ -86,6 +86,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
 * download e import delle descrizioni PONREC::
 
+    # download del CSV
     wget http://www.ponrec.it/opendata/ponrec_opendata.csv
 
     # rimozione del BOM
