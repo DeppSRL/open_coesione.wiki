@@ -1,6 +1,6 @@
 Questa è la procedura da seguire per mettere in produzione i dati aggiornati.
 
-Import dati da su staging
+Import dati su staging
 =========================
 
 * `procedura integrale <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-con-pandas>`_
