@@ -24,10 +24,11 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
     pushd dati/dataset_latest/totale
+
+    # impostazione della data dell'import
+    VALIDITY_DATE=YYYMMDD
     
     # scompattamento dei file e rimozione del BOM
-
-    VALIDITY_DATE=YYYMMDD
     for FILE in progetti soggetti pagamenti localizzazioni 
     do 
         for FONTE in FS0713 FSC0713 PAC
@@ -38,7 +39,6 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
             vi ${FILE}_${FONTE}_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
         done
     done  
-
     for FILE in prog loc pag
     do
         unzip ../${FILE}_inattivi_${VALIDITY_DATE}.zip
