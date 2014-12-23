@@ -77,8 +77,7 @@ Sincronizzazione contenuti
 
 
 * sync delle cartelle con documenti (escludendo i dati inviati dal DPS)
-  i file sono syncati dalla macchina di produzione, usando l'IP
-   ``176.31.74.20`` ::
+  i file sono syncati dalla macchina di produzione, usando l'IP ``176.31.74.20`` ::
 
     rsync -rtvuzp[n] \
       --exclude=open_data/regione \
@@ -121,6 +120,7 @@ Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
   * ``TILESTACHE_URL = "http://tiles.staging.deppsviluppo.org"``
   * set del nome di dominio del sito in admin: ``oc2.staging.deppsviluppo.org``
   * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
+  * rimuovere tutta la cache in /home/tilestache, tranne world
 
 Attivazione/Disattivazione script di backup
 
