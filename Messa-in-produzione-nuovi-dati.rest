@@ -76,13 +76,17 @@ Sincronizzazione contenuti
     python manage.py slugify --type=pillola
 
 
-* sync delle cartelle con documenti e dati
-  i file sono portati da ``ovhd1`` in locale, poi spostati su ``ovhd2``,
-  ``ovhd1`` punta sempre al server in produzione (IP: 20), 
-  mentre ``ovhd2`` sempre al server di staging (IP: 30)::
+* sync delle cartelle con documenti (escludendo i dati inviati dal DPS)
+  i file sono syncati dalla macchina di produzione, usando l'IP
+   ``176.31.74.20`` ::
 
-    rsync -rtvuzp root@ovhd1:/home/open_coesione/media/ media/ 
-    rsync -rtvuzp media/ root@ovhd2:/home/open_coesione/media/ 
+    rsync -rtvuzp[n] \
+      --exclude=open_data/regione \
+      --exclude=open_data/localizzazioni* \
+      --exclude=open_data/pagamenti* \
+      --exclude=open_data/progetti* \
+      --exclude=open_data/soggetti* \
+      root@176.31.74.20:/home/open_coesione/media/ media/
 
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
