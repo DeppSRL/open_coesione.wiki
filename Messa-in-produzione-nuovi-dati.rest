@@ -126,3 +126,20 @@ Attivazione/Disattivazione script di backup
 
 * nella macchina di produzione: in ``/etc/cron.daily``, linkare ``/home/backup.sh``, come ``oc_backup``
 * nella macchina di staging: rimuovere i link ``oc_backup`` da ``/etc/cron.daily``
+
+Allineare i branch di git
+
+* nella macchina di produzione::
+
+    # passaggio al branch master
+    # merge del dev dentro master e 
+    # push del nuovo master
+    git checkout master
+    git merge dev
+    git push origin master
+
+* nella macchina di staging::
+
+    # passaggio al branch dev
+    git checkout dev
+    git pull origin dev    
