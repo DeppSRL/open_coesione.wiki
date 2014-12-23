@@ -64,6 +64,7 @@ Sincronizzazione contenuti
     python manage.py dumpdata --indent=4 flatpages > flatpages.json
 
     # su ovhd2
+    scp root@176.3174.20:/home/open_coesione/*.json .
     python manage.py loaddata entries.json 
     python manage.py loaddata contact_press_pillole.json 
     python manage.py loaddata segnalazioni.json 
