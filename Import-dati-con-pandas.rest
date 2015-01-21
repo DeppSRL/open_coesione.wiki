@@ -26,7 +26,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     pushd dati/dataset_latest/totale
 
     # impostazione della data dell'import
-    VALIDITY_DATE=YYYMMDD
+    VALIDITY_DATE=YYYYMMDD
     
     # scompattamento dei file e rimozione del BOM
     for FILE in progetti soggetti pagamenti localizzazioni 
