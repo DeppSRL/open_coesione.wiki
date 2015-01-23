@@ -105,9 +105,9 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     # download del CSV dal sito del dps
     # http://www.dps.tesoro.it/qsn/pon_governance/qsn_pongovernance_elencobeneficiari.asp
     # mi pare che i dati siano fermi ad agosto 2013
-    wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat_20130831.csv
+    wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat.csv
 
-    python manage.py csvimport --csv-file=pongat_YYYYMMDD.csv --verbosity=3 --type=pongat --encoding="latin1"
+    python manage.py csvimport --csv-file=pongat.csv --verbosity=3 --type=pongat --encoding="latin1"
 
 * fix delle priorità dei temi (solo se variate)::
     
