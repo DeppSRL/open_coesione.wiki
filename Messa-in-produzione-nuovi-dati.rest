@@ -62,6 +62,7 @@ Sincronizzazione contenuti
     python manage.py dumpdata --indent=4 auth.User > utenti.json
     python manage.py dumpdata --indent=4 rubrica > rubrica.json
     python manage.py dumpdata --indent=4 flatpages > flatpages.json
+    python manage.py dumpdata --indent=4 --natural tagging > tagging.json
 
     # su ovhd2
     scp root@176.3174.20:/home/open_coesione/*.json .
@@ -71,6 +72,8 @@ Sincronizzazione contenuti
     python manage.py loaddata utenti.json
     python manage.py loaddata rubrica.json
     python manage.py loaddata flatpages.json
+    python manage.py loaddata tagging.json
+
 
     python manage.py slugify --type=blog
     python manage.py slugify --type=pillola
