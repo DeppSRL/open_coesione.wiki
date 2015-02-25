@@ -63,9 +63,9 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
     # rimozione del BOM
     vi dati/dataset_latest/prog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
-    vi dati/dataset_latest/sog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"                                     
-    vi dati/dataset_latest/sog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"                            
-    vi dati/dataset_latest/prog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq" 
+    vi dati/dataset_latest/prog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
+    vi dati/dataset_latest/sog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
+    vi dati/dataset_latest/sog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
 
     python manage.py csvimport_new --import-type=update-privacy-progetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
     python manage.py csvimport_new --import-type=update-privacy-soggetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
@@ -108,7 +108,3 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat.csv
 
     python manage.py csvimport --csv-file=pongat.csv --verbosity=3 --type=pongat --encoding="latin1"
-
-* fix delle priorità dei temi (solo se variate)::
-    
-    python manage.py set_temi_priorita
