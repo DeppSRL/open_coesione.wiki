@@ -1,0 +1,36 @@
+Aggregazione di più comuni
+==========================
+
+Il codice seguente aggrega due comuni dell'avellinese in un nuovo comune.
+E' necessario avere: i nomi dei comuni di partenza e quello di arrivo. 
+Il codice comunale del comune di arrivo.
+
+.. code:: python
+
+    # coding: utf-8
+
+    t_av = t.filter(
+        denominazione__in=[
+        'Montoro Inferiore', 
+        'Montoro Superiore'
+      ]
+    )
+
+    from django.contrib.gis import geos
+
+    montoro = Territorio.objects.create(
+      denominazione='Montoro', 
+      cod_reg=t_av[0].cod_reg, 
+      cod_prov=t_av[0].cod_prov, 
+      cod_com=121, 
+      popolazione_totale=sum(map(lambda x: x.popolazione_totale, t_av)),
+      popolazione_femminile=sum(map(lambda x: x.popolazione_femminile, t_av)), 
+      popolazione_maschile=sum(map(lambda x:x.popolazione_maschile, t_av)),
+      geom=geos.MultiPolygon(t_av.unionagg())
+    )
+
+    for ti in t_av: 
+      ti.localizzazione_set.all().update(territorio=montoro)
+
+    montoro.localizzazione_set.count()
+    t_av.delete()
