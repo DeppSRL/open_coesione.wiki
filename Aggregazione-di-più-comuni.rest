@@ -25,6 +25,7 @@ La procedura può essere generalizzata in un management task.
       cod_reg=t_av[0].cod_reg, 
       cod_prov=t_av[0].cod_prov, 
       cod_com=121, 
+      territorio='C',
       popolazione_totale=sum(map(lambda x: x.popolazione_totale, t_av)),
       popolazione_femminile=sum(map(lambda x: x.popolazione_femminile, t_av)), 
       popolazione_maschile=sum(map(lambda x:x.popolazione_maschile, t_av)),
