@@ -9,6 +9,7 @@ Nuovi dati FSE/FSC/PAC
     for F in progetti soggetti localizzazioni pagamenti
     do
       rm media/open_data/${F}_*.zip
+      cp dati/dataset_latest/${F}_OC_*.zip media/open_data/
       cp dati/dataset_latest/totale/${F}_*.zip media/open_data/
     done
     rm media/open_data/regione/*.zip
