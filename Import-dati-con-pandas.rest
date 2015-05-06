@@ -73,9 +73,9 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 * marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
     
     # rimozione del BOM
-    vi dati/dataset_latest/sostituzioni_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
+    vi dati/dataset_latest/corrispondenze_assegnazioni_progetti_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
 
-    python manage.py sostituzioni --csv-file=dati/dataset_latest/sostituzioni_${VALIDITY_DATE}.csv --verbosity=2
+    python manage.py sostituzioni --csv-file=dati/dataset_latest/corrispondenze_assegnazioni_progetti_${VALIDITY_DATE}.csv --verbosity=2
 
 * fix per le sovrapposizioni delle fonti::
 
