@@ -16,6 +16,5 @@ Nuovi dati FSE/FSC/PAC
     cp dati/dataset_latest/regione/*.zip media/open_data/regione/
     popd
 
-* modifica ``data_date`` in ``open_coesione/views.py:OpenDataView``
 * modifica date aggiornamento in ``templates/flat/open_data.html``
 
