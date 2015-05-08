@@ -6,14 +6,23 @@ Nuovi dati FSE/FSC/PAC
 * caricamento file zip in area opendata::
 
     pushd /home/open_coesione
+    
     for F in progetti soggetti localizzazioni pagamenti
     do
       rm media/open_data/${F}_*.zip
       cp dati/dataset_latest/${F}_OC_*.zip media/open_data/
       cp dati/dataset_latest/totale/${F}_*.zip media/open_data/
     done
+    
+    rm media/open_data/assegnazioni_CIPE.zip
+    cp dati/dataset_latest/totale/assegnazioni_CIPE.zip media/open_data/
+    
+    rm media/open_data/corrispondenze_assegnazioni_progetti_*.csv
+    cp dati/dataset_latest/corrispondenze_assegnazioni_progetti_*.csv media/open_data/
+    
     rm media/open_data/regione/*.zip
     cp dati/dataset_latest/regione/*.zip media/open_data/regione/
+    
     popd
 
 * modifica date aggiornamento in ``templates/flat/open_data.html``
