@@ -27,10 +27,10 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
     # impostazione della data dell'import
     VALIDITY_DATE=YYYYMMDD
-    
+
     # scompattamento dei file e rimozione del BOM
-    for FILE in progetti soggetti pagamenti localizzazioni 
-    do 
+    for FILE in progetti soggetti pagamenti localizzazioni
+    do
         for FONTE in FS0713 FSC0713 PAC
         do
             unzip ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
@@ -38,7 +38,16 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
             chmod u+w ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
             vi ${FILE}_${FONTE}_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
         done
-    done  
+    done
+
+    for FILE in assegnazioni localizzazioni soggetti
+    do
+        unzip ${FILE}_CIPE.zip
+        chmod a+r ${FILE}_CIPE.csv
+        chmod u+w ${FILE}_CIPE.csv
+        vi ${FILE}_CIPE.csv +"argdo se nobomb | wq"
+    done
+
     for FILE in prog loc pag
     do
         unzip ../${FILE}_inattivi_${VALIDITY_DATE}.zip
@@ -47,15 +56,11 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
         vi ${FILE}_inattivi_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
     done
 
-    # creazione link simbolici a file CIPE (fino a che non saranno rilasciati con gli altri)
-    ln -s /home/oc_rilasci/assegnazioni_CIPE_20121231.csv assegnazioni_CIPE_${VALIDITY_DATE}.csv
-    ln -s /home/oc_rilasci/localizzazioni_CIPE_20121231.csv localizzazioni_CIPE_${VALIDITY_DATE}.csv
-
     popd
 
     python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=progetti
-    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=soggetti
     python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=progetti-cipe
+    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=soggetti
     python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=localizzazioni
     python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=pagamenti
 
@@ -71,7 +76,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     python manage.py csvimport_new --import-type=update-privacy-soggetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
 
 * marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
-    
+
     # rimozione del BOM
     vi dati/dataset_latest/corrispondenze_assegnazioni_progetti_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
 
@@ -80,7 +85,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 * fix per le sovrapposizioni delle fonti::
 
     # rimozione del BOM
-    vi dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv +"argdo se nobomb | wq" 
+    vi dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
 
     python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv --verbosity=2
 
