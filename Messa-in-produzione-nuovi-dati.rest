@@ -92,7 +92,7 @@ Sincronizzazione contenuti
 
 * sincronizzazione dati spesa certificata e ISTAT::
 
-  rsync -rtvuzp[n] \
+    rsync -rtvuzp[n] \
       root@176.31.74.20:/home/open_coesione/static/csv static/csv
 
 
