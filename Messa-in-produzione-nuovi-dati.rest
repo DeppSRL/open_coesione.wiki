@@ -90,8 +90,9 @@ Sincronizzazione contenuti
       --exclude=open_data/soggetti* \
       root@176.31.74.20:/home/open_coesione/media/ media/
 
-* sync dati spesa certificata
-* sync dati ISTAT
+* `sincronizzazione dati spesa certificata <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-dati-spesa-certificata>`_
+* `sincronizzazione dati ISTAT <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-indicatori-ISTAT>`_
+
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
 * re-start varnish
