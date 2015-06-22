@@ -53,7 +53,7 @@ Sincronizzazione contenuti
 
 * blocco server pubblico (varnish manutenzione) su entrambe le macchine
 
-* allineare dati da altra macchina (dumpdata + loaddata)::
+* allineare contenuti db da altra macchina (dumpdata + loaddata)::
 
     # su ovhd1
     python manage.py dumpdata --indent=4 blog.Entry > entries.json
@@ -90,6 +90,8 @@ Sincronizzazione contenuti
       --exclude=open_data/soggetti* \
       root@176.31.74.20:/home/open_coesione/media/ media/
 
+* sync dati spesa certificata
+* sync dati ISTAT
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
 * re-start varnish
