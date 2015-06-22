@@ -90,8 +90,10 @@ Sincronizzazione contenuti
       --exclude=open_data/soggetti* \
       root@176.31.74.20:/home/open_coesione/media/ media/
 
-* `sincronizzazione dati spesa certificata <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-dati-spesa-certificata>`_
-* `sincronizzazione dati ISTAT <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-indicatori-ISTAT>`_
+* sincronizzazione dati spesa certificata e ISTAT::
+
+  rsync -rtvuzp[n] \
+      root@176.31.74.20:/home/open_coesione/static/csv static/csv
 
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
