@@ -9,7 +9,7 @@ Dal file Excel dei Target, si può produrre il CSV, usando il comando::
 Poi occorre lanciare questo task::
 
     python manage.py spesacertificata \
-        --csv-file=dati/spesa_certificata/Target_Risultati_latest.csv  \
+        --csv-file=media/open_data/Target_Risultati_latest.csv  \
         --verbosity=3 --dest-path=open_coesione/static/csv/spesa_certificata/
 
 L'immagine del grafico (jpg) nella pagina della spesa certificata va messa sotto ``open_coesione/static/img/``.
