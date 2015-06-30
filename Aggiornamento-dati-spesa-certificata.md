@@ -31,3 +31,5 @@ il file Dotazioni_Certificazioni_latest.xlsx in formato csv e poi lanciare un ma
 
     python manage.py csvimport --type=prog --csv-file=media/open_data/Dotazioni_Certificazioni_latest.csv -v3
 
+Aggiornare l'immagine del grafico (è una jpg che va in static/img/spesa_certificata_latest.jpg). Poi chiamare ```collectstatic```.
+
