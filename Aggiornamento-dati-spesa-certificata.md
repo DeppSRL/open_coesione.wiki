@@ -4,7 +4,7 @@ Vanno copiati in ``media/open_data/`` e linkati come ``_latest``.
 
 Dal file Excel dei Target, si può produrre il CSV, usando il comando::
 
-    in2csv media/open_data/Target_Risultati_latest.xlsx > media/open_data/Target_Risultati_latest.csv
+    in2csv media/open_data/Target_Risultati_latest.xls > media/open_data/Target_Risultati_latest.csv
 
 Poi occorre lanciare questo task::
 
@@ -26,12 +26,8 @@ Per cambiare i valori nei box in alto a destra delle pagine dei programmi, occor
 il file Dotazioni_Certificazioni_latest.xlsx in formato csv e poi lanciare un management task::
 
     pushd media/open_data
-    in2csv Dotazioni_Certificazioni_latest.xlsx | sed -e 's/,/;/g' > Dotazioni_Certificazioni_latest.csv 
+    in2csv Dotazioni_Certificazioni_latest.xls | sed -e 's/,/;/g' > Dotazioni_Certificazioni_latest.csv 
     popd
 
     python manage.py csvimport --type=prog --csv-file=media/open_data/Dotazioni_Certificazioni_latest.csv -v3
 
-Purtroppo, ``in2csv`` funziona bene solamente sul portatile (questioni di librerie usate, probabilmente),
-quindi l'operazione di conversione va realizzata sul portatile, poi occorre copiare il csv generato in staging e produzione.
-
-Questa attività sarebbe assai facilitata dal componente storage.
