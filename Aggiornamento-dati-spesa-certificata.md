@@ -33,3 +33,6 @@ il file Dotazioni_Certificazioni_latest.xlsx in formato csv e poi lanciare un ma
 
 Aggiornare l'immagine del grafico (è una jpg che va in static/img/spesa_certificata_latest.jpg). Poi chiamare ```collectstatic```.
 
+Aggiornare sezione OpenData.
+
+Aggiornare blocchetto in HomePage.
