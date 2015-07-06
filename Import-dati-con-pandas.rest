@@ -108,8 +108,8 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 * download e import delle descrizioni PONGAT::
 
     # download del CSV dal sito del dps
-    # http://www.dps.tesoro.it/qsn/pon_governance/qsn_pongovernance_elencobeneficiari.asp
-    # mi pare che i dati siano fermi ad agosto 2013
-    wget http://www.dps.tesoro.it/documentazione/QSN/docs/PO/Elenco_Beneficiari_PON_GAT_dati_31_AGOSTO_2013.csv -O pongat.csv
+    # http://www.dps.gov.it/it/pongat/comunicazione/elenco_beneficiari/index.html
+    # è necessario verificare l'indirizzo dell'ultimo aggiornamento
+    wget http://www.dps.gov.it/it/documentazione/pongat/Beneficiari/Beneficiari_PON_GAT_dati_31_12_2014.csv -O pongat.csv
 
     python manage.py csvimport --csv-file=pongat.csv --verbosity=3 --type=pongat --encoding="latin1"
