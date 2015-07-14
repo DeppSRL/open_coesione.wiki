@@ -69,8 +69,8 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     # rimozione del BOM
     vi dati/dataset_latest/prog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
     vi dati/dataset_latest/prog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
-    vi dati/dataset_latest/sog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
-    vi dati/dataset_latest/sog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
+    vi dati/dataset_latest/sogg_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
+    vi dati/dataset_latest/sogg_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
 
     python manage.py csvimport_new --import-type=update-privacy-progetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
     python manage.py csvimport_new --import-type=update-privacy-soggetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
