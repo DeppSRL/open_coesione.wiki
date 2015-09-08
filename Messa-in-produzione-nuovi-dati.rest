@@ -6,11 +6,11 @@ Import dati su staging
 * `procedura integrale <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-con-pandas>`_
 
 
-Aggiornamento Homepage e pagina Opendata
+Aggiornamento Homepage e pagina OpenData
 ========================================
 
 * aggiornamento della data di pubblicazione in ``templates/homepage.html``
-* `procedura aggiornamento pagina Opendata (dati e vista) <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-pagina-OpenData>`_
+* `aggiornamento pagina OpenData (dati e vista) <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-pagina-OpenData>`_
 
 Rigenerazione della cache redis
 ===============================
