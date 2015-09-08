@@ -2,11 +2,15 @@ Questo step è parte della procedura di `messa in produzione dei dati aggiornati
 
 Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altrimenti pandas non viene importato correttamente.
 
+* impostazione della data dell'import::
+
+    VALIDITY_DATE=YYYY-MM-DD
+
 * copia dei dati da DROPBOX su Amazon S3 (usando http://app.otixo.com)
 
 * copia dei dati da Amazon S3 su tutti e due i server (per tenerli allineati)::
 
-    s3cmd --recursive get s3://open_coesione/oc_rilasci/YYYY-MM-DD /home/oc_rilasci/
+    s3cmd --recursive get s3://open_coesione/oc_rilasci/${VALIDITY_DATE} /home/oc_rilasci/
 
 * verifica che nei settings sia ``DEBUG=False``
 
@@ -17,12 +21,14 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     truncate soggetti_soggetto cascade;
     truncate progetti_progetto cascade;
 
-* refresh del link simbolico all'ultimo dataset e impostazione della data dell'import::
+* refresh del link simbolico all'ultimo dataset::
 
     rm dati/dataset_latest
-    ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
+    ln -s /home/oc_rilasci/${VALIDITY_DATE} dati/dataset_latest
 
-    VALIDITY_DATE=YYYYMMDD
+* reimpostazione della data dell'import::
+
+    VALIDITY_DATE=${VALIDITY_DATE//-/}
 
 * import dei dati (attivi e inattivi)::
 
