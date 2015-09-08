@@ -1,6 +1,6 @@
 La pagina ``opendata`` deve essere aggiornata ogni volta che vengono modificati i dati sottostanti.
 
-Nuovi dati FSE/FSC/PAC
+Nuovi dati OC/FS/FSC/PAC/CIPE
 ======================
 
 * caricamento file zip in area opendata::
