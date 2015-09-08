@@ -29,4 +29,4 @@ Nuovi dati OC/FS/FSC/PAC/CIPE
 
     popd
 
-* modifica date aggiornamento in ``templates/flat/open_data.html``
+* modifica date aggiornamento in ``templates/open_coesione/opendata.html``
