@@ -10,19 +10,20 @@ Aggiornamento pagina Opendata
 =============================
 * `procedura aggiornamento dati e vista <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-pagina-OpenData>`_
 
-Pulizia della cache
-===================
+Rigenerazione della cache redis
+===============================
 
-* azzeramento della cache redis::
+* azzeramento della cache::
 
     redis-cli -n 1
     flushdb
    
-* ri-generazione completa delle cache::
+* rigenerazione completa della cache::
 
     # generazione cache pagine aggregate
     # se clear-cache non è usato, gli oggetti in cache non sono generati
     # genera le context-cache dei template, degli xml mapnik e dei json leaflet
+
     python manage.py generatecache --type=home --verbosity=2 --clear-cache;\
     python manage.py generatecache --type=regioni --verbosity=2 --clear-cache
 
@@ -30,8 +31,6 @@ Pulizia della cache
     python manage.py generatecache --type=estero --verbosity=2 --clear-cache;\
     python manage.py generatecache --type=programmi --verbosity=2 --clear-cache
 
-    # cache per nature, province e
-    # soggetti con più di 200 progetti
     python manage.py generatecache --type=nature --verbosity=2 --clear-cache;\
     python manage.py generatecache --type=province --verbosity=2 --clear-cache;\
     python manage.py generatecache --type=recipients --big-recipients-treshold=200  --verbosity=2 --clear-cache
