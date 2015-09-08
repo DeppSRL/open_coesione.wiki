@@ -1,14 +1,16 @@
 Questa è la procedura da seguire per mettere in produzione i dati aggiornati.
 
 Import dati su staging
-=========================
+======================
 
 * `procedura integrale <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-con-pandas>`_
 
 
-Aggiornamento pagina Opendata
-=============================
-* `procedura aggiornamento dati e vista <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-pagina-OpenData>`_
+Aggiornamento Homepage e pagina Opendata
+========================================
+
+* aggiornamento della data di pubblicazione in home di staging (``templates/homepage.html``).
+* `procedura aggiornamento pagina Opendata (dati e vista) <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-pagina-OpenData>`_
 
 Rigenerazione della cache redis
 ===============================
@@ -48,11 +50,9 @@ Ricostruzione indice SOLR
 Sincronizzazione contenuti
 ==========================
 
-* aggiornamento della data di pubblicazione in home di staging (``templates/homepage.html``).
-
 * blocco server pubblico (varnish manutenzione) su entrambe le macchine
 
-* allineare contenuti db da altra macchina (dumpdata + loaddata)::
+* allineamento contenuti db da altra macchina (dumpdata + loaddata)::
 
     # su ovhd1
     python manage.py dumpdata --indent=4 blog.Entry > entries.json
