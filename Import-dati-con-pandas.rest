@@ -23,69 +23,26 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     rm dati/dataset_latest
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
-    pushd dati/dataset_latest/totale
-
     # impostazione della data dell'import
     VALIDITY_DATE=YYYYMMDD
 
-    # scompattamento dei file e rimozione del BOM
-    for FILE in progetti soggetti pagamenti localizzazioni
-    do
-        for FONTE in FS0713 FSC0713 PAC
-        do
-            unzip ${FILE}_${FONTE}_${VALIDITY_DATE}.zip
-            chmod a+r ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
-            chmod u+w ${FILE}_${FONTE}_${VALIDITY_DATE}.csv
-            vi ${FILE}_${FONTE}_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
-        done
-    done
-
-    for FILE in assegnazioni localizzazioni soggetti
-    do
-        unzip ${FILE}_CIPE.zip
-        chmod a+r ${FILE}_CIPE.csv
-        chmod u+w ${FILE}_CIPE.csv
-        vi ${FILE}_CIPE.csv +"argdo se nobomb | wq"
-    done
-
-    for FILE in prog loc pag
-    do
-        unzip ../${FILE}_inattivi_${VALIDITY_DATE}.zip
-        chmod a+r ${FILE}_inattivi_${VALIDITY_DATE}.csv
-        chmod u+w ${FILE}_inattivi_${VALIDITY_DATE}.csv
-        vi ${FILE}_inattivi_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
-    done
-
-    popd
-
-    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=progetti
-    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=progetti-cipe
-    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=soggetti
-    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=localizzazioni
-    python manage.py csvimport_new --csv-path=dati/dataset_latest/totale --csv-date=$VALIDITY_DATE --verbosity=2 --import-type=pagamenti
+    # import
+    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=progetti
+    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=progetti-cipe
+    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=soggetti
+    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=localizzazioni
+    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=pagamenti
 
 * marking di progetti e soggetti da mascherare (privacy)::
 
-    # rimozione del BOM
-    vi dati/dataset_latest/prog_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
-    vi dati/dataset_latest/prog_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
-    vi dati/dataset_latest/sogg_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
-    vi dati/dataset_latest/sogg_inattivi_privacy_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
-
-    python manage.py csvimport_new --import-type=update-privacy-progetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
-    python manage.py csvimport_new --import-type=update-privacy-soggetti --csv-path=dati/dataset_latest/ --csv-date=${VALIDITY_DATE} --append --verbosity=3
+    python manage.py csvimport_new --import-type=update-privacy-progetti --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --append --verbosity=2
+    python manage.py csvimport_new --import-type=update-privacy-soggetti --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --append --verbosity=2
 
 * marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
-
-    # rimozione del BOM
-    vi dati/dataset_latest/corrispondenze_assegnazioni_progetti_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
 
     python manage.py sostituzioni --csv-file=dati/dataset_latest/corrispondenze_assegnazioni_progetti_${VALIDITY_DATE}.csv --verbosity=2
 
 * fix per le sovrapposizioni delle fonti::
-
-    # rimozione del BOM
-    vi dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv +"argdo se nobomb | wq"
 
     python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv --verbosity=2
 
