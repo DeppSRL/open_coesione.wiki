@@ -9,7 +9,7 @@ Import dati su staging
 Aggiornamento Homepage e pagina Opendata
 ========================================
 
-* aggiornamento della data di pubblicazione in ``templates/homepage.html``.
+* aggiornamento della data di pubblicazione in ``templates/homepage.html``
 * `procedura aggiornamento pagina Opendata (dati e vista) <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-pagina-OpenData>`_
 
 Rigenerazione della cache redis
