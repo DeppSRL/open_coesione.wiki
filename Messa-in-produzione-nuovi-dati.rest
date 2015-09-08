@@ -93,7 +93,7 @@ Sincronizzazione contenuti
 * sincronizzazione dati spesa certificata e ISTAT::
 
     rsync -rtvuzp[n] \
-      root@176.31.74.20:/home/open_coesione/static/csv static/csv
+      root@176.31.74.20:/home/open_coesione/sitestatic/csv sitestatic/csv
 
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
