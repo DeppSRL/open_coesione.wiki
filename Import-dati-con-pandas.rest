@@ -2,13 +2,13 @@ Questo step è parte della procedura di `messa in produzione dei dati aggiornati
 
 Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altrimenti pandas non viene importato correttamente.
 
-* trasportare i dati da DROPBOX in Amazon S3 (usando http://app.otixo.com)
+* copia dei dati da DROPBOX su Amazon S3 (usando http://app.otixo.com)
 
-* spostare i dati su tutti e due i server (per tenerli allineati)::
+* copia dei dati da Amazon S3 su tutti e due i server (per tenerli allineati)::
 
     s3cmd --recursive get s3://open_coesione/oc_rilasci/YYYY-MM-DD /home/oc_rilasci/
 
-* assicurarsi che nei settings ``DEBUG=False``
+* verifica che nei settings sia ``DEBUG=False``
 
 * cancellazione di progetti e soggetti, prima dell'import; è opportuno lavorare in psql, usando `truncate cascade`::
 
@@ -17,16 +17,15 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     truncate soggetti_soggetto cascade;
     truncate progetti_progetto cascade;
 
-* import dei dati (attivi e inattivi)::
+* refresh del link simbolico all'ultimo dataset e impostazione della data dell'import::
 
-    # refresh del link simbolico all'ultimo dataset
     rm dati/dataset_latest
     ln -s /home/oc_rilasci/YYYY-MM-DD dati/dataset_latest
 
-    # impostazione della data dell'import
     VALIDITY_DATE=YYYYMMDD
 
-    # import
+* import dei dati (attivi e inattivi)::
+
     python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=progetti
     python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=progetti-cipe
     python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=soggetti
@@ -54,7 +53,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     # rimozione del BOM
     vi +"argdo se nobomb | wq" ponrec_opendata.csv
 
-    # verificare che il campo Sintesi sia il numero 25
+    # verifica che il campo Sintesi sia il numero 25
     csvcut -n ponrec_opendata.csv
 
     csvcut -c4,25 ponrec_opendata.csv | head -n 1 | sort > ponrec_opendata_reduced.csv
