@@ -1,0 +1,40 @@
+Quando si cambia lo slug di una news (in seguito al cambio di un titolo, per consistenza, anche se non è obbligatorio), occorre salvaguardare i vecchi link, gestendo la redirezione.
+
+Per questo la procedura è la seguente:
+
+Team OC
+-------
+- copiare il vecchio url completo, o il vecchio slug
+- modificare il titolo e lo slug nella interfaccia di admin
+- oc invia una mail con vecchio url e nuovo url a depp
+
+Team Depp
+---------
+- aggiungere redirezione javascript in templates/blog/entry_list.html [1]
+- aggiungere redirezione in conf/nginx.conf [2]
+- nginx restart
+- varnish restart
+
+[1]
+
+.. code-block:: javascript
+
+    /**
+     * simulate click on articles when specified in URLs
+     * map exceptions due to news change in title and slugs
+     **/
+     location_hash = location.hash
+     if (location_hash == 'selezione-scuole-asoc-2015-2016-185-candidature-pervenute') {
+         location_hash = 'selezione-scuole-asoc-2015-2016-174-candidature-pervenute';
+     }
+     // ...
+     blog.find('article' + location_hash + ':first header a').trigger('click');
+
+[2]
+
+.. code-block::
+
+    # news rename redirections
+    location = /news/articolo/selezione-scuole-asoc-2015-2016-185-candidature-pervenute/ {
+        return 301 /news/articolo/selezione-scuole-asoc-2015-2016-174-candidature-pervenute/;
+    }
