@@ -93,6 +93,8 @@ Sincronizzazione contenuti
 
     rsync -rtvuzp[n] \
       root@176.31.74.20:/home/open_coesione/sitestatic/csv sitestatic/csv
+    rsync -rtvuzp[n] \
+      root@176.31.74.20:/home/open_coesione/open_coesione/csv open_coesione/static/csv
 
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
@@ -134,6 +136,9 @@ Attivazione/Disattivazione script di backup
 * nella macchina di produzione: in ``/etc/cron.daily``, linkare ``/home/backup.sh``, come ``oc_backup``
 * nella macchina di staging: rimuovere i link ``oc_backup`` da ``/etc/cron.daily``
 
+Attivazione/Disattivazione script per controllo dati ISTAT
+* nella macchina di produzione: in ``/etc/crontab``, rimuovere il commento all'invocazione di ``cron_istatupdate.sh``;
+* nella macchina di staging: in ``/etc/crontab``, commentare l'invocazione di ``cron_istatupdate.sh``.
 Allineare i branch di git
 
 * nella macchina di produzione::
