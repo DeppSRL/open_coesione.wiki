@@ -2,15 +2,7 @@ Questo step è parte della procedura di `messa in produzione dei dati aggiornati
 
 Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altrimenti pandas non viene importato correttamente.
 
-* impostazione della data dell'import::
-
-    VALIDITY_DATE=YYYY-MM-DD
-
 * copia dei dati da DROPBOX su Amazon S3 (usando http://app.otixo.com)
-
-* copia dei dati da Amazon S3 su tutti e due i server (per tenerli allineati)::
-
-    s3cmd --recursive get s3://open_coesione/oc_rilasci/${VALIDITY_DATE} /home/oc_rilasci/
 
 * verifica che nei settings sia ``DEBUG=False``
 
@@ -20,6 +12,14 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
     truncate soggetti_soggetto cascade;
     truncate progetti_progetto cascade;
+
+* impostazione della data dell'import::
+
+    VALIDITY_DATE=YYYY-MM-DD
+
+* copia dei dati da Amazon S3 su tutti e due i server (per tenerli allineati)::
+
+    s3cmd --recursive get s3://open_coesione/oc_rilasci/${VALIDITY_DATE} /home/oc_rilasci/
 
 * refresh del link simbolico all'ultimo dataset::
 
@@ -59,19 +59,19 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     # rimozione del BOM
     vi +"argdo se nobomb | wq" ponrec_opendata.csv
 
-    # verifica che il campo Sintesi sia il numero 25
+    # verifica che il campo Sintesi sia il numero 30
     csvcut -n ponrec_opendata.csv
 
-    csvcut -c4,25 ponrec_opendata.csv | head -n 1 | sort > ponrec_opendata_reduced.csv
-    csvcut -c4,25 ponrec_opendata.csv | tail -n +2 | sort | awk 'BEGIN {FS=","} $2!=" " {print}' >> ponrec_opendata_reduced.csv
+    csvcut -c4,30 ponrec_opendata.csv | head -n 1 | sort > ponrec_opendata_reduced.csv
+    csvcut -c4,30 ponrec_opendata.csv | tail -n +2 | sort | awk 'BEGIN {FS=","} $2!=" " {print}' >> ponrec_opendata_reduced.csv
 
     python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=3 --type=ponrec --encoding="utf8"
 
 * download e import delle descrizioni PONGAT::
 
-    # download del CSV dal sito del dps
-    # http://www.dps.gov.it/it/pongat/comunicazione/elenco_beneficiari/index.html
+    # download del CSV dal sito dell'Agenzia per la Coesione Territoriale
+    # http://www.agenziacoesione.gov.it/it/pongat/comunicazione/elenco_beneficiari/index.html
     # è necessario verificare l'indirizzo dell'ultimo aggiornamento
-    wget http://www.dps.gov.it/it/documentazione/pongat/Beneficiari/Beneficiari_PON_GAT_dati_31_12_2014.csv -O pongat.csv
+    wget http://www.agenziacoesione.gov.it/it/documentazione/pongat/Beneficiari/Beneficiari_PON_GAT_dati_31_12_2014.csv -O pongat.csv
 
     python manage.py csvimport --csv-file=pongat.csv --verbosity=3 --type=pongat --encoding="latin1"
