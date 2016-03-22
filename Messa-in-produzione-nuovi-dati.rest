@@ -112,9 +112,17 @@ Sincronizzazione contenuti
 Swap definitivo
 ===============
 
-* swap degli IP su OVH (pannello ovh degli IP failover)
-* ri-ordinamento degli IP sui virtual server (pannello ovh del rack virtuale)
-* rimozione blocco server pubblico (varnish manutenzione) su entrambe le macchine
+* manutenzione
+  * stop uwsgi sui 2 server
+  * restart varnish sui 2 server 
+
+* shutdown staging
+* snapshot staging
+* resize staging (4GB)
+* power on staging
+
+* swap degli IP sul pannello digital
+* riattivazione uwsgi
 
 Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
 
