@@ -134,6 +134,9 @@ Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
   * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
   * rimuovere tutta la cache in /home/tilestache, tranne world
 
+Stop macchina vecchia di produzione
+
+
 Attivazione/Disattivazione script di backup
 
 * nella macchina di produzione: in ``/etc/cron.daily``, linkare ``/home/backup.sh``, come ``oc_backup``
@@ -142,6 +145,7 @@ Attivazione/Disattivazione script di backup
 Attivazione/Disattivazione script per controllo dati ISTAT
 * nella macchina di produzione: in ``/etc/crontab``, rimuovere il commento all'invocazione di ``cron_istatupdate.sh``;
 * nella macchina di staging: in ``/etc/crontab``, commentare l'invocazione di ``cron_istatupdate.sh``.
+
 Allineare i branch di git
 
 * nella macchina di produzione::
@@ -152,6 +156,7 @@ Allineare i branch di git
     git checkout master
     git merge dev
     git push origin master
+
 
 * nella macchina di staging::
 
