@@ -112,17 +112,12 @@ Sincronizzazione contenuti
 Swap definitivo
 ===============
 
-* manutenzione
-  * stop uwsgi sui 2 server
-  * restart varnish sui 2 server 
-
 * shutdown staging
 * snapshot staging
 * resize staging (4GB)
 * power on staging
-
-* swap degli IP sul pannello digital
 * riattivazione uwsgi
+* swap degli IP sul pannello digital
 
 Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
 
