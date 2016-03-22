@@ -54,7 +54,7 @@ Sincronizzazione contenuti
 
 * allineamento contenuti db da altra macchina (dumpdata + loaddata)::
 
-    # su ovhd1
+    # su ocproduction.deppsviluppo.org
     python manage.py dumpdata --indent=4 blog.Entry > entries.json
     python manage.py dumpdata --indent=4 open_coesione  > contact_press_pillole.json
     python manage.py dumpdata --indent=4 progetti.SegnalazioneProgetto > segnalazioni.json
@@ -63,8 +63,8 @@ Sincronizzazione contenuti
     python manage.py dumpdata --indent=4 flatpages > flatpages.json
     python manage.py dumpdata --indent=4 --natural tagging > tagging.json
 
-    # su ovhd2
-    scp root@176.3174.20:/home/open_coesione/*.json .
+    # su ocstaging.deppsviluppo.org
+    scp root@ocproduction.deppsviluppo.org:/home/open_coesione/*.json .
     python manage.py loaddata entries.json 
     python manage.py loaddata contact_press_pillole.json 
     python manage.py loaddata segnalazioni.json 
@@ -79,7 +79,7 @@ Sincronizzazione contenuti
 
 
 * sync delle cartelle con documenti (escludendo i dati inviati dal DPS)
-  i file sono syncati dalla macchina di produzione, usando l'IP ``176.31.74.20`` ::
+  i file sono syncati dalla macchina di produzione ::
 
     rsync -rtvuzp[n] \
       --exclude=open_data/regione \
@@ -87,14 +87,14 @@ Sincronizzazione contenuti
       --exclude=open_data/pagamenti* \
       --exclude=open_data/progetti* \
       --exclude=open_data/soggetti* \
-      root@176.31.74.20:/home/open_coesione/media/ media/
+      root@ocproduction.deppsviluppo.org:/home/open_coesione/media/ media/
 
-* sincronizzazione dati spesa certificata e ISTAT::
+* sincronizzazione dati spesa certificata::
 
     rsync -rtvuzp[n] \
-      root@176.31.74.20:/home/open_coesione/sitestatic/csv sitestatic/csv
+      root@ocproduction.deppsviluppo.org:/home/open_coesione/sitestatic/csv sitestatic/csv
     rsync -rtvuzp[n] \
-      root@176.31.74.20:/home/open_coesione/open_coesione/csv open_coesione/static/csv
+      root@ocproduction.deppsviluppo.org:/home/open_coesione/open_coesione/static/csv open_coesione/static/csv
 
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
@@ -120,13 +120,13 @@ Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
 
 * nella macchina di produzione:
 
-  * ``TILESTACHE_URL = "http://tiles.deppsviluppo.org"``
+  * ``TILESTACHE_URL = "http://tiles.staging.opencoesione.gov.it"``
   * set del nome di dominio del sito in admin: ``opencoesione.gov.it``
   * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
 
 * nella macchina di staging: 
 
-  * ``TILESTACHE_URL = "http://tiles.staging.deppsviluppo.org"``
+  * ``TILESTACHE_URL = "http://tiles .opencoesione.gov.it"``
   * set del nome di dominio del sito in admin: ``oc2.staging.deppsviluppo.org``
   * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
   * rimuovere tutta la cache in /home/tilestache, tranne world
