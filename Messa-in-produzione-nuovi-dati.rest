@@ -35,7 +35,7 @@ Rigenerazione della cache redis
 
     python manage.py generatecache --type=nature --verbosity=2 --clear-cache;\
     python manage.py generatecache --type=province --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=recipients --big-recipients-treshold=200  --verbosity=2 --clear-cache
+    python manage.py generatecache --type=recipients --big-recipients-treshold=2000  --verbosity=2 --clear-cache
 
 
 Ricostruzione indice SOLR
@@ -62,6 +62,7 @@ Sincronizzazione contenuti
     python manage.py dumpdata --indent=4 rubrica > rubrica.json
     python manage.py dumpdata --indent=4 flatpages > flatpages.json
     python manage.py dumpdata --indent=4 --natural tagging > tagging.json
+    python manage.py dumpdata --indent=4 urlshortener.URL > urlshortener.json
 
     # su ocstaging.deppsviluppo.org
     scp root@ocproduction.deppsviluppo.org:/home/open_coesione/*.json .
@@ -72,6 +73,7 @@ Sincronizzazione contenuti
     python manage.py loaddata rubrica.json
     python manage.py loaddata flatpages.json
     python manage.py loaddata tagging.json
+    python manage.py loaddata urlshortener.json
 
 
     python manage.py slugify --type=blog
