@@ -45,7 +45,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
 * marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
 
-    python manage.py sostituzioni --csv-file=dati/dataset_latest/corrispondenze_assegnazioni_progetti_${VALIDITY_DATE}.csv --verbosity=2
+    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=corrispondenze-progetti
 
 * fix per le sovrapposizioni delle fonti::
 
@@ -72,6 +72,6 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     # download del CSV dal sito dell'Agenzia per la Coesione Territoriale
     # http://www.agenziacoesione.gov.it/it/pongat/comunicazione/elenco_beneficiari/index.html
     # è necessario verificare l'indirizzo dell'ultimo aggiornamento
-    wget http://www.agenziacoesione.gov.it/it/documentazione/pongat/Beneficiari/Beneficiari_PON_GAT_dati_31_12_2014.csv -O pongat.csv
+    wget http://www.agenziacoesione.gov.it/opencms/export/sites/dps/it/documentazione/pongat/Beneficiari/Beneficiari_PON_GAT_dati_31_10_2015.csv -O pongat.csv
 
     python manage.py csvimport --csv-file=pongat.csv --verbosity=3 --type=pongat --encoding="latin1"
