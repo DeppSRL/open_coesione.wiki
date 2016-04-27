@@ -40,8 +40,8 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
 * marking di progetti e soggetti da mascherare (privacy)::
 
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=update-privacy-progetti
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=update-privacy-soggetti
+    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=privacy-progetti
+    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=privacy-soggetti
 
 * marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
 
@@ -49,7 +49,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
 * fix per le sovrapposizioni delle fonti::
 
-    python manage.py sovrapposizioni --csv-file=dati/dataset_latest/sovrapposizioni_${VALIDITY_DATE}.csv --verbosity=2
+    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=sovrapposizioni-fonti
 
 * download e import delle descrizioni PONREC::
 
