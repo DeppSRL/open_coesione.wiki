@@ -43,7 +43,7 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
     python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=privacy-progetti
     python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=privacy-soggetti
 
-* marking dei progetti CIPE sostituiti da progetti entrati nel monitoraggio::
+* marking delle assegnazioni CIPE e dei progetti retrospettivi sostituiti da progetti entrati nel monitoraggio::
 
     python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=corrispondenze-progetti
 
