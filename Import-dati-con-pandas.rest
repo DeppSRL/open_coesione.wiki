@@ -51,21 +51,9 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
     python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=sovrapposizioni-fonti
 
-* download e import delle descrizioni PONREC::
+* import delle descrizioni PONREC::
 
-    # download del CSV
-    wget http://www.ponrec.it/opendata/ponrec_opendata.csv
-
-    # rimozione del BOM
-    vi +"argdo se nobomb | wq" ponrec_opendata.csv
-
-    # verifica che il campo Sintesi sia il numero 30
-    csvcut -n ponrec_opendata.csv
-
-    csvcut -c4,30 ponrec_opendata.csv | head -n 1 | sort > ponrec_opendata_reduced.csv
-    csvcut -c4,30 ponrec_opendata.csv | tail -n +2 | sort | awk 'BEGIN {FS=","} $2!=" " {print}' >> ponrec_opendata_reduced.csv
-
-    python manage.py csvimport --csv-file=ponrec_opendata_reduced.csv --verbosity=3 --type=ponrec --encoding="utf8"
+    python manage.py csvimport_new --csv-path=http://www.ponrec.it/opendata --separator=, --verbosity=2 --import-type=descrizioni-ponrec
 
 * download e import delle descrizioni PONGAT::
 
