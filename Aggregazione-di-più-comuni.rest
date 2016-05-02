@@ -11,29 +11,30 @@ La procedura può essere generalizzata in un management task.
 
     # coding: utf-8
 
-    t_av = t.filter(
-        denominazione__in=[
-        'Montoro Inferiore', 
-        'Montoro Superiore'
-      ]
-    )
-
     from django.contrib.gis import geos
 
-    montoro = Territorio.objects.create(
-      denominazione='Montoro', 
-      cod_reg=t_av[0].cod_reg, 
-      cod_prov=t_av[0].cod_prov, 
-      cod_com=121, 
-      territorio='C',
-      popolazione_totale=sum(map(lambda x: x.popolazione_totale, t_av)),
-      popolazione_femminile=sum(map(lambda x: x.popolazione_femminile, t_av)), 
-      popolazione_maschile=sum(map(lambda x:x.popolazione_maschile, t_av)),
-      geom=geos.MultiPolygon(t_av.unionagg())
+    t_olds = Territorio.objects.filter(
+        denominazione__in=(
+        'Montoro Inferiore',
+        'Montoro Superiore',
+      )
     )
 
-    for ti in t_av: 
-      ti.localizzazione_set.all().update(territorio=montoro)
+    t_new = Territorio.objects.create(
+      denominazione='Montoro',
+      cod_reg=t_olds[0].cod_reg,
+      cod_prov=t_olds[0].cod_prov,
+      cod_com=t_olds[0].cod_prov * 1000 + 121,
+      territorio='C',
+      popolazione_totale=sum(x.popolazione_totale for x in t_olds),
+      popolazione_femminile=sum(x.popolazione_femminile for x in t_olds),
+      popolazione_maschile=sum(x.popolazione_maschile for x in t_olds),
+      geom=geos.MultiPolygon(t_olds.unionagg())
+    )
 
-    montoro.localizzazione_set.count()
-    t_av.delete()
+    for t_old in t_olds:
+      t_old.localizzazione_set.all().update(territorio=t_new)
+
+    t_new.localizzazione_set.count()
+
+    t_olds.delete()
