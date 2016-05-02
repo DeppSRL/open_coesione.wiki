@@ -2,8 +2,7 @@ Aggregazione di più comuni
 ==========================
 
 Il codice seguente aggrega due comuni dell'avellinese in un nuovo comune.
-E' necessario avere: i nomi dei comuni di partenza e quello di arrivo. 
-Il codice comunale del comune di arrivo.
+E' necessario avere: i nomi dei comuni di partenza, il nome e il codice comunale del comune di arrivo.
 
 La procedura può essere generalizzata in un management task.
 
