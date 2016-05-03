@@ -32,34 +32,31 @@ Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altriment
 
 * import dei dati (attivi e inattivi)::
 
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=progetti
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=progetti-cipe
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=soggetti
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=localizzazioni
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=pagamenti
+    python manage.py csvimport --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=progetti
+    python manage.py csvimport --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=progetti-cipe
+    python manage.py csvimport --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=soggetti
+    python manage.py csvimport --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=localizzazioni
+    python manage.py csvimport --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=pagamenti
 
 * marking di progetti e soggetti da mascherare (privacy)::
 
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=privacy-progetti
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=privacy-soggetti
+    python manage.py csvimport --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=privacy-progetti
+    python manage.py csvimport --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=privacy-soggetti
 
 * marking delle assegnazioni CIPE e dei progetti retrospettivi sostituiti da progetti entrati nel monitoraggio::
 
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=corrispondenze-progetti
+    python manage.py csvimport --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=corrispondenze-progetti
 
 * fix per le sovrapposizioni delle fonti::
 
-    python manage.py csvimport_new --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=sovrapposizioni-fonti
+    python manage.py csvimport --csv-path=dati/dataset_latest --csv-date=${VALIDITY_DATE} --verbosity=2 --import-type=sovrapposizioni-fonti
 
 * import delle descrizioni PONREC::
 
-    python manage.py csvimport_new --csv-path=http://www.ponrec.it/opendata --separator=, --verbosity=2 --import-type=descrizioni-ponrec
+    python manage.py csvremoteimport --csv-file=http://www.ponrec.it/opendata/ponrec_opendata.csv --separator=, --verbosity=2 --import-type=descrizioni-ponrec
 
-* download e import delle descrizioni PONGAT::
+* import delle descrizioni PONGAT::
 
-    # download del CSV dal sito dell'Agenzia per la Coesione Territoriale
+    # è necessario verificare l'indirizzo dell'ultimo aggiornamento sul sito dell'Agenzia per la Coesione Territoriale
     # http://www.agenziacoesione.gov.it/it/pongat/comunicazione/elenco_beneficiari/index.html
-    # è necessario verificare l'indirizzo dell'ultimo aggiornamento
-    wget http://www.agenziacoesione.gov.it/opencms/export/sites/dps/it/documentazione/pongat/Beneficiari/Beneficiari_PON_GAT_dati_31_10_2015.csv -O pongat.csv
-
-    python manage.py csvimport --csv-file=pongat.csv --verbosity=3 --type=pongat --encoding="latin1"
+    python manage.py csvremoteimport --csv-file=http://www.agenziacoesione.gov.it/opencms/export/sites/dps/it/documentazione/pongat/Beneficiari/Beneficiari_PON_GAT_dati_31_10_2015.csv --encoding=latin1 --verbosity=2 --import-type=descrizioni-pongat
