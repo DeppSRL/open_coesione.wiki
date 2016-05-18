@@ -27,15 +27,16 @@ Rigenerazione della cache redis
     # genera le context-cache dei template, degli xml mapnik e dei json leaflet
 
     python manage.py generatecache --type=home --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=estero --verbosity=2 --clear-cache;\
     python manage.py generatecache --type=regioni --verbosity=2 --clear-cache
 
     python manage.py generatecache --type=temi --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=estero --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=programmi --verbosity=2 --clear-cache
+    python manage.py generatecache --type=programmi --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=gruppiprogrammi --verbosity=2 --clear-cache
 
     python manage.py generatecache --type=nature --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=province --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=recipients --big-recipients-treshold=2000  --verbosity=2 --clear-cache
+    python manage.py generatecache --type=provincie --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=soggetti --verbosity=2 --clear-cache
 
 
 Ricostruzione indice SOLR
