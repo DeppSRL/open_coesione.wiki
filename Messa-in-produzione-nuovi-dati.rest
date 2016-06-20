@@ -115,7 +115,7 @@ Swap definitivo
 
 * shutdown staging
 * snapshot staging
-* resize staging (4GB)
+* resize staging (16GB -> 4GB)
 * power on staging
 * riattivazione uwsgi
 * swap degli IP sul pannello digital
@@ -140,16 +140,14 @@ Stop macchina vecchia di produzione
 
 Attivazione/Disattivazione script di backup
 
-* nella macchina di produzione: in ``/etc/cron.daily``, linkare ``/home/backup.sh``, come ``oc_backup``
 * nella macchina di staging: rimuovere i link ``oc_backup`` da ``/etc/cron.daily``
 
 Attivazione/Disattivazione script per controllo dati ISTAT
-* nella macchina di produzione: in ``/etc/crontab``, rimuovere il commento all'invocazione di ``cron_istatupdate.sh``;
 * nella macchina di staging: in ``/etc/crontab``, commentare l'invocazione di ``cron_istatupdate.sh``.
 
 Allineare i branch di git
 
-* nella macchina di produzione::
+* nella macchina di staging::
 
     # passaggio al branch master
     # merge del dev dentro master e 
@@ -159,8 +157,10 @@ Allineare i branch di git
     git push origin master
 
 
-* nella macchina di staging::
+Ricreare ambiente di staging
 
-    # passaggio al branch dev
-    git checkout dev
-    git pull origin dev    
+* destroy del droplet di ex-produzione (4GB)
+* creazione nuovo droplet a partire dallo snapshot dell'ex-staging
+  no backups, naming: oc[12].do.depp.it
+* puntamento dns oc[12].do.depp.it al nuovo IP assegnato al droplet
+* puntamento del floating IP al nuovo droplet
