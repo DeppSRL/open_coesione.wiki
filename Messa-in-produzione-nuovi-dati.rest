@@ -28,15 +28,27 @@ Rigenerazione della cache redis
 
     python manage.py generatecache --type=home --verbosity=2 --clear-cache;\
     python manage.py generatecache --type=estero --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=regioni --verbosity=2 --clear-cache
-
+    python manage.py generatecache --type=regioni --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=provincie --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=nature --verbosity=2 --clear-cache;\
     python manage.py generatecache --type=temi --verbosity=2 --clear-cache;\
     python manage.py generatecache --type=programmi --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=gruppiprogrammi --verbosity=2 --clear-cache
-
-    python manage.py generatecache --type=nature --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=provincie --verbosity=2 --clear-cache;\
+    python manage.py generatecache --type=gruppiprogrammi --verbosity=2 --clear-cache;\
     python manage.py generatecache --type=soggetti --verbosity=2 --clear-cache
+
+
+Rigenerazione della cache redis
+===============================
+
+* re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
+* re-start varnish
+* clean all tilestache cache, but the world layer::
+
+    rm -rf /home/tilestache/cache/pro*
+    rm -rf /home/tilestache/cache/regioni_*
+    rm -rf /home/tilestache/cache/temi_*
+    rm -rf /home/tilestache/cache/nature_*
+    rm -rf /home/tilestache/cache/gruppo-programmi_*
 
 
 Ricostruzione indice SOLR
@@ -96,17 +108,6 @@ Sincronizzazione contenuti
       root@ocproduction.deppsviluppo.org:/home/open_coesione/sitestatic/csv sitestatic/csv
     rsync -rtvuzp[n] \
       root@ocproduction.deppsviluppo.org:/home/open_coesione/open_coesione/static/csv open_coesione/static/csv
-
-
-* re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
-* re-start varnish
-* clean all tilestache cache, but the world layer::
-
-    rm -rf /home/tilestache/cache/pro*
-    rm -rf /home/tilestache/cache/regioni_*
-    rm -rf /home/tilestache/cache/temi_*
-    rm -rf /home/tilestache/cache/nature_*
-    rm -rf /home/tilestache/cache/gruppo-programmi_*
 
 
 
