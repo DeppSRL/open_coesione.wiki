@@ -37,8 +37,8 @@ Rigenerazione della cache redis
     python manage.py generatecache --type=soggetti --verbosity=2 --clear-cache
 
 
-Rigenerazione della cache redis
-===============================
+Rigenerazione della cache tilestache
+====================================
 
 * re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
 * re-start varnish
