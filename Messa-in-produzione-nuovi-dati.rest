@@ -40,8 +40,6 @@ Rigenerazione della cache redis
 Rigenerazione della cache tilestache
 ====================================
 
-* re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
-* re-start varnish
 * clean all tilestache cache, but the world layer::
 
     rm -rf /home/tilestache/cache/pro*
@@ -49,6 +47,9 @@ Rigenerazione della cache tilestache
     rm -rf /home/tilestache/cache/temi_*
     rm -rf /home/tilestache/cache/nature_*
     rm -rf /home/tilestache/cache/gruppo-programmi_*
+
+* re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
+* re-start varnish
 
 
 Ricostruzione indice SOLR
