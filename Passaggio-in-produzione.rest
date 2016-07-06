@@ -1,5 +1,4 @@
-Swap definitivo
-===============
+Descrizione della procedura di passaggio da staging a produzione.
 
 * shutdown staging
 * snapshot staging
