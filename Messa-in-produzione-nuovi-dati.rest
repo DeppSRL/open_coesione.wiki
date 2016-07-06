@@ -131,12 +131,10 @@ Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
   * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
   * rimuovere la cache redis dei files json, con ``redis-cli -n 1 keys :1:context/territori/leaflet/* | awk {'print $1'} | xargs redis-cli -n 1 del``
 
-Stop macchina vecchia di produzione (va tenuta qualche ora per eventuali problemi)
-
-Attivazione/Disattivazione cronjob
+Attivazionecronjob
 
 * attivare i link ``oc_backup`` da ``/etc/cron.daily``
-* in ``/etc/crontab``, commentare l'invocazione di ``cron_istatupdate.sh``.
+* in ``/etc/crontab``, scommentare l'invocazione di ``cron_istatupdate.sh``.
 
 Allineare i branch di git
 
@@ -150,10 +148,22 @@ Allineare i branch di git
     git push origin master
 
 
-Ricreare ambiente di staging
+Stop macchina vecchia di produzione (va tenuta qualche ora per eventuali problemi)
+
+
+Ricreare ambiente di staging (il giorno dopo)
 
 * destroy del droplet di ex-produzione (4GB)
-* creazione nuovo droplet a partire dallo snapshot dell'ex-staging
+* ri-creazione nuovo droplet a partire dallo snapshot dell'ex-staging
   no backups, naming: oc[12].do.depp.it
 * puntamento dns oc[12].do.depp.it al nuovo IP assegnato al droplet
 * puntamento del floating IP al nuovo droplet
+* modifiche settings:
+
+  * ``TILESTACHE_URL = "http://tiles.staging.opencoesione.gov.it"``
+  * set del nome di dominio del sito in admin: ``staging.opencoesione.gov.it``
+  * modificare ``/home/tilestache/application.py``, attivando la riga di staging
+  * rimuovere la cache redis dei files json, con ``redis-cli -n 1 keys :1:context/territori/leaflet/* | awk {'print $1'} | xargs redis-cli -n 1 del``
+
+* disattivare i link ``oc_backup`` da ``/etc/cron.daily``
+* in ``/etc/crontab``, commentare l'invocazione di ``cron_istatupdate.sh``.
