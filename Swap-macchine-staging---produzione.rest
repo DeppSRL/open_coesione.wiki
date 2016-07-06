@@ -26,12 +26,12 @@ Allineare i branch di git
 
 * in ocstaging.deppsviluppo.org::
 
-    allineare dev, merge dev in master e push del master
-    git checkout dev
-    git pull origin dev
-    git checkout master
-    git merge dev
-    git push origin master
+     allineare dev, merge dev in master e push del master
+     git checkout dev
+     git pull origin dev
+     git checkout master
+     git merge dev
+     git push origin master
 
 * in ocproduction.deppsviluppo.org::
 
