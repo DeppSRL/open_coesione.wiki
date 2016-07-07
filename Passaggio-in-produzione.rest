@@ -41,18 +41,8 @@ Allineare i branch di git
 
 Ricreare ambiente di staging (il giorno dopo)
 
+* destroy del droplet di ex-produzione (4GB)
 * ri-creazione nuovo droplet a partire dallo snapshot dell'ex-staging
   no backups, naming: oc[12].do.depp.it
 * puntamento dns oc[12].do.depp.it al nuovo IP assegnato al droplet
 * puntamento del floating IP al nuovo droplet
-* modifiche settings:
-
-  * ``TILESTACHE_URL = "http://tiles.staging.opencoesione.gov.it"``
-  * set del nome di dominio del sito in admin: ``staging.opencoesione.gov.it``
-  * modificare ``/home/tilestache/application.py``, attivando la riga di staging
-  * rimuovere la cache redis dei files json, con ``redis-cli -n 1 keys :1:context/territori/leaflet/* | awk {'print $1'} | xargs redis-cli -n 1 del``
-
-* disattivare i link ``oc_backup`` da ``/etc/cron.daily``
-* in ``/etc/crontab``, commentare l'invocazione di ``cron_istatupdate.sh``.
-
-Destroy del droplet di ex-produzione (4GB)
