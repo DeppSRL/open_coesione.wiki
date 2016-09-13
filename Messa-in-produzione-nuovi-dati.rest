@@ -7,7 +7,7 @@ Import dati su staging
 
 Allineamento dati MEV
 =====================
-* `procedura allineamento dei dati <https://github.com/DeppSRL/open_coesione/wiki/Allineamento-dati-mev-miur>`_
+* `procedura allineamento dei dati <https://github.com/DeppSRL/open_coesione/wiki/Allineamento-dati-MEV-(MIUR)>`_
 
 Aggiornamento Homepage e pagina OpenData
 ========================================
