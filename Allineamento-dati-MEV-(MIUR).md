@@ -1,3 +1,4 @@
+### Procedura ETL
 Dopo aver cariato i nuovi dati, occorre allineare il DB `opencoesione_mev`, usando la procedura etl.
 A tal fine basta loggarsi nel server, impersonare l'utenza `etl` ed eseguire lo script kitchen, che lancia il job `opencoesione_globale` del repository `etl_repo`.
 
@@ -8,6 +9,7 @@ A tal fine basta loggarsi nel server, impersonare l'utenza `etl` ed eseguire lo 
     -user:admin -pass:admin -level:basic``
 ```
 
+### Generazione CSV opendata dati scuola
 A questo punto occorre generare i CSV compressi scaricabili, contenenti
 tutti i dati degli interventi, integrati con i dati dei progetti. Questo deve essere fatto nel virtualenv `oc-ext-miur`, lanciando il task ``:
 
@@ -18,6 +20,7 @@ tutti i dati degli interventi, integrati con i dati dei progetti. Questo deve es
 ```
 
 
+### Popolamento flag scuola_flag su open_coesione
 Per l'indicizzazione corretta nel motore di ricerca Solr, occorre valorizzare il campo `scuola_flag`, nel modello `Progetto`. Per questo esiste il task `updateflagscuolaprogetti`, da lanciare nel virtualenv `open_coesione`:
 
 ```
