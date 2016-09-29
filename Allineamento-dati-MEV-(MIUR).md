@@ -9,10 +9,19 @@ A tal fine basta loggarsi nel server, impersonare l'utenza `etl` ed eseguire lo 
 ```
 
 A questo punto occorre generare i CSV compressi scaricabili, contenenti
-tutti i dati degli interventi, integrati con i dati dei progetti. Questo deve essere fatto nel virtualenv `oc-ext-miur`, lanciando il task ``.
+tutti i dati degli interventi, integrati con i dati dei progetti. Questo deve essere fatto nel virtualenv `oc-ext-miur`, lanciando il task ``:
 
 ```
 workon oc-ext-miur
 python manage.py export_opendata -v3 \
   --progetti-zip-path=/home/open_coesione/media/open_data/progetti_OC_20160630.zip
+```
+
+
+Per l'indicizzazione corretta nel motore di ricerca Solr, occorre valorizzare il campo `scuola_flag`, nel modello `Progetto`. Per questo esiste il task `updateflagscuolaprogetti`, da lanciare nel virtualenv `open_coesione`:
+
+```
+workon open_coesione
+python manage updateflagscuolaprogetti -v3 \
+  --progetti-zip-path=/home/oc-ext-miur/media/open-data/interventi_scuole_tot.zip
 ```
