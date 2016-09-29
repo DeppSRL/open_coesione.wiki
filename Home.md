@@ -1,5 +1,6 @@
 ## Procedure
 * [Messa in produzione nuovi dati](https://github.com/DeppSRL/open_coesione/wiki/Messa-in-produzione-nuovi-dati)
+* [Passaggio in produzione](https://github.com/DeppSRL/open_coesione/wiki/Passaggio-in-produzione)
 * [Verifica correttezza dati importati](https://github.com/DeppSRL/open_coesione/wiki/Verifica-correttezza-dati-importati)
 * [Post-Import dati CIPE](https://github.com/DeppSRL/open_coesione/wiki/Post-Import-dati-CIPE)
 * [Aggiornamento dati spesa certificata](http://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-dati-spesa-certificata)
