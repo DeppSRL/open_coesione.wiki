@@ -7,3 +7,12 @@ A tal fine basta loggarsi nel server, impersonare l'utenza `etl` ed eseguire lo 
     -rep:etl_repo -job:opencoesione_globale \
     -user:admin -pass:admin -level:basic``
 ```
+
+A questo punto occorre generare i CSV compressi scaricabili, contenenti
+tutti i dati degli interventi, integrati con i dati dei progetti. Questo deve essere fatto nel virtualenv `oc-ext-miur`, lanciando il task ``.
+
+```
+workon oc-ext-miur
+python manage.py export_opendata -v3 \
+  --progetti-zip-path=/home/open_coesione/media/open_data/progetti_OC_20160630.zip
+```
