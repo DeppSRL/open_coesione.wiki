@@ -25,7 +25,7 @@ Nuovi dati OC/FS/FSC/PAC/CIPE
     cp dati/dataset_latest/corrispondenze_assegnazioni_progetti_*.csv media/open_data/
 
     rm media/open_data/regione/*.zip
-    cp dati/dataset_latest/regione/*.zip media/open_data/regione/
+    cp dati/dataset_latest/regioni/*.zip media/open_data/regione/
 
     popd
 
