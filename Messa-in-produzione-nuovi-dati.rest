@@ -109,9 +109,9 @@ Sincronizzazione contenuti
 * sincronizzazione dati spesa certificata::
 
     rsync -rtvuzp[n] \
-      root@ocproduction.deppsviluppo.org:/home/open_coesione/sitestatic/csv sitestatic/csv
+      root@ocproduction.deppsviluppo.org:/home/open_coesione/sitestatic/csv/ sitestatic/csv/
     rsync -rtvuzp[n] \
-      root@ocproduction.deppsviluppo.org:/home/open_coesione/open_coesione/static/csv open_coesione/static/csv
+      root@ocproduction.deppsviluppo.org:/home/open_coesione/open_coesione/static/csv/ open_coesione/static/csv/
 
 
 
