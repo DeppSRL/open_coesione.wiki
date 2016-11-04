@@ -18,8 +18,8 @@ Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
 
 Attivazione cronjobs
 
-* attivare i link ``oc_backup`` da ``/etc/cron.daily``
-* in ``/etc/crontab``, scommentare l'invocazione di ``cron_istatupdate.sh``.
+* creare i link per ``/home/backup`` e ``/home/open_coesione/cron_istatupdate.sh`` in ``/etc/cron.daily``
+* in ``/etc/crontab``, scommentare l'invocazione oraria di ``service uwsgi restart``.
 
 Allineare i branch di git
 
