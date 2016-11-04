@@ -113,5 +113,7 @@ Sincronizzazione contenuti
     rsync -rtvuzp[n] \
       root@ocproduction.deppsviluppo.org:/home/open_coesione/open_coesione/static/csv/ open_coesione/static/csv/
 
+* collectstatic::
+    python manage.py collectstatic --noinput
 
 
