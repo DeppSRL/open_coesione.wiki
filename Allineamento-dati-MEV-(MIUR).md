@@ -6,7 +6,7 @@ A tal fine basta loggarsi nel server, impersonare l'utenza `etl` ed eseguire lo 
   su - etl
   /opt/pdi-ce-5.3.0.0-213/data-integration/kitchen.sh \
     -rep:etl_repo -job:opencoesione_globale \
-    -user:admin -pass:admin -level:basic``
+    -user:admin -pass:admin -level:basic
 ```
 
 ### Generazione CSV opendata dati scuola
