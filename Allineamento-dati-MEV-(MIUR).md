@@ -10,10 +10,8 @@ A tal fine basta loggarsi nel server, impersonare l'utenza `etl` ed eseguire lo 
 ```
 
 ### Generazione CSV opendata dati scuola
-I dati sono inviati da loro. 
-Da vedere se dobbiamo rigenerarli.
+**In questo momento i dati sono inviati da loro. Non lanciare la procedura, altrimenti sovrascrive.**
 
-In caso, la procedura è questa (da non usare ora).
 A questo punto occorre generare i CSV compressi scaricabili, contenenti
 tutti i dati degli interventi, integrati con i dati dei progetti. Questo deve essere fatto nel virtualenv `oc-ext-miur`, lanciando il task:
 
