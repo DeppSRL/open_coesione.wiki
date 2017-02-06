@@ -1,6 +1,7 @@
 Questo step è parte della procedura di `messa in produzione dei dati aggiornati <https://github.com/DeppSRL/open_coesione/wiki/Messa-in-produzione-nuovi-dati>`_
 
 Occorre lavorare nel virtualenv con la versione 2.7 di python, perché altrimenti pandas non viene importato correttamente.
+È necessario impostare la memoria a 16GB.
 
 * copia dei dati da DROPBOX su Amazon S3 (usando http://app.otixo.com)
 
