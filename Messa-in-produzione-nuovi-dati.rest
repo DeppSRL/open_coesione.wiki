@@ -108,6 +108,9 @@ Sincronizzazione contenuti
       --exclude=open_data/soggetti* \
       root@ocproduction.deppsviluppo.org:/home/open_coesione/media/ media/
 
+* aggiornare i permessi::
+    chown -R www-data /home/open-coesione/media
+
 * sincronizzazione dati spesa certificata::
 
     rsync -rtvuzp[n] \
