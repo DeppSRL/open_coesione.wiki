@@ -12,6 +12,7 @@ Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
 * nella macchina di produzione:
 
   * ``TILESTACHE_URL = "http://tiles.opencoesione.gov.it"``
+  * ``MIUR_EXT_URL = 'http://mev.opencoesione.gov.it'``
   * set del nome di dominio del sito in admin: ``opencoesione.gov.it``
   * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
   * rimuovere la cache redis dei files json, con ``redis-cli -n 1 keys :1:context/territori/leaflet/* | awk {'print $1'} | xargs redis-cli -n 1 del``
