@@ -28,5 +28,5 @@ Per l'indicizzazione corretta nel motore di ricerca Solr, occorre valorizzare il
 ```
   workon open-coesione
   python manage.py updateflagscuolaprogetti -v3 \
-    --progetti-zip-path=/home/oc-ext-miur/media/open-data/interventi_scuole_tot.zip
+    --progetti-zip-path=/home/oc-ext-miur/media/open-data/progetti_focus_scuole_DATA.zip
 ```
