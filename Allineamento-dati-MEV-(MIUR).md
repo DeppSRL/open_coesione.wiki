@@ -26,7 +26,7 @@ tutti i dati degli interventi, integrati con i dati dei progetti. Questo deve es
 Per l'indicizzazione corretta nel motore di ricerca Solr, occorre valorizzare il campo `scuola_flag`, nel modello `Progetto`. Per questo esiste il task `updateflagscuolaprogetti`, da lanciare nel virtualenv `open_coesione`:
 
 ```
-  workon open_coesione
+  workon open-coesione
   python manage.py updateflagscuolaprogetti -v3 \
     --progetti-zip-path=/home/oc-ext-miur/media/open-data/interventi_scuole_tot.zip
 ```
