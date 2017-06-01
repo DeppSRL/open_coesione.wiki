@@ -26,6 +26,11 @@ Staging diventa production
 
 
 * swap degli IP sul pannello digital
+* restart uwsgi, varnish::
+
+    touch config/uwsgi.ini
+    service restart varnish
+
 
 Allineare i branch di git
 =========================
