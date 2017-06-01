@@ -17,14 +17,15 @@ Staging diventa production
 
   * set del nome di dominio del sito in admin: ``opencoesione.gov.it``
   * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
-  * rimuovere la cache redis dei files json, con ``redis-cli -n 1 keys :1:context/territori/leaflet/* | awk {'print $1'} | xargs redis-cli -n 1 del``
-* merge nel branch master
+  * rimuovere la cache redis dei files json::
 
-    .. code::
+     redis-cli -n 1 keys :1:context/territori/leaflet/* | awk {'print $1'} | xargs redis-cli -n 1 del
 
-        git checkout master
-        git merge dev
-        git push origin master
+* merge nel branch master::
+
+    git checkout master
+    git merge dev
+    git push origin master
 
 * attivazione cronjobs
 
@@ -32,36 +33,24 @@ Staging diventa production
   * in ``/etc/crontab``, scommentare l'invocazione oraria di ``service uwsgi restart``.
 
 
-* swap degli IP sul pannello digital
+* swap degli IP sul pannello digital (rimuovere assegnazione a staging, assegnare staging a production)
 * restart uwsgi, varnish::
 
     touch config/uwsgi.ini
     service restart varnish
 
 
-Allineare i branch di git
-=========================
-* in ocstaging.deppsviluppo.org::
-
-     # allineare dev, merge dev in master e push del master
-     git checkout dev
-     git pull origin dev
-     git checkout master
-     git merge dev
-     git push origin master
-
-* in ocproduction.deppsviluppo.org::
-
-    git checkout master
-    git pull origin master
-    service uwsgi restart  
-
-
 Ricreare ambiente di staging
 ============================
+Contestualmente:
 
-* destroy del droplet di ex-produzione (4GB)
+* rinominare i droplet
+
+  * ocproduction.do.depp.it => ocproduction-old.do.depp.it
+  * ocstaging.do.depp.it => ocproduction.do.depp.it
+
+Il giorno dopo:
+
+* destroy del droplet ocproduction-old.do.depp.it
 * ri-creazione nuovo droplet a partire dallo snapshot dell'ex-staging
-  no backups, naming: oc[12].do.depp.it
-* puntamento dns oc[12].do.depp.it al nuovo IP assegnato al droplet
 * puntamento del floating IP al nuovo droplet
