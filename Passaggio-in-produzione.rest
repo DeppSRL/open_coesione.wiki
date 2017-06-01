@@ -1,29 +1,34 @@
 Descrizione della procedura di passaggio da staging a produzione.
 
+Staging diventa production
+==========================
+
 * shutdown staging
 * snapshot staging
 * resize staging (16GB -> 4GB)
 * power on staging
-* riattivazione uwsgi
-* swap degli IP sul pannello digital
 
-Puntamento della URL per i Tilestache, in ``open_coesione/settings_local.py``
+* modifiche settingss e configurazione
 
-* nella macchina di produzione:
+  * ``open_coesione/settings_local.py``
 
-  * ``TILESTACHE_URL = "http://tiles.opencoesione.gov.it"``
-  * ``MIUR_EXT_URL = 'http://mev.opencoesione.gov.it'``
+    * ``TILESTACHE_URL = "http://tiles.opencoesione.gov.it"``
+    * ``MIUR_EXT_URL = 'http://mev.opencoesione.gov.it'``
+
   * set del nome di dominio del sito in admin: ``opencoesione.gov.it``
   * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
   * rimuovere la cache redis dei files json, con ``redis-cli -n 1 keys :1:context/territori/leaflet/* | awk {'print $1'} | xargs redis-cli -n 1 del``
 
-Attivazione cronjobs
+* attivazione cronjobs
 
-* creare i link per ``/home/backup`` e ``/home/open_coesione/cron_istatupdate.sh`` in ``/etc/cron.daily``
-* in ``/etc/crontab``, scommentare l'invocazione oraria di ``service uwsgi restart``.
+  * creare i link per ``/home/backup`` e ``/home/open_coesione/cron_istatupdate.sh`` in ``/etc/cron.daily``
+  * in ``/etc/crontab``, scommentare l'invocazione oraria di ``service uwsgi restart``.
+
+
+* swap degli IP sul pannello digital
 
 Allineare i branch di git
-
+=========================
 * in ocstaging.deppsviluppo.org::
 
      # allineare dev, merge dev in master e push del master
@@ -40,7 +45,8 @@ Allineare i branch di git
     service uwsgi restart  
 
 
-Ricreare ambiente di staging (il giorno dopo)
+Ricreare ambiente di staging
+============================
 
 * destroy del droplet di ex-produzione (4GB)
 * ri-creazione nuovo droplet a partire dallo snapshot dell'ex-staging
