@@ -49,7 +49,7 @@ Contestualmente:
   * ocproduction.do.depp.it => ocproduction-old.do.depp.it
   * ocstaging.do.depp.it => ocproduction.do.depp.it
 
-Il giorno dopo:
+Dopo l'ok, se non ci sono ripensamenti:
 
 * destroy del droplet ocproduction-old.do.depp.it
 * ri-creazione nuovo droplet a partire dallo snapshot dell'ex-staging
