@@ -4,11 +4,11 @@ Staging diventa production
 ==========================
 
 * shutdown staging
-* snapshot staging
-* resize staging (16GB -> 4GB)
+* snapshot staging (~30min.)
+* resize staging (16GB -> 4GB) (~5min.)
 * power on staging
 
-* modifiche settingss e configurazione
+* modifiche settings e configurazione
 
   * ``open_coesione/settings_local.py``
 
@@ -37,6 +37,7 @@ Staging diventa production
 * restart uwsgi, varnish::
 
     touch config/uwsgi.ini
+    service restart uwsgi
     service restart varnish
 
 
@@ -48,6 +49,17 @@ Contestualmente:
 
   * ocproduction.do.depp.it => ocproduction-old.do.depp.it
   * ocstaging.do.depp.it => ocproduction.do.depp.it
+
+* cambiare l'hostname al prompt (ocstaging => ocproduction)
+
+  ```
+   echo 'ocproduction' > /etc/hostname
+   hostname -F /etc/hostname
+   vi /etc/hostd
+   > 127.0.0.1 ocproduction
+
+   # log out and log back in to see new prompt
+  ```
 
 Dopo l'ok, se non ci sono ripensamenti:
 
