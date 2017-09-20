@@ -67,7 +67,7 @@ Ricostruzione indice SOLR
 Sincronizzazione contenuti
 ==========================
 
-* blocco server pubblico (varnish manutenzione) su entrambe le macchine
+* assicurarsi del blocco delle attività editoriali in produzione (mail)
 
 * allineamento contenuti db da altra macchina (dumpdata + loaddata)::
 
