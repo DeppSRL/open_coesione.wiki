@@ -37,8 +37,8 @@ Staging diventa production
 * restart uwsgi, varnish::
 
     touch config/uwsgi.ini
-    service restart uwsgi
-    service restart varnish
+    service uwsgi restart
+    service varnish restart
 
 
 Ricreare ambiente di staging
