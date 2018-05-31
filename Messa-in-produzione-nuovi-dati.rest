@@ -100,9 +100,14 @@ Sincronizzazione contenuti
       --delete --exclude=open_data \
       root@ocproduction.deppsviluppo.org:/var/lib/docker/volumes/opencoesione2_public/_data/media/ .
 
-* aggiornare i permessi (verificare se con docker è ancora necessario)::
+* ricaricare i dati ASOC e indicatori ISTAT::
 
-    chown -R www-data /home/open-coesione/media
+    # dmctl unset
+    # dmctl set oc2-staging
+    # export DOMAINS=staging.opencoesione.it
+    # dc exec web bash
+    python manage.py csvimport --import-type monitoraggi-asoc --csv-path public/media/opendata/ -v2
+    python manage.py istatupdate -v2
 
 * collectstatic::
 
