@@ -3,9 +3,20 @@ Descrizione della procedura di passaggio da staging a produzione.
 Staging diventa production
 ==========================
 
-* shutdown staging
-* snapshot staging (~30min.)
-* resize staging (16GB -> 4GB) (~5min.)
+* shutdown staging::
+
+    dmctl set oc2-staging
+    export DOMAINS=staging.opencoesione.it
+    dc down
+    SNAPSHOT_DATE=2018-05-31
+    DROPLET_ID=`doctl compute droplet list --format ID,Name | grep oc2-staging | awk '{print $1}'`
+    doctl compute droplet-action shutdown ${DROPLET_ID}
+
+* snapshot staging (~30min.)::
+
+    doctl compute droplet-action snapshot ${DROPLET_ID} --snapshot-name oc2-staging-${SNAPSHOT_DATE}
+
+* resize staging (16GB -> 8GB) (~5min., se necessario)
 * power on staging
 
 * modifiche settings e configurazione
