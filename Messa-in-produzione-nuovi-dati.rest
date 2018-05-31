@@ -89,26 +89,16 @@ Sincronizzazione contenuti
 * sync delle cartelle con documenti (escludendo i dati inviati dal DPS)
   i file sono syncati dalla macchina di produzione ::
 
-    rsync -rtvuzp[n] \
-      --exclude=open_data/regione \
-      --exclude=open_data/localizzazioni* \
-      --exclude=open_data/pagamenti* \
-      --exclude=open_data/progetti* \
-      --exclude=open_data/soggetti* \
-      root@ocproduction.deppsviluppo.org:/home/open_coesione/media/ media/
+    # doctl compute ssh oc2-staging
+    cd /var/lib/docker/volumes/opencoesione2_public/_data/media
+    rsync -rtvuzp[n]\
+      --delete --exclude=open_data \
+      root@ocproduction.deppsviluppo.org:/var/lib/docker/volumes/opencoesione2_public/_data/media/ .
 
-* aggiornare i permessi::
+* aggiornare i permessi (verificare se con docker è ancora necessario)::
     chown -R www-data /home/open-coesione/media
 
-* sincronizzazione dati spesa certificata::
-
-    rsync -rtvuzp[n] \
-      root@ocproduction.deppsviluppo.org:/home/open_coesione/sitestatic/csv/ sitestatic/csv/
-    rsync -rtvuzp[n] \
-      root@ocproduction.deppsviluppo.org:/home/open_coesione/open_coesione/static/csv/ open_coesione/static/csv/
-
 * collectstatic::
-
     python manage.py collectstatic --noinput
 
 
