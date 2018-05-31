@@ -52,11 +52,6 @@ Rigenerazione della cache redis
     python manage.py generatecache --type=soggetti --verbosity=2 --clear-cache
 
 
-Allineamento dati MEV
-=====================
-* `procedura allineamento dei dati <https://github.com/DeppSRL/open_coesione/wiki/Allineamento-dati-MEV-(MIUR)>`_
-
-
 Ricostruzione indice SOLR
 =========================
 
@@ -73,16 +68,23 @@ Sincronizzazione contenuti
 
 * allineamento contenuti db da altra macchina (dumpdata + loaddata)::
 
-    # su ocproduction.deppsviluppo.org
-    python manage.py dumpdata --indent=4 opencoesione  > opencoesione.json
-    python manage.py dumpdata --indent=4 auth.User > users.json
-    python manage.py dumpdata --indent=4 --natural tagging > tagging.json
+    # dmctl unset
+    # dmctl set oc2-production
+    # dc exec web bash
+    python manage.py dumpdata --indent=4 opencoesione  > data/opencoesione.json
+    python manage.py dumpdata --indent=4 auth > data/auth.json
+    python manage.py dumpdata --indent=4 --natural-foreign --natural-primary tagging > data/tagging.json
 
-    # su ocstaging.deppsviluppo.org
-    scp root@ocproduction.deppsviluppo.org:/home/open_coesione/*.json .
-    python manage.py loaddata opencoesione.json 
-    python manage.py loaddata users.json
-    python manage.py loaddata tagging.json
+    # doctl compute ssh oc2-staging
+    cd /var/lib/docker/volumes/opencoesione2_web_data/_data/
+    scp root@ocproduction.deppsviluppo.org:/var/lib/docker/volumes/opencoesione2_web_data/_data/*.json .
+  
+    # dmctl unset
+    # dmctl set oc2-staging
+    # dc exec web bash
+    python manage.py loaddata data/opencoesione.json 
+    python manage.py loaddata data/users.json
+    python manage.py loaddata data/tagging.json
 
 * sync delle cartelle con documenti (escludendo i dati inviati dal DPS)
   i file sono syncati dalla macchina di produzione ::
