@@ -113,6 +113,10 @@ Attività accessorie
 
     git checkout master
     git merge dev
+    git pull origin master
     git push origin master
 
 * attivazione cronjobs (? come li sostituisco?)
+* ri-attivazione email
+* ri-attivazione backup giornaliero di DB e media
+
