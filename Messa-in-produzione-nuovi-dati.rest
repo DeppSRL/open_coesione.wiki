@@ -96,9 +96,11 @@ Sincronizzazione contenuti
       root@ocproduction.deppsviluppo.org:/var/lib/docker/volumes/opencoesione2_public/_data/media/ .
 
 * aggiornare i permessi (verificare se con docker è ancora necessario)::
+
     chown -R www-data /home/open-coesione/media
 
 * collectstatic::
+
     python manage.py collectstatic --noinput
 
 
