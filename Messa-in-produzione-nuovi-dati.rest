@@ -73,6 +73,7 @@ Sincronizzazione contenuti
     # dc exec web bash
     python manage.py dumpdata --indent=4 opencoesione  > data/opencoesione.json
     python manage.py dumpdata --indent=4 auth > data/auth.json
+    python manage.py dumpdata --indent=4 flatpages > data/flatpages.json
     python manage.py dumpdata --indent=4 --natural-foreign --natural-primary tagging > data/tagging.json
 
     # doctl compute ssh oc2-staging
@@ -83,7 +84,8 @@ Sincronizzazione contenuti
     # dmctl set oc2-staging
     # dc exec web bash
     python manage.py loaddata data/opencoesione.json 
-    python manage.py loaddata data/users.json
+    python manage.py loaddata data/auth.json
+    python manage.py loaddata data/flatpages.json
     python manage.py loaddata data/tagging.json
 
 * sync delle cartelle con documenti (escludendo i dati inviati dal DPS)
