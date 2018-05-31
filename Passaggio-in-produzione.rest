@@ -98,6 +98,7 @@ Archiviazione e spegnimento droplet old-production
 ==================================================
 
 ::
+
     export OLD_DROPLET_ID=87390254
     doctl compute droplet-action shutdown ${OLD_DROPLET_ID}
     doctl compute droplet-action snapshot ${OLD_DROPLET_ID} --snapshot-name oc2-production-2018-05-31
