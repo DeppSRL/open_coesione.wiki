@@ -22,18 +22,6 @@ Staging diventa production
 
     doctl compute droplet-action power-on ${DROPLET_ID}
 
-* modifiche settings e configurazione
-
-  * ``open_coesione/settings_local.py``
-
-    * ``TILESTACHE_URL = "http://tiles.opencoesione.gov.it"``
-    * ``MIUR_EXT_URL = 'http://mev.opencoesione.gov.it'``
-
-  * set del nome di dominio del sito in admin: ``opencoesione.gov.it``
-  * modificare ``/home/tilestache/application.py``, attivando la riga di produzione
-  * rimuovere la cache redis dei files json::
-
-     redis-cli -n 1 keys :1:context/territori/leaflet/* | awk {'print $1'} | xargs redis-cli -n 1 del
 
 * merge nel branch master::
 
