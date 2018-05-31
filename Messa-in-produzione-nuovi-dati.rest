@@ -83,6 +83,7 @@ Sincronizzazione contenuti
   
     # dmctl unset
     # dmctl set oc2-staging
+    # export DOMAINS=staging.opencoesione.it
     # dc exec web bash
     python manage.py loaddata data/auth.json
     python manage.py loaddata data/flatpages.json
