@@ -104,6 +104,10 @@ Archiviazione e spegnimento droplet old-production
     doctl compute droplet-action snapshot ${OLD_DROPLET_ID} --snapshot-name oc2-production-2018-05-31
     doctl compute droplet delete ${OLD_DROPLET_ID} 
 
+
+Attività accessorie
+===================
+
 * merge nel branch master::
 
     git checkout master
@@ -111,10 +115,3 @@ Archiviazione e spegnimento droplet old-production
     git push origin master
 
 * attivazione cronjobs (? come li sostituisco?)
-
-
-Dopo l'ok, se non ci sono ripensamenti:
-
-* destroy del droplet ocproduction-old.do.depp.it
-* ri-creazione nuovo droplet a partire dallo snapshot dell'ex-staging
-* puntamento del floating IP al nuovo droplet
