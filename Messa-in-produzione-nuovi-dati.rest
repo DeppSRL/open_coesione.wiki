@@ -74,30 +74,15 @@ Sincronizzazione contenuti
 * allineamento contenuti db da altra macchina (dumpdata + loaddata)::
 
     # su ocproduction.deppsviluppo.org
-    python manage.py dumpdata --indent=4 blog.Entry > entries.json
-    python manage.py dumpdata --indent=4 open_coesione  > contact_press_pillole.json
-    python manage.py dumpdata --indent=4 progetti.SegnalazioneProgetto > segnalazioni.json
-    python manage.py dumpdata --indent=4 auth.User > utenti.json
-    python manage.py dumpdata --indent=4 flatpages > flatpages.json
+    python manage.py dumpdata --indent=4 opencoesione  > opencoesione.json
+    python manage.py dumpdata --indent=4 auth.User > users.json
     python manage.py dumpdata --indent=4 --natural tagging > tagging.json
-    python manage.py dumpdata --indent=4 urlshortener.URL > urlshortener.json
-    python manage.py dumpdata --indent=4 open_coesione.faq > faq.json
 
     # su ocstaging.deppsviluppo.org
     scp root@ocproduction.deppsviluppo.org:/home/open_coesione/*.json .
-    python manage.py loaddata entries.json 
-    python manage.py loaddata contact_press_pillole.json 
-    python manage.py loaddata segnalazioni.json 
-    python manage.py loaddata utenti.json
-    python manage.py loaddata flatpages.json
+    python manage.py loaddata opencoesione.json 
+    python manage.py loaddata users.json
     python manage.py loaddata tagging.json
-    python manage.py loaddata urlshortener.json
-    python manage.py loaddata faq.json
-
-
-    python manage.py slugify --type=blog
-    python manage.py slugify --type=pillola
-
 
 * sync delle cartelle con documenti (escludendo i dati inviati dal DPS)
   i file sono syncati dalla macchina di produzione ::
