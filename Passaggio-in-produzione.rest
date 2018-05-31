@@ -14,7 +14,8 @@ Staging diventa production
 
 * snapshot staging (~30min.)::
 
-    doctl compute droplet-action snapshot ${DROPLET_ID} --snapshot-name oc2-staging-${SNAPSHOT_DATE}
+    doctl compute droplet-action snapshot ${DROPLET_ID} \
+      --snapshot-name oc2-staging-${SNAPSHOT_DATE}
 
 * resize staging (16GB -> 8GB) (~5min., se necessario)
 
@@ -27,7 +28,7 @@ Staging diventa production
     dmctl set oc2-staging
     export DOMAINS=opencoesione.gov.it
     export DATA_AGGIORNAMENTO=2017-12-31
-    export DATA_PUBBLICAZIONE_AGGIORNAMENTO=2018-05-31
+    export DATA_PUBBLICAZIONE_AGGIORNAMENTO=${SNAPSHOT_DATE}
     dc up -d
 
 * assegnazione dei floating-IP, il droplet oc2-staging (DROPLET_ID), è assegnato all'IP di produzione:: 
