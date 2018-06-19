@@ -20,6 +20,8 @@ Per importare i dati bisogna collegarsi al server di staging in ssh ed entrare n
 Prima di entrare dentro il container docker, aprire una sessione *tmux* aiuta se i task da lanciare sono lunghi,
 permettendo di disconnettersi e riconnettersi, senza interrompere la sessione.
 
+Il link di Dropbox usato nel comando di seguito è generato creando un link alla cartella condicisa su cui il team OC effettua il rilascio dei dati, sostituendo ``dl=0`` con ``dl=1``.
+
 A questo punto, occorre lanciare il comando di import::
 
     python manage.py import_all \
