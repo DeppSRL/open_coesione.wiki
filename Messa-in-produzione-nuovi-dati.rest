@@ -5,30 +5,11 @@ Import dati su staging
 
 * `procedura integrale <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-con-pandas>`_
 
-Aggiornamento Homepage e pagina OpenData
-========================================
-
-* aggiornamento della data di pubblicazione in ``templates/homepage.html``
-* `aggiornamento pagina OpenData (dati e vista) <https://github.com/DeppSRL/open_coesione/wiki/Aggiornamento-pagina-OpenData>`_
-
-
-Rigenerazione della cache tilestache
-====================================
-
-* clean all tilestache cache, but the world layer::
-
-    rm -rf /home/tilestache/cache/pro*;\
-    rm -rf /home/tilestache/cache/regioni_*;\
-    rm -rf /home/tilestache/cache/temi_*;\
-    rm -rf /home/tilestache/cache/nature_*;\
-    rm -rf /home/tilestache/cache/gruppo-programmi_*
-
-* re-start uwsgi (fa ripartire tilestache, con i mapnik XML aggiornati) 
-* re-start varnish
-
-
 Rigenerazione della cache redis
 ===============================
+Prima di questa operazione è necessario aumentare la RAM della macchina a 16GB::
+
+    doctl compute droplet-action resize $DROPLET_ID --size=s-6vcpu-16gb
 
 * azzeramento della cache::
 
