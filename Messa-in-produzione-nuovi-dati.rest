@@ -3,7 +3,19 @@ Questa è la procedura da seguire per mettere in produzione i dati aggiornati.
 Import dati su staging
 ======================
 
-* `procedura integrale <https://github.com/DeppSRL/open_coesione/wiki/Import-dati-con-pandas>`_
+Per importare i dati bisogna collegarsi al server di staging in ssh ed entrare nel container docker *web*::
+
+    ssh root@staging.opencoesione.it
+    tmux
+    docker exec -it open-coesione-2_web_1 bash
+
+Prima di entrare dentro il container docker, aprire una sessione *tmux* aiuta se i task da lanciare sono lunghi,
+permettendo di disconnettersi e riconnettersi, senza interrompere la sessione.
+
+A questo punto, occorre lanciare il comando di import::
+
+    python manage.py import_all \
+      https://www.dropbox.com/sh/5sbny1cnj64k6mh/AACm2j93Zgez1bnq1FRRyFHYa?dl=1 -v2
 
 Rigenerazione della cache redis
 ===============================
