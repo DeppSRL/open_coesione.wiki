@@ -1,5 +1,13 @@
 Questa è la procedura da seguire per mettere in produzione i dati aggiornati.
 
+Resize della macchina di staging
+================================
+Per eseguire le operaioni di import e di ri-generazione della cache,
+è necessario aumentare la RAM della macchina a 16GB::
+
+    doctl compute droplet-action resize $DROPLET_ID --size=s-6vcpu-16gb
+
+
 Import dati su staging
 ======================
 
@@ -19,10 +27,6 @@ A questo punto, occorre lanciare il comando di import::
 
 Rigenerazione della cache redis
 ===============================
-Prima di questa operazione è necessario aumentare la RAM della macchina a 16GB::
-
-    doctl compute droplet-action resize $DROPLET_ID --size=s-6vcpu-16gb
-
 * azzeramento della cache::
 
     redis-cli -n 1
