@@ -1,5 +1,5 @@
 ## Procedure
-* [Messa in staging nuovi dati](https://github.com/DeppSRL/open_coesione/wiki/Messa-in-staging-nuovi-dati)
+* [Messa in staging nuovi dati](https://github.com/DeppSRL/open_coesione/wiki/Messa-in-staging-dei-nuovi-dati)
 * [Passaggio in produzione](https://github.com/DeppSRL/open_coesione/wiki/Passaggio-in-produzione)
 * [Verifica correttezza dati importati](https://github.com/DeppSRL/open_coesione/wiki/Verifica-correttezza-dati-importati)
 * [Post-Import dati CIPE](https://github.com/DeppSRL/open_coesione/wiki/Post-Import-dati-CIPE)
