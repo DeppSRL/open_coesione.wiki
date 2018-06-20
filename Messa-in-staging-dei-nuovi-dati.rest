@@ -20,7 +20,7 @@ Per importare i dati bisogna collegarsi al server di staging in ssh ed entrare n
 Prima di entrare dentro il container docker, aprire una sessione *tmux* aiuta se i task da lanciare sono lunghi,
 permettendo di disconnettersi e riconnettersi, senza interrompere la sessione.
 
-Il link di Dropbox usato nel comando di seguito è generato creando un link alla cartella condicisa su cui il team OC effettua il rilascio dei dati, sostituendo ``dl=0`` con ``dl=1``.
+Il link di Dropbox usato nel comando di seguito è generato creando un link alla cartella condivisa su cui il team OC effettua il rilascio dei dati, sostituendo ``dl=0`` con ``dl=1``.
 
 A questo punto, occorre lanciare il comando di import::
 
@@ -41,9 +41,6 @@ Rigenerazione della cache redis
     docker exec -it open-coesione-2_web_1 bash
 
     # generazione cache pagine aggregate
-    # se clear-cache non è usato, gli oggetti in cache non sono generati
-    # genera le context-cache dei template e degli xml mapnik
-
     python manage.py generatecache --verbosity=2
 
 
