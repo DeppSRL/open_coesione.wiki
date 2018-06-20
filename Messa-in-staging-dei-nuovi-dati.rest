@@ -44,15 +44,7 @@ Rigenerazione della cache redis
     # se clear-cache non è usato, gli oggetti in cache non sono generati
     # genera le context-cache dei template e degli xml mapnik
 
-    python manage.py generatecache --type=home --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=estero --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=regioni --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=provincie --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=nature --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=temi --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=programmi --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=gruppiprogrammi --verbosity=2 --clear-cache;\
-    python manage.py generatecache --type=soggetti --verbosity=2 --clear-cache
+    python manage.py generatecache --verbosity=2
 
 
 Ricostruzione indice SOLR
