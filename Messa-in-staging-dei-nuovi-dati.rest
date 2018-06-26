@@ -89,7 +89,6 @@ Sincronizzazione contenuti
   i file sono syncati dalla macchina di produzione ::
 
     ssh root@ocstaging.deppsviluppo.org
-    docker exec -it open-coesione-2_web_1 bash
 
     cd /var/lib/docker/volumes/opencoesione2_public/_data/media
     rsync -rtvuzp[n]\
