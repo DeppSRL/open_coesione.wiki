@@ -35,7 +35,7 @@ Staging diventa production
 
 * assegnazione dei floating-IP, il droplet oc2-staging (DROPLET_ID), è assegnato all'IP di produzione:: 
 
-    doctl compute floating-ip-action unsassign 165.227.245.202
+    doctl compute floating-ip-action unassign 165.227.245.202
     doctl compute floating-ip-action assign 188.166.192.83 ${DROPLET_ID}
 
 * rinominare i droplet::
