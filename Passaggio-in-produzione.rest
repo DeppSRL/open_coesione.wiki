@@ -17,7 +17,9 @@ Staging diventa production
     doctl compute droplet-action snapshot ${DROPLET_ID} \
       --snapshot-name oc2-staging-${SNAPSHOT_DATE}
 
-* resize staging (16GB -> 8GB) (~5min., se necessario)
+* resize staging (16GB -> 8GB) (~5min., se necessario)::
+
+    doctl compute droplet-action resize ${DROPLET_ID} --size=s-4vcpu-8gb
 
 * power on staging::
 
