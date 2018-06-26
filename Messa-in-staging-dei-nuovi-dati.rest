@@ -74,11 +74,11 @@ Sincronizzazione contenuti
     python manage.py dumpdata --indent=4 --natural-foreign tagging > data/tagging.json
 
     ssh root@ocstaging.deppsviluppo.org
-    docker exec -it open-coesione-2_web_1 bash
 
     cd /var/lib/docker/volumes/opencoesione2_web_data/_data/
     scp root@ocproduction.deppsviluppo.org:/var/lib/docker/volumes/opencoesione2_web_data/_data/*.json .
-  
+
+    docker exec -it open-coesione-2_web_1 bash  
     python manage.py loaddata data/auth.json
     python manage.py loaddata data/flatpages.json
     python manage.py loaddata data/urlshortener.json
