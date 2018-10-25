@@ -83,6 +83,9 @@ Ricreare ambiente di staging
       --image $IMAGE_ID \
       oc2-staging
 
+    export STAGING_DROPLET_ID=$(doctl compute droplet list | awk '{print $1, $2}' | grep oc2-staging | awk '{print $1}')
+    doctl compute floating-ip-action assign 165.227.245.202 ${STAGING_DROPLET_ID}
+
     # rimuovere certificati vecchi
     rm -rf ~/.docker/machine/machines/oc2-staging
 
