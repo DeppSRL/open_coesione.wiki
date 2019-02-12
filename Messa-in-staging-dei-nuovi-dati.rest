@@ -15,7 +15,7 @@ Per importare i dati bisogna collegarsi al server di staging in ssh ed entrare n
 
     ssh root@ocstaging.deppsviluppo.org
     tmux
-    docker exec -it open-coesione-2_web_1 bash
+    docker exec -it oc2_web bash
 
 Prima di entrare dentro il container docker, aprire una sessione *tmux* aiuta se i task da lanciare sono lunghi,
 permettendo di disconnettersi e riconnettersi, senza interrompere la sessione.
@@ -32,13 +32,13 @@ Rigenerazione della cache redis
 * azzeramento della cache::
 
     ssh root@ocstaging.deppsviluppo.org
-    docker exec -it open-coesione-2_redis_1 redis-cli -n 0 flushdb
+    docker exec -it oc2_redis redis-cli -n 0 flushdb
    
 * rigenerazione completa della cache::
 
     ssh root@ocstaging.deppsviluppo.org
     tmux
-    docker exec -it open-coesione-2_web_1 bash
+    docker exec -it oc2_web bash
 
     # generazione cache pagine aggregate
     python manage.py generatecache --verbosity=2
@@ -51,7 +51,7 @@ Ricostruzione indice SOLR
 
     ssh root@ocstaging.deppsviluppo.org
     tmux
-    docker exec -it open-coesione-2_web_1 bash
+    docker exec -it oc2_web bash
 
     # ricostruzione completa (utile quando cambia lo schema o lastruttura dei dati)    
     python manage.py rebuild_index --verbosity=3 --noinput --batch-size=500
@@ -65,7 +65,7 @@ Sincronizzazione contenuti
 * allineamento contenuti db da altra macchina (dumpdata + loaddata)::
 
     ssh root@ocproduction.deppsviluppo.org
-    docker exec -it open-coesione-2_web_1 bash
+    docker exec -it oc2_web bash
 
     python manage.py dumpdata --indent=4 auth > data/auth.json
     python manage.py dumpdata --indent=4 flatpages > data/flatpages.json
@@ -98,7 +98,7 @@ Sincronizzazione contenuti
 * ricaricare i dati ASOC e indicatori ISTAT::
 
     ssh root@ocstaging.deppsviluppo.org
-    docker exec -it open-coesione-2_web_1 bash
+    docker exec -it oc2_web bash
 
     python manage.py csvimport --import-type monitoraggi-asoc --csv-path public/media/opendata/ -v2
     python manage.py istatupdate -v2
@@ -106,7 +106,7 @@ Sincronizzazione contenuti
 * collectstatic::
 
     ssh root@ocstaging.deppsviluppo.org
-    docker exec -it open-coesione-2_web_1 bash
+    docker exec -it oc2_web bash
 
     python manage.py collectstatic --noinput
 
