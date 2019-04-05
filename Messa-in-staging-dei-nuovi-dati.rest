@@ -63,7 +63,8 @@ Sincronizzazione contenuti
 * assicurarsi del blocco delle attività editoriali in produzione (mail)
 
 * allineamento contenuti db da altra macchina (dumpdata + loaddata)::
-    la chiave pubblica di oc2-staging deve essere in `~/.ssh/authorized_keys` di oc2-production
+
+    # la chiave pubblica di oc2-staging deve essere in `~/.ssh/authorized_keys` di oc2-production
 
     ssh root@ocproduction.deppsviluppo.org
     docker exec -it oc2_web bash
