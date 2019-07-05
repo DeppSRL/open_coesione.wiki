@@ -5,7 +5,7 @@ Staging diventa production
 
 * shutdown staging::
 
-    dmctl set oc2-staging
+    dmctl set oc2-staging config/.dcenv_production
     export DOMAINS=staging.opencoesione.it
     dc down
     SNAPSHOT_DATE=2018-05-31
@@ -95,7 +95,7 @@ Ricreare ambiente di staging
       --generic-ip-address=165.227.245.202 \
       --generic-ssh-key ~/.ssh/id_rsa   oc2-staging
 
-    dmctl set oc2-staging
+    dmctl set oc2-staging config/.dcenv_staging
     export DOMAINS=staging.opencoesione.it
     dc up -d
 
