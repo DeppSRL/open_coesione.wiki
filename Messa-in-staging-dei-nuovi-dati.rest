@@ -87,6 +87,11 @@ Sincronizzazione contenuti
     python manage.py loaddata data/opencoesione.json 
     python manage.py loaddata data/tagging.json
 
+* aggiornamento indice SOLR per i contenuti redazionali::
+
+    docker exec -it oc2_web bash  
+    python manage.py update_contents_index -v2
+
 * sync delle cartelle con documenti (escludendo i dati inviati dal DPS)
   i file sono syncati dalla macchina di produzione ::
 
