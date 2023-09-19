@@ -80,16 +80,17 @@ Sincronizzazione contenuti
     cd /var/lib/docker/volumes/opencoesione2_web_data/_data/
     scp root@ocproduction.deppsviluppo.org:/var/lib/docker/volumes/opencoesione2_web_data/_data/*.json .
 
-    docker exec -it oc2_web bash  
+    docker exec -it oc2_web bash
     python manage.py loaddata data/auth.json
     python manage.py loaddata data/flatpages.json
     python manage.py loaddata data/urlshortener.json
-    python manage.py loaddata data/opencoesione.json 
+    python manage.py loaddata data/opencoesione.json
     python manage.py loaddata data/tagging.json
 
 * aggiornamento indice SOLR per i contenuti redazionali::
 
-    docker exec -it oc2_web bash  
+    ssh root@ocstaging.deppsviluppo.org
+    docker exec -it oc2_web bash
     python manage.py update_contents_index -v2
 
 * sync delle cartelle con documenti (escludendo i dati inviati dal DPS)
