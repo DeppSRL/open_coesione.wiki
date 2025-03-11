@@ -13,7 +13,7 @@ Import dati su staging
 
 Per importare i dati bisogna collegarsi al server di staging in ssh ed entrare nel container docker *web*::
 
-    ssh root@ocstaging.deppsviluppo.org
+    ssh root@staging.opencoesione.it
     tmux
     docker exec -it oc2_web bash
 
@@ -31,12 +31,12 @@ Rigenerazione della cache redis
 ===============================
 * azzeramento della cache::
 
-    ssh root@ocstaging.deppsviluppo.org
+    ssh root@staging.opencoesione.it
     docker exec -it oc2_redis redis-cli -n 0 flushdb
    
 * rigenerazione completa della cache::
 
-    ssh root@ocstaging.deppsviluppo.org
+    ssh root@staging.opencoesione.it
     tmux
     docker exec -it oc2_web bash
 
@@ -49,7 +49,7 @@ Ricostruzione indice SOLR
 
 ::
 
-    ssh root@ocstaging.deppsviluppo.org
+    ssh root@staging.opencoesione.it
     tmux
     docker exec -it oc2_web bash
 
@@ -75,7 +75,7 @@ Sincronizzazione contenuti
     python manage.py dumpdata --indent=4 --natural-foreign opencoesione  > data/opencoesione.json
     python manage.py dumpdata --indent=4 --natural-foreign tagging > data/tagging.json
 
-    ssh root@ocstaging.deppsviluppo.org
+    ssh root@staging.opencoesione.it
 
     cd /var/lib/docker/volumes/opencoesione2_web_data/_data/
     scp root@ocproduction.deppsviluppo.org:/var/lib/docker/volumes/opencoesione2_web_data/_data/*.json .
@@ -87,33 +87,29 @@ Sincronizzazione contenuti
     python manage.py loaddata data/opencoesione.json
     python manage.py loaddata data/tagging.json
 
-* aggiornamento indice SOLR per i contenuti redazionali::
-
-    ssh root@ocstaging.deppsviluppo.org
-    docker exec -it oc2_web bash
-    python manage.py update_contents_index -v2
-
 * sync delle cartelle con documenti (escludendo i dati inviati dal DPS)
   i file sono syncati dalla macchina di produzione ::
 
-    ssh root@ocstaging.deppsviluppo.org
+    ssh root@staging.opencoesione.it
 
     cd /var/lib/docker/volumes/opencoesione2_public/_data/media
     rsync -rtvuzp[n]\
       --delete --exclude=open_data \
       root@ocproduction.deppsviluppo.org:/var/lib/docker/volumes/opencoesione2_public/_data/media/ .
 
-* ricaricare i dati ASOC e indicatori ISTAT::
+* ricaricamento dati ASOC e indicatori ISTAT, aggiornamento collegamenti ai progetti e indice SOLR per i contenuti redazionali::
 
-    ssh root@ocstaging.deppsviluppo.org
+    ssh root@staging.opencoesione.it
     docker exec -it oc2_web bash
 
     python manage.py csvimport --import-type monitoraggi-asoc --csv-path public/media/opendata/ -v2
     python manage.py istatupdate -v2
+    python manage.py update_contents_projects -v2
+    python manage.py update_contents_index -v2
 
 * collectstatic::
 
-    ssh root@ocstaging.deppsviluppo.org
+    ssh root@staging.opencoesione.it
     docker exec -it oc2_web bash
 
     python manage.py collectstatic --noinput
